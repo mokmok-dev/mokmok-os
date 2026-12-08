@@ -1,9 +1,11 @@
 [package]
 edition.workspace = true
-name = "removeme"
+license.workspace = true
+name = "session"
 version.workspace = true
 
 [dependencies]
+stateright.workspace = true
 
 [dev-dependencies]
 proptest.workspace = true
