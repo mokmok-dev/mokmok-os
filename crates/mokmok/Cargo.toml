@@ -1,0 +1,18 @@
+[package]
+edition.workspace = true
+license.workspace = true
+name = "mokmok"
+version.workspace = true
+
+[dependencies]
+api = { path = "../api" }
+eventstore = { path = "../eventstore" }
+outbox = { path = "../outbox" }
+runner = { path = "../runner" }
+worker = { path = "../worker" }
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true
