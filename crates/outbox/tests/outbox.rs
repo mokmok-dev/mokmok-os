@@ -218,7 +218,11 @@ fn stored_events_use_the_documented_stream_and_payloads() -> TestResult {
     assert_eq!(kinds, vec!["enqueue", "claim", "start", "expire", "retry"]);
     let payloads: Vec<&str> = events.iter().map(|event| event.payload.as_str()).collect();
     assert_eq!(payloads, vec!["", "5 10", "", "", ""]);
-    assert!(store.load("delivery/8")?.is_empty());
+    assert_eq!(
+        store.load("delivery/8")?.len(),
+        0,
+        "an untouched stream has no events"
+    );
     Ok(())
 }
 
