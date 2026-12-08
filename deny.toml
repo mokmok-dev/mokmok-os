@@ -4,6 +4,7 @@ allow = [
   "MIT",
   "Unicode-3.0",
   "Unlicense",
+  "Zlib",
 ]
 unused-allowed-license = "allow"
 
