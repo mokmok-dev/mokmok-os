@@ -1,0 +1,21 @@
+--- crates/outbox/src/lib.rs
++++ delete match arm (Event::Claim, Some(lease)) in payload
+@@ -381,17 +381,17 @@
+         "cancel" => Ok(Event::Cancel),
+         _ => Err(Error::Corrupt),
+     }
+ }
+ 
+ /// The payload written for `event`: a claim carries its lease, everything else is empty.
+ fn payload(event: Event, lease: Option<Lease>) -> String {
+     match (event, lease) {
+-        (Event::Claim, Some(lease)) => format!("{} {}", lease.worker, lease.deadline),
++         /* ~ changed by cargo-mutants ~ */
+         _ => String::new(),
+     }
+ }
+ 
+ /// Parse the `<worker> <deadline>` payload of a claim.
+ fn parse_lease(payload: &str) -> Result<Lease, Error> {
+     let (worker, deadline) = payload.split_once(' ').ok_or(Error::Corrupt)?;
+     Ok(Lease {

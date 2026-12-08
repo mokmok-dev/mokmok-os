@@ -1,0 +1,23 @@
+--- crates/eventstore/src/lib.rs
++++ replace Store::streams -> Result<Vec<String>, Error> with Ok(vec![String::new()])
+@@ -291,19 +291,17 @@
+     ///
+     /// A queue needs this to find work: a stream with no events is a stream that does not
+     /// exist yet, so every id it returns is one that has been written at least once.
+     ///
+     /// # Errors
+     ///
+     /// Fails when the query cannot run or a stream name cannot be read.
+     pub fn streams(&self) -> Result<Vec<String>, Error> {
+-        let mut stmt = self.conn.prepare(STREAMS_SQL)?;
+-        let rows = stmt.query_map([], |row| row.get(0))?;
+-        Ok(rows.collect::<Result<Vec<_>, _>>()?)
++        Ok(vec![String::new()]) /* ~ changed by cargo-mutants ~ */
+     }
+ }
+ 
+ /// Version and stream recorded for a command, if it was applied already.
+ fn receipt_in(conn: &Connection, command_id: &str) -> Result<Option<(String, u64)>, Error> {
+     Ok(conn
+         .query_row(RECEIPT_SQL, params![command_id], |row| {
+             Ok((row.get(0)?, row.get(1)?))

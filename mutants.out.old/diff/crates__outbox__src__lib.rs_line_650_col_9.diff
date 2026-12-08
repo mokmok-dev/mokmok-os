@@ -1,0 +1,42 @@
+--- crates/outbox/src/lib.rs
++++ replace Outbox::run -> Result<Slot, Error> with Ok(Default::default())
+@@ -642,38 +642,11 @@
+     ///
+     /// Fails with [`Error::Store`] when the version cannot be read.
+     pub fn version(&self, delivery: u64) -> Result<u64, Error> {
+         Ok(self.store.version(&stream_name(delivery))?)
+     }
+ 
+     /// Run one command: load the stream, decide, append.
+     fn run(&mut self, command_id: &str, delivery: u64, command: Command) -> Result<Slot, Error> {
+-        let stream = stream_name(delivery);
+-        let events = self.store.load(&stream)?;
+-        let expected = events.last().map_or(0, |event| event.version);
+-        let current = if events.is_empty() {
+-            None
+-        } else {
+-            Some(fold(&events)?)
+-        };
+-
+-        if self.store.receipt(command_id)?.is_some() {
+-            self.store.append(command_id, &stream, expected, &[])?;
+-            return current.ok_or(Error::UnknownDelivery);
+-        }
+-
+-        if current.is_none() && !matches!(command, Command::Enqueue) {
+-            return Err(Error::UnknownDelivery);
+-        }
+-
+-        let Some((next, produced)) = decide(current, command, self.policy) else {
+-            return Err(Error::NotAllowed);
+-        };
+-        let new_events: Vec<NewEvent> = produced
+-            .iter()
+-            .map(|&(event, lease)| encode(event, lease))
+-            .collect();
+-        self.store
+-            .append(command_id, &stream, expected, &new_events)?;
+-        Ok(next)
++        Ok(Default::default()) /* ~ changed by cargo-mutants ~ */
+     }
+ }

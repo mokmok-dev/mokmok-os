@@ -1,0 +1,21 @@
+--- crates/eventstore/src/lib.rs
++++ replace Store::open_in_memory -> Result<Self, Error> with Ok(Default::default())
+@@ -169,17 +169,17 @@
+ impl Store {
+     /// Open an empty store that lives in memory and disappears on drop.
+     ///
+     /// # Errors
+     ///
+     /// Fails when the connection cannot be configured or the schema cannot be
+     /// created.
+     pub fn open_in_memory() -> Result<Self, Error> {
+-        Self::prepare(Connection::open_in_memory()?)
++        Ok(Default::default()) /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// Open a store in the file at `path`, creating it when it is missing.
+     ///
+     /// # Errors
+     ///
+     /// Fails when the file cannot be opened, configured, or filled with the
+     /// schema.

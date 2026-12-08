@@ -1,0 +1,24 @@
+--- crates/outbox/src/lib.rs
++++ replace encode -> NewEvent with Default::default()
+@@ -397,20 +397,17 @@
+     Ok(Lease {
+         worker: worker.parse().map_err(|_| Error::Corrupt)?,
+         deadline: deadline.parse().map_err(|_| Error::Corrupt)?,
+     })
+ }
+ 
+ /// One stored event as a fresh event for the store.
+ fn encode(event: Event, lease: Option<Lease>) -> NewEvent {
+-    NewEvent {
+-        kind: kind(event).to_owned(),
+-        payload: payload(event, lease),
+-    }
++    Default::default() /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// Fold the stored events of one delivery into a [`Slot`].
+ fn fold(events: &[StoredEvent]) -> Result<Slot, Error> {
+     let mut state: Option<Slot> = None;
+     for stored in events {
+         let event = parse_kind(&stored.kind)?;
+         if let Event::Enqueue = event {

@@ -1,0 +1,33 @@
+--- crates/outbox/src/lib.rs
++++ replace expire -> Option<Reduction> with Some(Default::default())
+@@ -334,29 +334,17 @@
+                 vec![(Event::Cancel, None)],
+             ))
+         }
+     }
+ }
+ 
+ /// Expire a claimed or running session, then retry it or fail it for good.
+ fn expire(session: Session, policy: Policy) -> Option<Reduction> {
+-    let expired = session.apply(SessionEvent::Expire)?;
+-    let (session, second) = if session.attempts() < policy.max_attempts {
+-        (expired.apply(SessionEvent::Retry)?, Event::Retry)
+-    } else {
+-        (expired.apply(SessionEvent::Fail)?, Event::Fail)
+-    };
+-    Some((
+-        Slot {
+-            session,
+-            lease: None,
+-        },
+-        vec![(Event::Expire, None), (second, None)],
+-    ))
++    Some(Default::default()) /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// The event name written for `event`.
+ const fn kind(event: Event) -> &'static str {
+     match event {
+         Event::Enqueue => "enqueue",
+         Event::Claim => "claim",
+         Event::Start => "start",

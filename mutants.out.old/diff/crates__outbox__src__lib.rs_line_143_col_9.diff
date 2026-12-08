@@ -1,0 +1,30 @@
+--- crates/outbox/src/lib.rs
++++ replace Event::session -> Option<SessionEvent> with None
+@@ -135,26 +135,17 @@
+         Self::Succeed,
+         Self::Fail,
+         Self::Cancel,
+     ];
+ 
+     /// The session event for everything but [`Event::Enqueue`], which has none.
+     #[must_use]
+     pub const fn session(self) -> Option<SessionEvent> {
+-        match self {
+-            Self::Enqueue => None,
+-            Self::Claim => Some(SessionEvent::Claim),
+-            Self::Start => Some(SessionEvent::Start),
+-            Self::Expire => Some(SessionEvent::Expire),
+-            Self::Retry => Some(SessionEvent::Retry),
+-            Self::Succeed => Some(SessionEvent::Succeed),
+-            Self::Fail => Some(SessionEvent::Fail),
+-            Self::Cancel => Some(SessionEvent::Cancel),
+-        }
++        None /* ~ changed by cargo-mutants ~ */
+     }
+ }
+ 
+ /// The state of one delivery: its session plus the lease held on it.
+ #[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
+ pub struct Slot {
+     session: Session,
+     lease: Option<Lease>,

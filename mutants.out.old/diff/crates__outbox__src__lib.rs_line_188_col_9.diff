@@ -1,0 +1,21 @@
+--- crates/outbox/src/lib.rs
++++ replace Slot::is_finished -> bool with true
+@@ -180,17 +180,17 @@
+     #[must_use]
+     pub const fn lease(self) -> Option<Lease> {
+         self.lease
+     }
+ 
+     /// Whether the delivery reached a terminal phase.
+     #[must_use]
+     pub const fn is_finished(self) -> bool {
+-        self.session.phase().is_terminal()
++        true /* ~ changed by cargo-mutants ~ */
+     }
+ }
+ 
+ impl Default for Slot {
+     fn default() -> Self {
+         Self::new()
+     }
+ }

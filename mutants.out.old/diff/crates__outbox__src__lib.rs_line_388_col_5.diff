@@ -1,0 +1,24 @@
+--- crates/outbox/src/lib.rs
++++ replace payload -> String with String::new()
+@@ -380,20 +380,17 @@
+         "fail" => Ok(Event::Fail),
+         "cancel" => Ok(Event::Cancel),
+         _ => Err(Error::Corrupt),
+     }
+ }
+ 
+ /// The payload written for `event`: a claim carries its lease, everything else is empty.
+ fn payload(event: Event, lease: Option<Lease>) -> String {
+-    match (event, lease) {
+-        (Event::Claim, Some(lease)) => format!("{} {}", lease.worker, lease.deadline),
+-        _ => String::new(),
+-    }
++    String::new() /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// Parse the `<worker> <deadline>` payload of a claim.
+ fn parse_lease(payload: &str) -> Result<Lease, Error> {
+     let (worker, deadline) = payload.split_once(' ').ok_or(Error::Corrupt)?;
+     Ok(Lease {
+         worker: worker.parse().map_err(|_| Error::Corrupt)?,
+         deadline: deadline.parse().map_err(|_| Error::Corrupt)?,

@@ -1,0 +1,28 @@
+--- crates/eventstore/src/lib.rs
++++ replace <impl fmt::Display for AppendError>::fmt -> fmt::Result with Ok(Default::default())
+@@ -112,24 +112,17 @@
+             Self::Append(reason) => Some(*reason),
+             Self::Db(_) => None,
+         }
+     }
+ }
+ 
+ impl fmt::Display for AppendError {
+     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+-        match self {
+-            Self::VersionConflict { expected, actual } => {
+-                write!(f, "version conflict: expected {expected}, actual {actual}")
+-            }
+-            Self::CommandReused => {
+-                f.write_str("command id was already applied to a different stream")
+-            }
+-        }
++        Ok(Default::default()) /* ~ changed by cargo-mutants ~ */
+     }
+ }
+ 
+ impl std::error::Error for AppendError {}
+ 
+ impl fmt::Display for Error {
+     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+         match self {

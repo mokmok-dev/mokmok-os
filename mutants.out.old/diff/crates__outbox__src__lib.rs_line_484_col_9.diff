@@ -1,0 +1,22 @@
+--- crates/outbox/src/lib.rs
++++ replace Outbox::enqueue -> Result<(), Error> with Ok(())
+@@ -476,18 +476,17 @@
+     }
+ 
+     /// Queue a new delivery.
+     ///
+     /// # Errors
+     ///
+     /// Fails with [`Error::NotAllowed`] when the delivery is not new.
+     pub fn enqueue(&mut self, command_id: &str, delivery: u64) -> Result<(), Error> {
+-        self.run(command_id, delivery, Command::Enqueue)?;
+-        Ok(())
++        Ok(()) /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// Take a pending delivery and return the lease taken for `worker`.
+     ///
+     /// # Errors
+     ///
+     /// Fails with [`Error::UnknownDelivery`] when the delivery was never enqueued, with
+     /// [`Error::NotAllowed`] when it is not pending, and with [`Error::Store`] when a

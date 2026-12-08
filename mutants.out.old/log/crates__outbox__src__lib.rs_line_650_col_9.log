@@ -1,0 +1,460 @@
+
+*** crates/outbox/src/lib.rs:650:9: replace Outbox::run -> Result<Slot, Error> with Ok(Default::default())
+
+*** mutation diff:
+--- crates/outbox/src/lib.rs
++++ replace Outbox::run -> Result<Slot, Error> with Ok(Default::default())
+@@ -642,38 +642,11 @@
+     ///
+     /// Fails with [`Error::Store`] when the version cannot be read.
+     pub fn version(&self, delivery: u64) -> Result<u64, Error> {
+         Ok(self.store.version(&stream_name(delivery))?)
+     }
+ 
+     /// Run one command: load the stream, decide, append.
+     fn run(&mut self, command_id: &str, delivery: u64, command: Command) -> Result<Slot, Error> {
+-        let stream = stream_name(delivery);
+-        let events = self.store.load(&stream)?;
+-        let expected = events.last().map_or(0, |event| event.version);
+-        let current = if events.is_empty() {
+-            None
+-        } else {
+-            Some(fold(&events)?)
+-        };
+-
+-        if self.store.receipt(command_id)?.is_some() {
+-            self.store.append(command_id, &stream, expected, &[])?;
+-            return current.ok_or(Error::UnknownDelivery);
+-        }
+-
+-        if current.is_none() && !matches!(command, Command::Enqueue) {
+-            return Err(Error::UnknownDelivery);
+-        }
+-
+-        let Some((next, produced)) = decide(current, command, self.policy) else {
+-            return Err(Error::NotAllowed);
+-        };
+-        let new_events: Vec<NewEvent> = produced
+-            .iter()
+-            .map(|&(event, lease)| encode(event, lease))
+-            .collect();
+-        self.store
+-            .append(command_id, &stream, expected, &new_events)?;
+-        Ok(next)
++        Ok(Default::default()) /* ~ changed by cargo-mutants ~ */
+     }
+ }
+
+
+*** /nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo test --no-run --verbose --package=outbox@2026.11.1
+       Fresh cfg-if v1.0.5
+       Fresh rand_core v0.10.1
+       Fresh unicode-ident v1.0.27
+       Fresh once_cell v1.21.4
+       Fresh smallvec v1.16.6
+       Fresh libc v0.2.191
+       Fresh bitflags v2.13.2
+       Fresh shlex v2.0.1
+       Fresh find-msvc-tools v0.1.17
+       Fresh getrandom v0.4.3
+       Fresh zerocopy v0.8.64
+       Fresh proc-macro2 v1.0.107
+       Fresh cc v1.13.0
+       Fresh getrandom v0.3.4
+       Fresh vcpkg v0.2.15
+       Fresh pkg-config v0.3.34
+       Fresh scopeguard v1.2.0
+       Fresh quote v1.0.47
+       Fresh version_check v0.9.5
+       Fresh parking_lot_core v0.9.12
+       Fresh lock_api v0.4.14
+       Fresh rand_core v0.9.5
+       Fresh serde_core v1.0.229
+       Fresh ppv-lite86 v0.2.21
+       Fresh syn v3.0.10
+       Fresh foldhash v0.2.0
+       Fresh zmij v1.0.23
+       Fresh rand_chacha v0.9.0
+       Fresh errno v0.3.15
+       Fresh hashbrown v0.17.2
+       Fresh serde_derive v1.0.229
+       Fresh crossbeam-utils v0.8.23
+       Fresh httpdate v1.0.3
+       Fresh hashbrown v0.14.5
+       Fresh ascii v1.1.0
+       Fresh itoa v1.0.19
+       Fresh log v0.4.35
+       Fresh chunked_transfer v1.5.0
+       Fresh memchr v2.8.3
+       Fresh autocfg v1.5.1
+       Fresh ahash v0.8.13
+       Fresh dashmap v6.2.1
+       Fresh hashlink v0.12.2
+       Fresh serde v1.0.229
+       Fresh rustix v1.1.6
+       Fresh rand v0.9.5
+       Fresh libsqlite3-sys v0.40.0
+       Fresh parking_lot v0.12.5
+       Fresh tiny_http v0.12.0
+       Fresh serde_json v1.0.154
+       Fresh nohash-hasher v0.2.0
+       Fresh choice v0.0.2
+       Fresh id-set v0.2.2
+       Fresh fallible-streaming-iterator v0.1.9
+       Fresh fastrand v2.5.0
+       Fresh fallible-iterator v0.3.0
+       Fresh wait-timeout v0.2.1
+       Fresh fnv v1.0.7
+       Fresh stateright v0.31.0
+       Fresh rusqlite v0.43.0
+       Fresh tempfile v3.27.0
+       Fresh bit-vec v0.10.2
+       Fresh quick-error v1.2.3
+       Fresh rand v0.10.4
+       Fresh rand_xorshift v0.5.0
+       Fresh chacha20 v0.10.2
+       Fresh unarray v0.1.4
+       Fresh regex-syntax v0.8.12
+       Fresh num-traits v0.2.19
+       Fresh session v2026.11.1 (/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/crates/session)
+       Fresh rusty-fork v0.3.1
+       Fresh bit-set v0.11.1
+       Fresh eventstore v2026.11.1 (/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/crates/eventstore)
+       Fresh core_detect v1.0.0
+       Fresh proptest v1.12.0
+       Dirty outbox v2026.11.1 (/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/crates/outbox): the file `crates/outbox/src/lib.rs` has changed (1796711248.405701330s, 4s after last build at 1796711244.189048201s)
+   Compiling outbox v2026.11.1 (/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/crates/outbox)
+     Running `/nix/store/54lhm9szgs564bfrcqkwpslil9rxyr9p-sccache-0.19.0/bin/sccache rustc --crate-name outbox --edition=2024 crates/outbox/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat,unused-externs-silent --emit=dep-info,link -C embed-bitcode=no -C debuginfo=2 -C split-debuginfo=unpacked '--warn=clippy::use_self' '--warn=clippy::unwrap_used' --deny=unsafe_code --warn=unexpected_cfgs '--warn=clippy::todo' '--warn=clippy::suboptimal_flops' '--warn=clippy::significant_drop_tightening' '--warn=clippy::redundant_pub_crate' '--warn=clippy::redundant_clone' '--warn=clippy::pedantic' '--warn=clippy::panic' '--warn=clippy::option_if_let_else' '--warn=clippy::missing_const_for_fn' '--warn=clippy::expect_used' '--warn=clippy::doc_link_code' '--warn=clippy::all' --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=19603fcf2744e131 -C extra-filename=-8f978f85e4a338ac --out-dir /private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/outbox/8f978f85e4a338ac/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/ahash/90a8c092e33b2b1e/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/ascii/c1cd6e0f012430d9/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/bit-set/cd464fb3246dc705/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/bit-vec/a36a47710f03257d/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/bitflags/3b5c63e0daa9e0d2/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/cfg-if/9efc7a8c8a7f54b6/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/chacha20/9d5859ed61c0bdcc/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/choice/7d404b5b74bb2c00/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/chunked_transfer/160e2d6af87585ec/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/core_detect/a4ee67ba91e7f31d/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/crossbeam-utils/5010f574fc5df922/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/dashmap/cfe970e7d00d0b3f/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/errno/87ab446aa3dfccd0/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/fallible-iterator/d58156c62d9213cf/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/fallible-streaming-iterator/f626f65087f5b7d2/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/fastrand/be3f2a2e424bc299/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/fnv/d60e9e1bcf0f2cc0/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/foldhash/49766d3e43bc9284/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/getrandom/1b83e93b08570e52/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/getrandom/98e7c1f2fa9091cd/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/hashbrown/0ff487bb1d8b60f3/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/hashbrown/1de838a506a2e3fa/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/hashlink/e93025c4fd1e6195/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/httpdate/57740c0c47ed43b2/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/id-set/af0ed4914a1e4816/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/itoa/2be51f90698f7b8c/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/libc/dd5cc5c8b0aae8c9/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/libsqlite3-sys/ed0557955b35a106/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/lock_api/85b0ffe004e64d2f/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/log/45c7a9fbe3ae0c3d/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/memchr/8544779720a29534/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/nohash-hasher/13ad06b6b865fe2b/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/num-traits/cdf7a68dbc147bf4/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/once_cell/be7c4c2b89ee106c/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/parking_lot/f27e3421d58e2ba5/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/parking_lot_core/e42afd19d348676a/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/ppv-lite86/56ec936b4bb1d6be/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/quick-error/c24a91a29a7b29df/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/rand/41f4ee975910f3a2/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/rand/952b297e8300e188/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/rand_chacha/fbfcadd7b2b43e2f/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/rand_core/2bcdfc9a629ee714/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/rand_core/77e903ab1f1bed79/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/rand_xorshift/3cf7e839c93ccabe/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/regex-syntax/e2dd8bdea467c4c5/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/rusqlite/5540475ac74d3fa5/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/rustix/e6fa32ee11bd354f/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/rusty-fork/12daf036093f2e67/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/scopeguard/81f46309cc22e621/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/serde/bd95c3f30e9ebc47/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/serde_core/a975e1aca939d358/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/serde_derive/c2ea46530d76dee6/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/serde_json/3067d05cb3797e1e/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/smallvec/f34a0876d37f007f/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/stateright/1a8ea41b34942c8f/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/tempfile/678347d6f681486a/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/tiny_http/2f6d82d504de1895/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/unarray/12ec00569dff031b/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/wait-timeout/13c4c274efe8bf97/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/zerocopy/47dd8f7e332cce67/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/zmij/28a15af03a813634/out --extern eventstore=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/eventstore/3ccbdf17c767eb67/out/libeventstore-3ccbdf17c767eb67.rlib --extern proptest=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/proptest/5882e158ad7beeef/out/libproptest-5882e158ad7beeef.rlib --extern session=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/session/f7dd79b99b2aa44c/out/libsession-f7dd79b99b2aa44c.rlib --extern stateright=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/stateright/1a8ea41b34942c8f/out/libstateright-1a8ea41b34942c8f.rlib --extern tempfile=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/tempfile/678347d6f681486a/out/libtempfile-678347d6f681486a.rlib --force-warn=unused_crate_dependencies -L native=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/libsqlite3-sys/f7e8cb9ba03f6f01/out`
+     Running `/nix/store/54lhm9szgs564bfrcqkwpslil9rxyr9p-sccache-0.19.0/bin/sccache rustc --crate-name outbox --edition=2024 crates/outbox/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat,unused-externs-silent --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debuginfo=2 -C split-debuginfo=unpacked '--warn=clippy::use_self' '--warn=clippy::unwrap_used' --deny=unsafe_code --warn=unexpected_cfgs '--warn=clippy::todo' '--warn=clippy::suboptimal_flops' '--warn=clippy::significant_drop_tightening' '--warn=clippy::redundant_pub_crate' '--warn=clippy::redundant_clone' '--warn=clippy::pedantic' '--warn=clippy::panic' '--warn=clippy::option_if_let_else' '--warn=clippy::missing_const_for_fn' '--warn=clippy::expect_used' '--warn=clippy::doc_link_code' '--warn=clippy::all' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=00b1c496f2f630c7 -C extra-filename=-b00d35a25b268e2e --out-dir /private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/outbox/b00d35a25b268e2e/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/ahash/90a8c092e33b2b1e/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/ascii/c1cd6e0f012430d9/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/bitflags/3b5c63e0daa9e0d2/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/cfg-if/9efc7a8c8a7f54b6/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/choice/7d404b5b74bb2c00/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/chunked_transfer/160e2d6af87585ec/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/crossbeam-utils/5010f574fc5df922/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/dashmap/cfe970e7d00d0b3f/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/fallible-iterator/d58156c62d9213cf/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/fallible-streaming-iterator/f626f65087f5b7d2/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/foldhash/49766d3e43bc9284/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/getrandom/1b83e93b08570e52/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/getrandom/98e7c1f2fa9091cd/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/hashbrown/0ff487bb1d8b60f3/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/hashbrown/1de838a506a2e3fa/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/hashlink/e93025c4fd1e6195/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/httpdate/57740c0c47ed43b2/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/id-set/af0ed4914a1e4816/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/itoa/2be51f90698f7b8c/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/libc/dd5cc5c8b0aae8c9/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/libsqlite3-sys/ed0557955b35a106/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/lock_api/85b0ffe004e64d2f/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/log/45c7a9fbe3ae0c3d/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/memchr/8544779720a29534/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/nohash-hasher/13ad06b6b865fe2b/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/once_cell/be7c4c2b89ee106c/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/parking_lot/f27e3421d58e2ba5/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/parking_lot_core/e42afd19d348676a/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/ppv-lite86/56ec936b4bb1d6be/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/rand/41f4ee975910f3a2/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/rand_chacha/fbfcadd7b2b43e2f/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/rand_core/2bcdfc9a629ee714/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/rand_core/77e903ab1f1bed79/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/rusqlite/5540475ac74d3fa5/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/scopeguard/81f46309cc22e621/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/serde/bd95c3f30e9ebc47/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/serde_core/a975e1aca939d358/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/serde_derive/c2ea46530d76dee6/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/serde_json/3067d05cb3797e1e/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/smallvec/f34a0876d37f007f/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/stateright/1a8ea41b34942c8f/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/tiny_http/2f6d82d504de1895/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/zerocopy/47dd8f7e332cce67/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/zmij/28a15af03a813634/out --extern eventstore=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/eventstore/3ccbdf17c767eb67/out/libeventstore-3ccbdf17c767eb67.rmeta --extern session=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/session/f7dd79b99b2aa44c/out/libsession-f7dd79b99b2aa44c.rmeta --force-warn=unused_crate_dependencies -L native=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/libsqlite3-sys/f7e8cb9ba03f6f01/out`
+warning: unused variable: `command_id`
+   --> crates/outbox/src/lib.rs:649:23
+    |
+649 |     fn run(&mut self, command_id: &str, delivery: u64, command: Command) -> Result<Slot, Error> {
+    |                       ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_command_id`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `delivery`
+   --> crates/outbox/src/lib.rs:649:41
+    |
+649 |     fn run(&mut self, command_id: &str, delivery: u64, command: Command) -> Result<Slot, Error> {
+    |                                         ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_delivery`
+
+warning: unused variable: `command`
+   --> crates/outbox/src/lib.rs:649:56
+    |
+649 |     fn run(&mut self, command_id: &str, delivery: u64, command: Command) -> Result<Slot, Error> {
+    |                                                        ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_command`
+
+warning: function `kind` is never used
+   --> crates/outbox/src/lib.rs:358:10
+    |
+358 | const fn kind(event: Event) -> &'static str {
+    |          ^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `payload` is never used
+   --> crates/outbox/src/lib.rs:387:4
+    |
+387 | fn payload(event: Event, lease: Option<Lease>) -> String {
+    |    ^^^^^^^
+
+warning: function `encode` is never used
+   --> crates/outbox/src/lib.rs:404:4
+    |
+404 | fn encode(event: Event, lease: Option<Lease>) -> NewEvent {
+    |    ^^^^^^
+
+warning: field `policy` is never read
+   --> crates/outbox/src/lib.rs:450:5
+    |
+448 | pub struct Outbox {
+    |            ------ field in this struct
+449 |     store: Store,
+450 |     policy: Policy,
+    |     ^^^^^^
+    |
+    = note: `Outbox` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: `outbox` (lib) generated 7 warnings (7 duplicates)
+     Running `/nix/store/54lhm9szgs564bfrcqkwpslil9rxyr9p-sccache-0.19.0/bin/sccache rustc --crate-name grid --edition=2024 crates/outbox/tests/grid.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat,unused-externs-silent --emit=dep-info,link -C embed-bitcode=no -C debuginfo=2 -C split-debuginfo=unpacked '--warn=clippy::use_self' '--warn=clippy::unwrap_used' --deny=unsafe_code --warn=unexpected_cfgs '--warn=clippy::todo' '--warn=clippy::suboptimal_flops' '--warn=clippy::significant_drop_tightening' '--warn=clippy::redundant_pub_crate' '--warn=clippy::redundant_clone' '--warn=clippy::pedantic' '--warn=clippy::panic' '--warn=clippy::option_if_let_else' '--warn=clippy::missing_const_for_fn' '--warn=clippy::expect_used' '--warn=clippy::doc_link_code' '--warn=clippy::all' --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=ad39ba60b6b5151c -C extra-filename=-2a3917869f62f3b5 --out-dir /private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/outbox/2a3917869f62f3b5/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/ahash/90a8c092e33b2b1e/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/ascii/c1cd6e0f012430d9/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/bit-set/cd464fb3246dc705/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/bit-vec/a36a47710f03257d/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/bitflags/3b5c63e0daa9e0d2/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/cfg-if/9efc7a8c8a7f54b6/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/chacha20/9d5859ed61c0bdcc/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/choice/7d404b5b74bb2c00/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/chunked_transfer/160e2d6af87585ec/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/core_detect/a4ee67ba91e7f31d/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/crossbeam-utils/5010f574fc5df922/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/dashmap/cfe970e7d00d0b3f/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/errno/87ab446aa3dfccd0/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/eventstore/3ccbdf17c767eb67/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/fallible-iterator/d58156c62d9213cf/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/fallible-streaming-iterator/f626f65087f5b7d2/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/fastrand/be3f2a2e424bc299/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/fnv/d60e9e1bcf0f2cc0/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/foldhash/49766d3e43bc9284/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/getrandom/1b83e93b08570e52/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/getrandom/98e7c1f2fa9091cd/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/hashbrown/0ff487bb1d8b60f3/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/hashbrown/1de838a506a2e3fa/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/hashlink/e93025c4fd1e6195/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/httpdate/57740c0c47ed43b2/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/id-set/af0ed4914a1e4816/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/itoa/2be51f90698f7b8c/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/libc/dd5cc5c8b0aae8c9/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/libsqlite3-sys/ed0557955b35a106/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/lock_api/85b0ffe004e64d2f/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/log/45c7a9fbe3ae0c3d/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/memchr/8544779720a29534/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/nohash-hasher/13ad06b6b865fe2b/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/num-traits/cdf7a68dbc147bf4/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/once_cell/be7c4c2b89ee106c/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/parking_lot/f27e3421d58e2ba5/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/parking_lot_core/e42afd19d348676a/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/ppv-lite86/56ec936b4bb1d6be/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/quick-error/c24a91a29a7b29df/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/rand/41f4ee975910f3a2/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/rand/952b297e8300e188/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/rand_chacha/fbfcadd7b2b43e2f/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/rand_core/2bcdfc9a629ee714/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/rand_core/77e903ab1f1bed79/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/rand_xorshift/3cf7e839c93ccabe/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/regex-syntax/e2dd8bdea467c4c5/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/rusqlite/5540475ac74d3fa5/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/rustix/e6fa32ee11bd354f/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/rusty-fork/12daf036093f2e67/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/scopeguard/81f46309cc22e621/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/serde/bd95c3f30e9ebc47/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/serde_core/a975e1aca939d358/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/serde_derive/c2ea46530d76dee6/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/serde_json/3067d05cb3797e1e/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/session/f7dd79b99b2aa44c/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/smallvec/f34a0876d37f007f/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/stateright/1a8ea41b34942c8f/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/tempfile/678347d6f681486a/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/tiny_http/2f6d82d504de1895/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/unarray/12ec00569dff031b/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/wait-timeout/13c4c274efe8bf97/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/zerocopy/47dd8f7e332cce67/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/zmij/28a15af03a813634/out --extern eventstore=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/eventstore/3ccbdf17c767eb67/out/libeventstore-3ccbdf17c767eb67.rlib --extern outbox=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/outbox/b00d35a25b268e2e/out/liboutbox-b00d35a25b268e2e.rlib --extern proptest=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/proptest/5882e158ad7beeef/out/libproptest-5882e158ad7beeef.rlib --extern session=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/session/f7dd79b99b2aa44c/out/libsession-f7dd79b99b2aa44c.rlib --extern stateright=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/stateright/1a8ea41b34942c8f/out/libstateright-1a8ea41b34942c8f.rlib --extern tempfile=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/tempfile/678347d6f681486a/out/libtempfile-678347d6f681486a.rlib --force-warn=unused_crate_dependencies -L native=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/libsqlite3-sys/f7e8cb9ba03f6f01/out`
+     Running `/nix/store/54lhm9szgs564bfrcqkwpslil9rxyr9p-sccache-0.19.0/bin/sccache rustc --crate-name prop --edition=2024 crates/outbox/tests/prop.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat,unused-externs-silent --emit=dep-info,link -C embed-bitcode=no -C debuginfo=2 -C split-debuginfo=unpacked '--warn=clippy::use_self' '--warn=clippy::unwrap_used' --deny=unsafe_code --warn=unexpected_cfgs '--warn=clippy::todo' '--warn=clippy::suboptimal_flops' '--warn=clippy::significant_drop_tightening' '--warn=clippy::redundant_pub_crate' '--warn=clippy::redundant_clone' '--warn=clippy::pedantic' '--warn=clippy::panic' '--warn=clippy::option_if_let_else' '--warn=clippy::missing_const_for_fn' '--warn=clippy::expect_used' '--warn=clippy::doc_link_code' '--warn=clippy::all' --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=34044c9567153bd6 -C extra-filename=-e1299f8604c1da88 --out-dir /private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/outbox/e1299f8604c1da88/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/ahash/90a8c092e33b2b1e/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/ascii/c1cd6e0f012430d9/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/bit-set/cd464fb3246dc705/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/bit-vec/a36a47710f03257d/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/bitflags/3b5c63e0daa9e0d2/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/cfg-if/9efc7a8c8a7f54b6/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/chacha20/9d5859ed61c0bdcc/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/choice/7d404b5b74bb2c00/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/chunked_transfer/160e2d6af87585ec/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/core_detect/a4ee67ba91e7f31d/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/crossbeam-utils/5010f574fc5df922/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/dashmap/cfe970e7d00d0b3f/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/errno/87ab446aa3dfccd0/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/eventstore/3ccbdf17c767eb67/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/fallible-iterator/d58156c62d9213cf/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/fallible-streaming-iterator/f626f65087f5b7d2/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/fastrand/be3f2a2e424bc299/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/fnv/d60e9e1bcf0f2cc0/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/foldhash/49766d3e43bc9284/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/getrandom/1b83e93b08570e52/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/getrandom/98e7c1f2fa9091cd/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/hashbrown/0ff487bb1d8b60f3/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/hashbrown/1de838a506a2e3fa/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/hashlink/e93025c4fd1e6195/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/httpdate/57740c0c47ed43b2/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/id-set/af0ed4914a1e4816/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/itoa/2be51f90698f7b8c/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/libc/dd5cc5c8b0aae8c9/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/libsqlite3-sys/ed0557955b35a106/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/lock_api/85b0ffe004e64d2f/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/log/45c7a9fbe3ae0c3d/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/memchr/8544779720a29534/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/nohash-hasher/13ad06b6b865fe2b/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/num-traits/cdf7a68dbc147bf4/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/once_cell/be7c4c2b89ee106c/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/parking_lot/f27e3421d58e2ba5/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/parking_lot_core/e42afd19d348676a/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/ppv-lite86/56ec936b4bb1d6be/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/quick-error/c24a91a29a7b29df/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/rand/41f4ee975910f3a2/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/rand/952b297e8300e188/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/rand_chacha/fbfcadd7b2b43e2f/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/rand_core/2bcdfc9a629ee714/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/rand_core/77e903ab1f1bed79/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/rand_xorshift/3cf7e839c93ccabe/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/regex-syntax/e2dd8bdea467c4c5/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/rusqlite/5540475ac74d3fa5/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/rustix/e6fa32ee11bd354f/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/rusty-fork/12daf036093f2e67/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/scopeguard/81f46309cc22e621/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/serde/bd95c3f30e9ebc47/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/serde_core/a975e1aca939d358/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/serde_derive/c2ea46530d76dee6/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/serde_json/3067d05cb3797e1e/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/session/f7dd79b99b2aa44c/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/smallvec/f34a0876d37f007f/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/stateright/1a8ea41b34942c8f/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/tempfile/678347d6f681486a/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/tiny_http/2f6d82d504de1895/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/unarray/12ec00569dff031b/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/wait-timeout/13c4c274efe8bf97/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/zerocopy/47dd8f7e332cce67/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/zmij/28a15af03a813634/out --extern eventstore=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/eventstore/3ccbdf17c767eb67/out/libeventstore-3ccbdf17c767eb67.rlib --extern outbox=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/outbox/b00d35a25b268e2e/out/liboutbox-b00d35a25b268e2e.rlib --extern proptest=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/proptest/5882e158ad7beeef/out/libproptest-5882e158ad7beeef.rlib --extern session=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/session/f7dd79b99b2aa44c/out/libsession-f7dd79b99b2aa44c.rlib --extern stateright=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/stateright/1a8ea41b34942c8f/out/libstateright-1a8ea41b34942c8f.rlib --extern tempfile=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/tempfile/678347d6f681486a/out/libtempfile-678347d6f681486a.rlib --force-warn=unused_crate_dependencies -L native=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/libsqlite3-sys/f7e8cb9ba03f6f01/out`
+     Running `/nix/store/54lhm9szgs564bfrcqkwpslil9rxyr9p-sccache-0.19.0/bin/sccache rustc --crate-name model --edition=2024 crates/outbox/tests/model.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat,unused-externs-silent --emit=dep-info,link -C embed-bitcode=no -C debuginfo=2 -C split-debuginfo=unpacked '--warn=clippy::use_self' '--warn=clippy::unwrap_used' --deny=unsafe_code --warn=unexpected_cfgs '--warn=clippy::todo' '--warn=clippy::suboptimal_flops' '--warn=clippy::significant_drop_tightening' '--warn=clippy::redundant_pub_crate' '--warn=clippy::redundant_clone' '--warn=clippy::pedantic' '--warn=clippy::panic' '--warn=clippy::option_if_let_else' '--warn=clippy::missing_const_for_fn' '--warn=clippy::expect_used' '--warn=clippy::doc_link_code' '--warn=clippy::all' --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=ffa86f502cf0880a -C extra-filename=-03e8ef43aa02aba3 --out-dir /private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/outbox/03e8ef43aa02aba3/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/ahash/90a8c092e33b2b1e/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/ascii/c1cd6e0f012430d9/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/bit-set/cd464fb3246dc705/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/bit-vec/a36a47710f03257d/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/bitflags/3b5c63e0daa9e0d2/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/cfg-if/9efc7a8c8a7f54b6/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/chacha20/9d5859ed61c0bdcc/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/choice/7d404b5b74bb2c00/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/chunked_transfer/160e2d6af87585ec/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/core_detect/a4ee67ba91e7f31d/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/crossbeam-utils/5010f574fc5df922/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/dashmap/cfe970e7d00d0b3f/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/errno/87ab446aa3dfccd0/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/eventstore/3ccbdf17c767eb67/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/fallible-iterator/d58156c62d9213cf/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/fallible-streaming-iterator/f626f65087f5b7d2/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/fastrand/be3f2a2e424bc299/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/fnv/d60e9e1bcf0f2cc0/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/foldhash/49766d3e43bc9284/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/getrandom/1b83e93b08570e52/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/getrandom/98e7c1f2fa9091cd/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/hashbrown/0ff487bb1d8b60f3/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/hashbrown/1de838a506a2e3fa/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/hashlink/e93025c4fd1e6195/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/httpdate/57740c0c47ed43b2/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/id-set/af0ed4914a1e4816/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/itoa/2be51f90698f7b8c/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/libc/dd5cc5c8b0aae8c9/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/libsqlite3-sys/ed0557955b35a106/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/lock_api/85b0ffe004e64d2f/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/log/45c7a9fbe3ae0c3d/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/memchr/8544779720a29534/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/nohash-hasher/13ad06b6b865fe2b/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/num-traits/cdf7a68dbc147bf4/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/once_cell/be7c4c2b89ee106c/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/parking_lot/f27e3421d58e2ba5/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/parking_lot_core/e42afd19d348676a/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/ppv-lite86/56ec936b4bb1d6be/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/quick-error/c24a91a29a7b29df/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/rand/41f4ee975910f3a2/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/rand/952b297e8300e188/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/rand_chacha/fbfcadd7b2b43e2f/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/rand_core/2bcdfc9a629ee714/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/rand_core/77e903ab1f1bed79/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/rand_xorshift/3cf7e839c93ccabe/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/regex-syntax/e2dd8bdea467c4c5/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/rusqlite/5540475ac74d3fa5/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/rustix/e6fa32ee11bd354f/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/rusty-fork/12daf036093f2e67/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/scopeguard/81f46309cc22e621/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/serde/bd95c3f30e9ebc47/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/serde_core/a975e1aca939d358/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/serde_derive/c2ea46530d76dee6/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/serde_json/3067d05cb3797e1e/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/session/f7dd79b99b2aa44c/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/smallvec/f34a0876d37f007f/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/stateright/1a8ea41b34942c8f/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/tempfile/678347d6f681486a/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/tiny_http/2f6d82d504de1895/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/unarray/12ec00569dff031b/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/wait-timeout/13c4c274efe8bf97/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/zerocopy/47dd8f7e332cce67/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/zmij/28a15af03a813634/out --extern eventstore=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/eventstore/3ccbdf17c767eb67/out/libeventstore-3ccbdf17c767eb67.rlib --extern outbox=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/outbox/b00d35a25b268e2e/out/liboutbox-b00d35a25b268e2e.rlib --extern proptest=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/proptest/5882e158ad7beeef/out/libproptest-5882e158ad7beeef.rlib --extern session=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/session/f7dd79b99b2aa44c/out/libsession-f7dd79b99b2aa44c.rlib --extern stateright=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/stateright/1a8ea41b34942c8f/out/libstateright-1a8ea41b34942c8f.rlib --extern tempfile=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/tempfile/678347d6f681486a/out/libtempfile-678347d6f681486a.rlib --force-warn=unused_crate_dependencies -L native=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/libsqlite3-sys/f7e8cb9ba03f6f01/out`
+     Running `/nix/store/54lhm9szgs564bfrcqkwpslil9rxyr9p-sccache-0.19.0/bin/sccache rustc --crate-name outbox --edition=2024 crates/outbox/tests/outbox.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat,unused-externs-silent --emit=dep-info,link -C embed-bitcode=no -C debuginfo=2 -C split-debuginfo=unpacked '--warn=clippy::use_self' '--warn=clippy::unwrap_used' --deny=unsafe_code --warn=unexpected_cfgs '--warn=clippy::todo' '--warn=clippy::suboptimal_flops' '--warn=clippy::significant_drop_tightening' '--warn=clippy::redundant_pub_crate' '--warn=clippy::redundant_clone' '--warn=clippy::pedantic' '--warn=clippy::panic' '--warn=clippy::option_if_let_else' '--warn=clippy::missing_const_for_fn' '--warn=clippy::expect_used' '--warn=clippy::doc_link_code' '--warn=clippy::all' --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=2c87a6b7feed7c72 -C extra-filename=-05d03a5126cc3ef4 --out-dir /private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/outbox/05d03a5126cc3ef4/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/ahash/90a8c092e33b2b1e/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/ascii/c1cd6e0f012430d9/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/bit-set/cd464fb3246dc705/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/bit-vec/a36a47710f03257d/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/bitflags/3b5c63e0daa9e0d2/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/cfg-if/9efc7a8c8a7f54b6/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/chacha20/9d5859ed61c0bdcc/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/choice/7d404b5b74bb2c00/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/chunked_transfer/160e2d6af87585ec/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/core_detect/a4ee67ba91e7f31d/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/crossbeam-utils/5010f574fc5df922/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/dashmap/cfe970e7d00d0b3f/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/errno/87ab446aa3dfccd0/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/eventstore/3ccbdf17c767eb67/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/fallible-iterator/d58156c62d9213cf/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/fallible-streaming-iterator/f626f65087f5b7d2/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/fastrand/be3f2a2e424bc299/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/fnv/d60e9e1bcf0f2cc0/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/foldhash/49766d3e43bc9284/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/getrandom/1b83e93b08570e52/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/getrandom/98e7c1f2fa9091cd/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/hashbrown/0ff487bb1d8b60f3/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/hashbrown/1de838a506a2e3fa/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/hashlink/e93025c4fd1e6195/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/httpdate/57740c0c47ed43b2/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/id-set/af0ed4914a1e4816/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/itoa/2be51f90698f7b8c/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/libc/dd5cc5c8b0aae8c9/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/libsqlite3-sys/ed0557955b35a106/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/lock_api/85b0ffe004e64d2f/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/log/45c7a9fbe3ae0c3d/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/memchr/8544779720a29534/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/nohash-hasher/13ad06b6b865fe2b/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/num-traits/cdf7a68dbc147bf4/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/once_cell/be7c4c2b89ee106c/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/parking_lot/f27e3421d58e2ba5/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/parking_lot_core/e42afd19d348676a/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/ppv-lite86/56ec936b4bb1d6be/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/quick-error/c24a91a29a7b29df/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/rand/41f4ee975910f3a2/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/rand/952b297e8300e188/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/rand_chacha/fbfcadd7b2b43e2f/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/rand_core/2bcdfc9a629ee714/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/rand_core/77e903ab1f1bed79/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/rand_xorshift/3cf7e839c93ccabe/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/regex-syntax/e2dd8bdea467c4c5/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/rusqlite/5540475ac74d3fa5/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/rustix/e6fa32ee11bd354f/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/rusty-fork/12daf036093f2e67/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/scopeguard/81f46309cc22e621/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/serde/bd95c3f30e9ebc47/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/serde_core/a975e1aca939d358/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/serde_derive/c2ea46530d76dee6/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/serde_json/3067d05cb3797e1e/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/session/f7dd79b99b2aa44c/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/smallvec/f34a0876d37f007f/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/stateright/1a8ea41b34942c8f/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/tempfile/678347d6f681486a/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/tiny_http/2f6d82d504de1895/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/unarray/12ec00569dff031b/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/wait-timeout/13c4c274efe8bf97/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/zerocopy/47dd8f7e332cce67/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/zmij/28a15af03a813634/out --extern eventstore=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/eventstore/3ccbdf17c767eb67/out/libeventstore-3ccbdf17c767eb67.rlib --extern outbox=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/outbox/b00d35a25b268e2e/out/liboutbox-b00d35a25b268e2e.rlib --extern proptest=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/proptest/5882e158ad7beeef/out/libproptest-5882e158ad7beeef.rlib --extern session=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/session/f7dd79b99b2aa44c/out/libsession-f7dd79b99b2aa44c.rlib --extern stateright=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/stateright/1a8ea41b34942c8f/out/libstateright-1a8ea41b34942c8f.rlib --extern tempfile=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/tempfile/678347d6f681486a/out/libtempfile-678347d6f681486a.rlib --force-warn=unused_crate_dependencies -L native=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/libsqlite3-sys/f7e8cb9ba03f6f01/out`
+warning: `outbox` (lib test) generated 7 warnings (run `cargo fix --lib -p outbox --tests` to apply 3 suggestions)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.49s
+  Executable `/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/outbox/8f978f85e4a338ac/out/outbox-8f978f85e4a338ac`
+  Executable `/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/outbox/2a3917869f62f3b5/out/grid-2a3917869f62f3b5`
+  Executable `/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/outbox/03e8ef43aa02aba3/out/model-03e8ef43aa02aba3`
+  Executable `/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/outbox/05d03a5126cc3ef4/out/outbox-05d03a5126cc3ef4`
+  Executable `/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/outbox/e1299f8604c1da88/out/prop-e1299f8604c1da88`
+
+*** result: Success
+
+*** /nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo test --verbose --package=outbox@2026.11.1
+       Fresh cfg-if v1.0.5
+       Fresh rand_core v0.10.1
+       Fresh once_cell v1.21.4
+       Fresh smallvec v1.16.6
+       Fresh unicode-ident v1.0.27
+       Fresh libc v0.2.191
+       Fresh bitflags v2.13.2
+       Fresh shlex v2.0.1
+       Fresh find-msvc-tools v0.1.17
+       Fresh getrandom v0.4.3
+       Fresh zerocopy v0.8.64
+       Fresh proc-macro2 v1.0.107
+       Fresh getrandom v0.3.4
+       Fresh cc v1.13.0
+       Fresh scopeguard v1.2.0
+       Fresh vcpkg v0.2.15
+       Fresh pkg-config v0.3.34
+       Fresh quote v1.0.47
+       Fresh version_check v0.9.5
+       Fresh serde_core v1.0.229
+       Fresh ppv-lite86 v0.2.21
+       Fresh parking_lot_core v0.9.12
+       Fresh lock_api v0.4.14
+       Fresh rand_core v0.9.5
+       Fresh syn v3.0.10
+       Fresh foldhash v0.2.0
+       Fresh crossbeam-utils v0.8.23
+       Fresh rand_chacha v0.9.0
+       Fresh errno v0.3.15
+       Fresh hashbrown v0.17.2
+       Fresh zmij v1.0.23
+       Fresh serde_derive v1.0.229
+       Fresh log v0.4.35
+       Fresh chunked_transfer v1.5.0
+       Fresh memchr v2.8.3
+       Fresh hashbrown v0.14.5
+       Fresh httpdate v1.0.3
+       Fresh ascii v1.1.0
+       Fresh itoa v1.0.19
+       Fresh autocfg v1.5.1
+       Fresh dashmap v6.2.1
+       Fresh serde v1.0.229
+       Fresh rustix v1.1.6
+       Fresh ahash v0.8.13
+       Fresh hashlink v0.12.2
+       Fresh libsqlite3-sys v0.40.0
+       Fresh rand v0.9.5
+       Fresh parking_lot v0.12.5
+       Fresh tiny_http v0.12.0
+       Fresh serde_json v1.0.154
+       Fresh choice v0.0.2
+       Fresh fallible-streaming-iterator v0.1.9
+       Fresh nohash-hasher v0.2.0
+       Fresh id-set v0.2.2
+       Fresh fastrand v2.5.0
+       Fresh fallible-iterator v0.3.0
+       Fresh wait-timeout v0.2.1
+       Fresh quick-error v1.2.3
+       Fresh rusqlite v0.43.0
+       Fresh stateright v0.31.0
+       Fresh tempfile v3.27.0
+       Fresh bit-vec v0.10.2
+       Fresh fnv v1.0.7
+       Fresh rand v0.10.4
+       Fresh chacha20 v0.10.2
+       Fresh rand_xorshift v0.5.0
+       Fresh regex-syntax v0.8.12
+       Fresh unarray v0.1.4
+       Fresh session v2026.11.1 (/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/crates/session)
+       Fresh num-traits v0.2.19
+       Fresh rusty-fork v0.3.1
+       Fresh bit-set v0.11.1
+       Fresh eventstore v2026.11.1 (/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/crates/eventstore)
+       Fresh core_detect v1.0.0
+       Fresh proptest v1.12.0
+warning: unused variable: `command_id`
+   --> crates/outbox/src/lib.rs:649:23
+    |
+649 |     fn run(&mut self, command_id: &str, delivery: u64, command: Command) -> Result<Slot, Error> {
+    |                       ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_command_id`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `delivery`
+   --> crates/outbox/src/lib.rs:649:41
+    |
+649 |     fn run(&mut self, command_id: &str, delivery: u64, command: Command) -> Result<Slot, Error> {
+    |                                         ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_delivery`
+
+warning: unused variable: `command`
+   --> crates/outbox/src/lib.rs:649:56
+    |
+649 |     fn run(&mut self, command_id: &str, delivery: u64, command: Command) -> Result<Slot, Error> {
+    |                                                        ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_command`
+
+warning: function `kind` is never used
+   --> crates/outbox/src/lib.rs:358:10
+    |
+358 | const fn kind(event: Event) -> &'static str {
+    |          ^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `payload` is never used
+   --> crates/outbox/src/lib.rs:387:4
+    |
+387 | fn payload(event: Event, lease: Option<Lease>) -> String {
+    |    ^^^^^^^
+
+warning: function `encode` is never used
+   --> crates/outbox/src/lib.rs:404:4
+    |
+404 | fn encode(event: Event, lease: Option<Lease>) -> NewEvent {
+    |    ^^^^^^
+
+warning: field `policy` is never read
+   --> crates/outbox/src/lib.rs:450:5
+    |
+448 | pub struct Outbox {
+    |            ------ field in this struct
+449 |     store: Store,
+450 |     policy: Policy,
+    |     ^^^^^^
+    |
+    = note: `Outbox` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: `outbox` (lib) generated 7 warnings (run `cargo fix --lib -p outbox` to apply 3 suggestions)
+       Fresh outbox v2026.11.1 (/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/crates/outbox)
+warning: `outbox` (lib test) generated 7 warnings (7 duplicates)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.06s
+     Running `/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/outbox/8f978f85e4a338ac/out/outbox-8f978f85e4a338ac`
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running `/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/outbox/2a3917869f62f3b5/out/grid-2a3917869f62f3b5`
+
+running 13 tests
+test another_worker_cannot_use_the_lease ... ok
+test cancel_is_allowed_from_three_phases ... ok
+test a_new_slot_is_open_and_unleased ... ok
+test a_new_slot_refuses_everything_but_enqueue ... ok
+test attempts_limit_turns_retry_into_fail ... ok
+test claim_takes_the_deadline_from_the_policy ... ok
+test lease_ends_at_its_deadline ... ok
+test reap_of_the_last_attempt_fails_the_delivery ... ok
+test reap_retries_a_claimed_delivery ... ok
+test terminal_slots_refuse_everything ... ok
+test every_resting_phase_is_reachable ... ok
+test grid_matches_the_reference_for_every_slot_and_command ... ok
+test emitted_events_always_fold_on_the_session_machine ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running `/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/outbox/03e8ef43aa02aba3/out/model-03e8ef43aa02aba3`
+
+running 2 tests
+test every_reachable_state_satisfies_the_always_properties ... ok
+test checker_explores_every_state_and_finds_every_property ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+     Running `/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-1Pfy3P.tmp/target/debug/build/outbox/05d03a5126cc3ef4/out/outbox-05d03a5126cc3ef4`
+
+running 19 tests
+test a_delivery_runs_from_pending_to_succeeded ... FAILED
+test a_command_id_belongs_to_exactly_one_stream ... FAILED
+test abandon_retries_then_fails_on_the_last_attempt ... FAILED
+test deliveries_lists_every_stream_in_numeric_order ... FAILED
+test cancel_finishes_a_pending_delivery ... FAILED
+test errors_explain_themselves ... ok
+test reap_is_refused_before_the_deadline ... FAILED
+test a_file_keeps_the_slot_and_the_lease ... FAILED
+test replays_with_the_same_command_id_are_harmless ... FAILED
+test a_duplicate_command_is_refused_and_writes_nothing ... FAILED
+test a_reload_clears_a_reaped_lease ... FAILED
+test unknown_deliveries_are_reported ... FAILED
+test a_delivery_stream_with_a_non_numeric_name_is_corrupt ... ok
+test stored_events_use_the_documented_stream_and_payloads ... FAILED
+test an_unknown_event_kind_is_corrupt ... ok
+test streams_that_are_not_deliveries_are_skipped ... FAILED
+test a_bad_claim_payload_is_corrupt ... ok
+test a_refused_corrupt_stream_is_not_written ... ok
+test a_racing_worker_loses_with_a_version_conflict ... FAILED
+
+failures:
+
+---- a_delivery_runs_from_pending_to_succeeded stdout ----
+Error: UnknownDelivery
+
+---- a_command_id_belongs_to_exactly_one_stream stdout ----
+Error: "expected CommandReused, got Ok(())"
+
+---- abandon_retries_then_fails_on_the_last_attempt stdout ----
+Error: Corrupt
+
+---- deliveries_lists_every_stream_in_numeric_order stdout ----
+
+thread 'deliveries_lists_every_stream_in_numeric_order' (7315999) panicked at crates/outbox/tests/outbox.rs:445:5:
+assertion `left == right` failed
+  left: []
+ right: [2, 10, 33]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- cancel_finishes_a_pending_delivery stdout ----
+Error: UnknownDelivery
+
+---- reap_is_refused_before_the_deadline stdout ----
+Error: Corrupt
+
+---- a_file_keeps_the_slot_and_the_lease stdout ----
+Error: Corrupt
+
+---- replays_with_the_same_command_id_are_harmless stdout ----
+Error: UnknownDelivery
+
+---- a_duplicate_command_is_refused_and_writes_nothing stdout ----
+Error: "expected NotAllowed, got Ok(())"
+
+---- a_reload_clears_a_reaped_lease stdout ----
+Error: Corrupt
+
+---- unknown_deliveries_are_reported stdout ----
+Error: "expected UnknownDelivery, got Err(Corrupt)"
+
+---- stored_events_use_the_documented_stream_and_payloads stdout ----
+Error: Corrupt
+
+---- streams_that_are_not_deliveries_are_skipped stdout ----
+
+thread 'streams_that_are_not_deliveries_are_skipped' (7316004) panicked at crates/outbox/tests/outbox.rs:460:5:
+assertion `left == right` failed: a stream outside the delivery prefix is not a delivery
+  left: []
+ right: [4]
+
+---- a_racing_worker_loses_with_a_version_conflict stdout ----
+
+thread 'a_racing_worker_loses_with_a_version_conflict' (7315993) panicked at crates/outbox/tests/outbox.rs:418:9:
+assertion `left == right` failed: round 0: Err(Corrupt) and Err(Corrupt)
+  left: 0
+ right: 1
+
+
+failures:
+    a_command_id_belongs_to_exactly_one_stream
+    a_delivery_runs_from_pending_to_succeeded
+    a_duplicate_command_is_refused_and_writes_nothing
+    a_file_keeps_the_slot_and_the_lease
+    a_racing_worker_loses_with_a_version_conflict
+    a_reload_clears_a_reaped_lease
+    abandon_retries_then_fails_on_the_last_attempt
+    cancel_finishes_a_pending_delivery
+    deliveries_lists_every_stream_in_numeric_order
+    reap_is_refused_before_the_deadline
+    replays_with_the_same_command_id_are_harmless
+    stored_events_use_the_documented_stream_and_payloads
+    streams_that_are_not_deliveries_are_skipped
+    unknown_deliveries_are_reported
+
+test result: FAILED. 5 passed; 14 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+error: test failed, to rerun pass `-p outbox --test outbox`
+
+*** result: Failure(101)

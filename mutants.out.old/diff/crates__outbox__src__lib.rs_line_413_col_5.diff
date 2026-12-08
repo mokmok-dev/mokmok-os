@@ -1,0 +1,46 @@
+--- crates/outbox/src/lib.rs
++++ replace fold -> Result<Slot, Error> with Ok(Default::default())
+@@ -405,42 +405,17 @@
+     NewEvent {
+         kind: kind(event).to_owned(),
+         payload: payload(event, lease),
+     }
+ }
+ 
+ /// Fold the stored events of one delivery into a [`Slot`].
+ fn fold(events: &[StoredEvent]) -> Result<Slot, Error> {
+-    let mut state: Option<Slot> = None;
+-    for stored in events {
+-        let event = parse_kind(&stored.kind)?;
+-        if let Event::Enqueue = event {
+-            if state.is_some() {
+-                return Err(Error::Corrupt);
+-            }
+-            state = Some(Slot::new());
+-            continue;
+-        }
+-        let current = state.ok_or(Error::Corrupt)?;
+-        let session_event = event.session().ok_or(Error::Corrupt)?;
+-        let session = current.session.apply(session_event).ok_or(Error::Corrupt)?;
+-        let lease = match event {
+-            Event::Claim => Some(parse_lease(&stored.payload)?),
+-            Event::Start => current.lease,
+-            Event::Enqueue
+-            | Event::Expire
+-            | Event::Retry
+-            | Event::Succeed
+-            | Event::Fail
+-            | Event::Cancel => None,
+-        };
+-        state = Some(Slot { session, lease });
+-    }
+-    state.ok_or(Error::UnknownDelivery)
++    Ok(Default::default()) /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// The stream that holds one delivery.
+ fn stream_name(delivery: u64) -> String {
+     format!("{STREAM_PREFIX}{delivery}")
+ }
+ 
+ /// A leased outbox backed by an [`eventstore::Store`].

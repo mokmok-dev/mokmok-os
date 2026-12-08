@@ -1,0 +1,24 @@
+--- crates/eventstore/src/lib.rs
++++ replace <impl std::error::Error for Error>::source -> Option<&(dyn std::error::Error +'static)> with Some(Box::leak(Box::new(Default::default())))
+@@ -136,20 +136,17 @@
+             Self::Db(error) => write!(f, "database error: {error}"),
+             Self::Append(error) => error.fmt(f),
+         }
+     }
+ }
+ 
+ impl std::error::Error for Error {
+     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
+-        match self {
+-            Self::Db(error) => Some(error),
+-            Self::Append(_) => None,
+-        }
++        Some(Box::leak(Box::new(Default::default()))) /* ~ changed by cargo-mutants ~ */
+     }
+ }
+ 
+ impl From<rusqlite::Error> for Error {
+     fn from(error: rusqlite::Error) -> Self {
+         Self::Db(error)
+     }
+ }

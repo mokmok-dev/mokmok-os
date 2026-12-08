@@ -1,0 +1,21 @@
+--- crates/eventstore/src/lib.rs
++++ replace == with != in Store::append
+@@ -213,17 +213,17 @@
+         expected: u64,
+         events: &[NewEvent],
+     ) -> Result<u64, Error> {
+         let tx = self
+             .conn
+             .transaction_with_behavior(TransactionBehavior::Immediate)?;
+ 
+         let version = if let Some((receipt_stream, version)) = receipt_in(&tx, command_id)? {
+-            if receipt_stream == stream {
++            if receipt_stream != /* ~ changed by cargo-mutants ~ */ stream {
+                 version
+             } else {
+                 return Err(AppendError::CommandReused.into());
+             }
+         } else {
+             let actual = max_version(&tx, stream)?;
+             if actual != expected {
+                 return Err(AppendError::VersionConflict { expected, actual }.into());

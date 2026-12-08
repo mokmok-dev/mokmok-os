@@ -1,0 +1,52 @@
+--- crates/eventstore/src/lib.rs
++++ replace Store::append -> Result<u64, Error> with Ok(0)
+@@ -208,48 +208,17 @@
+     /// write.
+     pub fn append(
+         &mut self,
+         command_id: &str,
+         stream: &str,
+         expected: u64,
+         events: &[NewEvent],
+     ) -> Result<u64, Error> {
+-        let tx = self
+-            .conn
+-            .transaction_with_behavior(TransactionBehavior::Immediate)?;
+-
+-        let version = if let Some((receipt_stream, version)) = receipt_in(&tx, command_id)? {
+-            if receipt_stream == stream {
+-                version
+-            } else {
+-                return Err(AppendError::CommandReused.into());
+-            }
+-        } else {
+-            let actual = max_version(&tx, stream)?;
+-            if actual != expected {
+-                return Err(AppendError::VersionConflict { expected, actual }.into());
+-            }
+-            let mut version = expected;
+-            for event in events {
+-                version += 1;
+-                tx.execute(
+-                    "INSERT INTO events (stream_id, version, kind, payload) VALUES (?1, ?2, ?3, ?4)",
+-                    params![stream, version, event.kind, event.payload],
+-                )?;
+-            }
+-            tx.execute(
+-                "INSERT INTO receipts (command_id, stream_id, version) VALUES (?1, ?2, ?3)",
+-                params![command_id, stream, version],
+-            )?;
+-            version
+-        };
+-
+-        tx.commit()?;
+-        Ok(version)
++        Ok(0) /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// Every event of `stream`, oldest first.
+     ///
+     /// # Errors
+     ///
+     /// Fails when the query cannot run or a row cannot be read.
+     pub fn load(&self, stream: &str) -> Result<Vec<StoredEvent>, Error> {

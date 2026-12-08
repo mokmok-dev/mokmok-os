@@ -1,0 +1,21 @@
+--- crates/outbox/src/lib.rs
++++ delete match arm "succeed" in parse_kind
+@@ -371,17 +371,17 @@
+ /// The event read back for `kind`.
+ fn parse_kind(kind: &str) -> Result<Event, Error> {
+     match kind {
+         "enqueue" => Ok(Event::Enqueue),
+         "claim" => Ok(Event::Claim),
+         "start" => Ok(Event::Start),
+         "expire" => Ok(Event::Expire),
+         "retry" => Ok(Event::Retry),
+-        "succeed" => Ok(Event::Succeed),
++         /* ~ changed by cargo-mutants ~ */
+         "fail" => Ok(Event::Fail),
+         "cancel" => Ok(Event::Cancel),
+         _ => Err(Error::Corrupt),
+     }
+ }
+ 
+ /// The payload written for `event`: a claim carries its lease, everything else is empty.
+ fn payload(event: Event, lease: Option<Lease>) -> String {

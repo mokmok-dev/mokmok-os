@@ -1,0 +1,22 @@
+--- crates/outbox/src/lib.rs
++++ replace Outbox::cancel -> Result<(), Error> with Ok(())
+@@ -591,18 +591,17 @@
+     /// Call off a pending, claimed or running delivery.
+     ///
+     /// # Errors
+     ///
+     /// Fails with [`Error::UnknownDelivery`] when the delivery was never enqueued, with
+     /// [`Error::NotAllowed`] when it already finished, and with [`Error::Store`] when a
+     /// racing writer already advanced the stream.
+     pub fn cancel(&mut self, command_id: &str, delivery: u64) -> Result<(), Error> {
+-        self.run(command_id, delivery, Command::Cancel)?;
+-        Ok(())
++        Ok(()) /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// The current state of a delivery.
+     ///
+     /// # Errors
+     ///
+     /// Fails with [`Error::UnknownDelivery`] when the delivery was never enqueued, with
+     /// [`Error::Corrupt`] when its events cannot be folded, and with [`Error::Store`]

@@ -1,0 +1,21 @@
+--- crates/outbox/src/lib.rs
++++ delete ! in Outbox::run
+@@ -656,17 +656,17 @@
+             Some(fold(&events)?)
+         };
+ 
+         if self.store.receipt(command_id)?.is_some() {
+             self.store.append(command_id, &stream, expected, &[])?;
+             return current.ok_or(Error::UnknownDelivery);
+         }
+ 
+-        if current.is_none() && !matches!(command, Command::Enqueue) {
++        if current.is_none() &&  /* ~ changed by cargo-mutants ~ */matches!(command, Command::Enqueue) {
+             return Err(Error::UnknownDelivery);
+         }
+ 
+         let Some((next, produced)) = decide(current, command, self.policy) else {
+             return Err(Error::NotAllowed);
+         };
+         let new_events: Vec<NewEvent> = produced
+             .iter()

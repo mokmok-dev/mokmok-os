@@ -1,0 +1,24 @@
+--- crates/outbox/src/lib.rs
++++ replace Outbox::open -> Result<Self, Error> with Ok(Default::default())
+@@ -464,20 +464,17 @@
+     }
+ 
+     /// Open the outbox in the file at `path`, creating it when it is missing.
+     ///
+     /// # Errors
+     ///
+     /// Fails when the store cannot be opened.
+     pub fn open(path: impl AsRef<Path>, policy: Policy) -> Result<Self, Error> {
+-        Ok(Self {
+-            store: Store::open(path)?,
+-            policy,
+-        })
++        Ok(Default::default()) /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// Queue a new delivery.
+     ///
+     /// # Errors
+     ///
+     /// Fails with [`Error::NotAllowed`] when the delivery is not new.
+     pub fn enqueue(&mut self, command_id: &str, delivery: u64) -> Result<(), Error> {

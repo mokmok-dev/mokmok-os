@@ -1,0 +1,21 @@
+--- crates/outbox/src/lib.rs
++++ delete match arm "claim" in parse_kind
+@@ -367,17 +367,17 @@
+         Event::Cancel => "cancel",
+     }
+ }
+ 
+ /// The event read back for `kind`.
+ fn parse_kind(kind: &str) -> Result<Event, Error> {
+     match kind {
+         "enqueue" => Ok(Event::Enqueue),
+-        "claim" => Ok(Event::Claim),
++         /* ~ changed by cargo-mutants ~ */
+         "start" => Ok(Event::Start),
+         "expire" => Ok(Event::Expire),
+         "retry" => Ok(Event::Retry),
+         "succeed" => Ok(Event::Succeed),
+         "fail" => Ok(Event::Fail),
+         "cancel" => Ok(Event::Cancel),
+         _ => Err(Error::Corrupt),
+     }

@@ -1,0 +1,3 @@
+crates/eventstore/src/lib.rs:299:9: replace Store::streams -> Result<Vec<String>, Error> with Ok(vec![])
+crates/eventstore/src/lib.rs:299:9: replace Store::streams -> Result<Vec<String>, Error> with Ok(vec!["xyzzy".into()])
+crates/eventstore/src/lib.rs:299:9: replace Store::streams -> Result<Vec<String>, Error> with Ok(vec![String::new()])

@@ -1,0 +1,24 @@
+--- crates/eventstore/src/lib.rs
++++ replace <impl fmt::Display for Error>::fmt -> fmt::Result with Ok(Default::default())
+@@ -127,20 +127,17 @@
+         }
+     }
+ }
+ 
+ impl std::error::Error for AppendError {}
+ 
+ impl fmt::Display for Error {
+     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+-        match self {
+-            Self::Db(error) => write!(f, "database error: {error}"),
+-            Self::Append(error) => error.fmt(f),
+-        }
++        Ok(Default::default()) /* ~ changed by cargo-mutants ~ */
+     }
+ }
+ 
+ impl std::error::Error for Error {
+     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
+         match self {
+             Self::Db(error) => Some(error),
+             Self::Append(_) => None,

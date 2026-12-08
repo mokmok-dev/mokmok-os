@@ -1,0 +1,6580 @@
+{
+  "outcomes": [
+    {
+      "scenario": "Baseline",
+      "summary": "Success",
+      "log_path": "log/baseline.log",
+      "diff_path": null,
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 6.92413925,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=eventstore@2026.11.1",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 3.763910083,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=eventstore@2026.11.1",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/eventstore/src/lib.rs:111:9: replace Error::append -> Option<AppendError> with None",
+          "package": "eventstore",
+          "file": "crates/eventstore/src/lib.rs",
+          "function": {
+            "function_name": "Error::append",
+            "return_type": "-> Option<AppendError>",
+            "span": {
+              "start": {
+                "line": 108,
+                "column": 5
+              },
+              "end": {
+                "line": 115,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 111,
+              "column": 9
+            },
+            "end": {
+              "line": 114,
+              "column": 10
+            }
+          },
+          "replacement": "None",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__eventstore__src__lib.rs_line_111_col_9.log",
+      "diff_path": "diff/crates__eventstore__src__lib.rs_line_111_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.903366792,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 2.47985925,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/eventstore/src/lib.rs:144:9: replace <impl std::error::Error for Error>::source -> Option<&(dyn std::error::Error +'static)> with None",
+          "package": "eventstore",
+          "file": "crates/eventstore/src/lib.rs",
+          "function": {
+            "function_name": "<impl std::error::Error for Error>::source",
+            "return_type": "-> Option<&(dyn std::error::Error +'static)>",
+            "span": {
+              "start": {
+                "line": 143,
+                "column": 5
+              },
+              "end": {
+                "line": 148,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 144,
+              "column": 9
+            },
+            "end": {
+              "line": 147,
+              "column": 10
+            }
+          },
+          "replacement": "None",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__eventstore__src__lib.rs_line_144_col_9.log",
+      "diff_path": "diff/crates__eventstore__src__lib.rs_line_144_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.011744083,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.658676958,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/eventstore/src/lib.rs:111:9: replace Error::append -> Option<AppendError> with Some(Default::default())",
+          "package": "eventstore",
+          "file": "crates/eventstore/src/lib.rs",
+          "function": {
+            "function_name": "Error::append",
+            "return_type": "-> Option<AppendError>",
+            "span": {
+              "start": {
+                "line": 108,
+                "column": 5
+              },
+              "end": {
+                "line": 115,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 111,
+              "column": 9
+            },
+            "end": {
+              "line": 114,
+              "column": 10
+            }
+          },
+          "replacement": "Some(Default::default())",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "Unviable",
+      "log_path": "log/crates__eventstore__src__lib.rs_line_111_col_9_001.log",
+      "diff_path": "diff/crates__eventstore__src__lib.rs_line_111_col_9_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 7.078211166,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/eventstore/src/lib.rs:144:9: replace <impl std::error::Error for Error>::source -> Option<&(dyn std::error::Error +'static)> with Some(Box::leak(Box::new(Default::default())))",
+          "package": "eventstore",
+          "file": "crates/eventstore/src/lib.rs",
+          "function": {
+            "function_name": "<impl std::error::Error for Error>::source",
+            "return_type": "-> Option<&(dyn std::error::Error +'static)>",
+            "span": {
+              "start": {
+                "line": 143,
+                "column": 5
+              },
+              "end": {
+                "line": 148,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 144,
+              "column": 9
+            },
+            "end": {
+              "line": 147,
+              "column": 10
+            }
+          },
+          "replacement": "Some(Box::leak(Box::new(Default::default())))",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "Unviable",
+      "log_path": "log/crates__eventstore__src__lib.rs_line_144_col_9_001.log",
+      "diff_path": "diff/crates__eventstore__src__lib.rs_line_144_col_9_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.377288458,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/eventstore/src/lib.rs:153:9: replace <impl From<rusqlite::Error> for Error>::from -> Self with Default::default()",
+          "package": "eventstore",
+          "file": "crates/eventstore/src/lib.rs",
+          "function": {
+            "function_name": "<impl From<rusqlite::Error> for Error>::from",
+            "return_type": "-> Self",
+            "span": {
+              "start": {
+                "line": 152,
+                "column": 5
+              },
+              "end": {
+                "line": 154,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 153,
+              "column": 9
+            },
+            "end": {
+              "line": 153,
+              "column": 24
+            }
+          },
+          "replacement": "Default::default()",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "Unviable",
+      "log_path": "log/crates__eventstore__src__lib.rs_line_153_col_9.log",
+      "diff_path": "diff/crates__eventstore__src__lib.rs_line_153_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.383766958,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/eventstore/src/lib.rs:159:9: replace <impl From<AppendError> for Error>::from -> Self with Default::default()",
+          "package": "eventstore",
+          "file": "crates/eventstore/src/lib.rs",
+          "function": {
+            "function_name": "<impl From<AppendError> for Error>::from",
+            "return_type": "-> Self",
+            "span": {
+              "start": {
+                "line": 158,
+                "column": 5
+              },
+              "end": {
+                "line": 160,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 159,
+              "column": 9
+            },
+            "end": {
+              "line": 159,
+              "column": 28
+            }
+          },
+          "replacement": "Default::default()",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "Unviable",
+      "log_path": "log/crates__eventstore__src__lib.rs_line_159_col_9.log",
+      "diff_path": "diff/crates__eventstore__src__lib.rs_line_159_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.323962667,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/eventstore/src/lib.rs:177:9: replace Store::open_in_memory -> Result<Self, Error> with Ok(Default::default())",
+          "package": "eventstore",
+          "file": "crates/eventstore/src/lib.rs",
+          "function": {
+            "function_name": "Store::open_in_memory",
+            "return_type": "-> Result<Self, Error>",
+            "span": {
+              "start": {
+                "line": 170,
+                "column": 5
+              },
+              "end": {
+                "line": 178,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 177,
+              "column": 9
+            },
+            "end": {
+              "line": 177,
+              "column": 53
+            }
+          },
+          "replacement": "Ok(Default::default())",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "Unviable",
+      "log_path": "log/crates__eventstore__src__lib.rs_line_177_col_9.log",
+      "diff_path": "diff/crates__eventstore__src__lib.rs_line_177_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.319092542,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/eventstore/src/lib.rs:187:9: replace Store::open -> Result<Self, Error> with Ok(Default::default())",
+          "package": "eventstore",
+          "file": "crates/eventstore/src/lib.rs",
+          "function": {
+            "function_name": "Store::open",
+            "return_type": "-> Result<Self, Error>",
+            "span": {
+              "start": {
+                "line": 180,
+                "column": 5
+              },
+              "end": {
+                "line": 188,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 187,
+              "column": 9
+            },
+            "end": {
+              "line": 187,
+              "column": 47
+            }
+          },
+          "replacement": "Ok(Default::default())",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "Unviable",
+      "log_path": "log/crates__eventstore__src__lib.rs_line_187_col_9.log",
+      "diff_path": "diff/crates__eventstore__src__lib.rs_line_187_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.328306833,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/eventstore/src/lib.rs:192:9: replace Store::prepare -> Result<Self, Error> with Ok(Default::default())",
+          "package": "eventstore",
+          "file": "crates/eventstore/src/lib.rs",
+          "function": {
+            "function_name": "Store::prepare",
+            "return_type": "-> Result<Self, Error>",
+            "span": {
+              "start": {
+                "line": 190,
+                "column": 5
+              },
+              "end": {
+                "line": 194,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 192,
+              "column": 9
+            },
+            "end": {
+              "line": 193,
+              "column": 26
+            }
+          },
+          "replacement": "Ok(Default::default())",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "Unviable",
+      "log_path": "log/crates__eventstore__src__lib.rs_line_192_col_9.log",
+      "diff_path": "diff/crates__eventstore__src__lib.rs_line_192_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.325086458,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/eventstore/src/lib.rs:120:9: replace <impl fmt::Display for AppendError>::fmt -> fmt::Result with Ok(Default::default())",
+          "package": "eventstore",
+          "file": "crates/eventstore/src/lib.rs",
+          "function": {
+            "function_name": "<impl fmt::Display for AppendError>::fmt",
+            "return_type": "-> fmt::Result",
+            "span": {
+              "start": {
+                "line": 119,
+                "column": 5
+              },
+              "end": {
+                "line": 128,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 120,
+              "column": 9
+            },
+            "end": {
+              "line": 127,
+              "column": 10
+            }
+          },
+          "replacement": "Ok(Default::default())",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__eventstore__src__lib.rs_line_120_col_9.log",
+      "diff_path": "diff/crates__eventstore__src__lib.rs_line_120_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 7.378966792,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.749210167,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/eventstore/src/lib.rs:135:9: replace <impl fmt::Display for Error>::fmt -> fmt::Result with Ok(Default::default())",
+          "package": "eventstore",
+          "file": "crates/eventstore/src/lib.rs",
+          "function": {
+            "function_name": "<impl fmt::Display for Error>::fmt",
+            "return_type": "-> fmt::Result",
+            "span": {
+              "start": {
+                "line": 134,
+                "column": 5
+              },
+              "end": {
+                "line": 139,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 135,
+              "column": 9
+            },
+            "end": {
+              "line": 138,
+              "column": 10
+            }
+          },
+          "replacement": "Ok(Default::default())",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__eventstore__src__lib.rs_line_135_col_9.log",
+      "diff_path": "diff/crates__eventstore__src__lib.rs_line_135_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 7.8623660829999995,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.806543417,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/eventstore/src/lib.rs:216:9: replace Store::append -> Result<u64, Error> with Ok(0)",
+          "package": "eventstore",
+          "file": "crates/eventstore/src/lib.rs",
+          "function": {
+            "function_name": "Store::append",
+            "return_type": "-> Result<u64, Error>",
+            "span": {
+              "start": {
+                "line": 196,
+                "column": 5
+              },
+              "end": {
+                "line": 248,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 216,
+              "column": 9
+            },
+            "end": {
+              "line": 247,
+              "column": 20
+            }
+          },
+          "replacement": "Ok(0)",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__eventstore__src__lib.rs_line_216_col_9.log",
+      "diff_path": "diff/crates__eventstore__src__lib.rs_line_216_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.17603325,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.4336795,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/eventstore/src/lib.rs:221:31: replace == with != in Store::append",
+          "package": "eventstore",
+          "file": "crates/eventstore/src/lib.rs",
+          "function": {
+            "function_name": "Store::append",
+            "return_type": "-> Result<u64, Error>",
+            "span": {
+              "start": {
+                "line": 196,
+                "column": 5
+              },
+              "end": {
+                "line": 248,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 221,
+              "column": 31
+            },
+            "end": {
+              "line": 221,
+              "column": 33
+            }
+          },
+          "replacement": "!=",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__eventstore__src__lib.rs_line_221_col_31.log",
+      "diff_path": "diff/crates__eventstore__src__lib.rs_line_221_col_31.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.169415042,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.426224208,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/eventstore/src/lib.rs:216:9: replace Store::append -> Result<u64, Error> with Ok(1)",
+          "package": "eventstore",
+          "file": "crates/eventstore/src/lib.rs",
+          "function": {
+            "function_name": "Store::append",
+            "return_type": "-> Result<u64, Error>",
+            "span": {
+              "start": {
+                "line": 196,
+                "column": 5
+              },
+              "end": {
+                "line": 248,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 216,
+              "column": 9
+            },
+            "end": {
+              "line": 247,
+              "column": 20
+            }
+          },
+          "replacement": "Ok(1)",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__eventstore__src__lib.rs_line_216_col_9_001.log",
+      "diff_path": "diff/crates__eventstore__src__lib.rs_line_216_col_9_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.18545725,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.594151334,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/eventstore/src/lib.rs:228:23: replace != with == in Store::append",
+          "package": "eventstore",
+          "file": "crates/eventstore/src/lib.rs",
+          "function": {
+            "function_name": "Store::append",
+            "return_type": "-> Result<u64, Error>",
+            "span": {
+              "start": {
+                "line": 196,
+                "column": 5
+              },
+              "end": {
+                "line": 248,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 228,
+              "column": 23
+            },
+            "end": {
+              "line": 228,
+              "column": 25
+            }
+          },
+          "replacement": "==",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__eventstore__src__lib.rs_line_228_col_23.log",
+      "diff_path": "diff/crates__eventstore__src__lib.rs_line_228_col_23.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.071324917,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.420446541,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/eventstore/src/lib.rs:256:9: replace Store::load -> Result<Vec<StoredEvent>, Error> with Ok(vec![Default::default()])",
+          "package": "eventstore",
+          "file": "crates/eventstore/src/lib.rs",
+          "function": {
+            "function_name": "Store::load",
+            "return_type": "-> Result<Vec<StoredEvent>, Error>",
+            "span": {
+              "start": {
+                "line": 250,
+                "column": 5
+              },
+              "end": {
+                "line": 267,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 256,
+              "column": 9
+            },
+            "end": {
+              "line": 266,
+              "column": 49
+            }
+          },
+          "replacement": "Ok(vec![Default::default()])",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "Unviable",
+      "log_path": "log/crates__eventstore__src__lib.rs_line_256_col_9_001.log",
+      "diff_path": "diff/crates__eventstore__src__lib.rs_line_256_col_9_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.372343,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/eventstore/src/lib.rs:233:25: replace += with -= in Store::append",
+          "package": "eventstore",
+          "file": "crates/eventstore/src/lib.rs",
+          "function": {
+            "function_name": "Store::append",
+            "return_type": "-> Result<u64, Error>",
+            "span": {
+              "start": {
+                "line": 196,
+                "column": 5
+              },
+              "end": {
+                "line": 248,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 233,
+              "column": 25
+            },
+            "end": {
+              "line": 233,
+              "column": 27
+            }
+          },
+          "replacement": "-=",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__eventstore__src__lib.rs_line_233_col_25.log",
+      "diff_path": "diff/crates__eventstore__src__lib.rs_line_233_col_25.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.182433875,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.431148583,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/eventstore/src/lib.rs:233:25: replace += with *= in Store::append",
+          "package": "eventstore",
+          "file": "crates/eventstore/src/lib.rs",
+          "function": {
+            "function_name": "Store::append",
+            "return_type": "-> Result<u64, Error>",
+            "span": {
+              "start": {
+                "line": 196,
+                "column": 5
+              },
+              "end": {
+                "line": 248,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 233,
+              "column": 25
+            },
+            "end": {
+              "line": 233,
+              "column": 27
+            }
+          },
+          "replacement": "*=",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__eventstore__src__lib.rs_line_233_col_25_001.log",
+      "diff_path": "diff/crates__eventstore__src__lib.rs_line_233_col_25_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.231454417,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.435613916,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/eventstore/src/lib.rs:256:9: replace Store::load -> Result<Vec<StoredEvent>, Error> with Ok(vec![])",
+          "package": "eventstore",
+          "file": "crates/eventstore/src/lib.rs",
+          "function": {
+            "function_name": "Store::load",
+            "return_type": "-> Result<Vec<StoredEvent>, Error>",
+            "span": {
+              "start": {
+                "line": 250,
+                "column": 5
+              },
+              "end": {
+                "line": 267,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 256,
+              "column": 9
+            },
+            "end": {
+              "line": 266,
+              "column": 49
+            }
+          },
+          "replacement": "Ok(vec![])",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__eventstore__src__lib.rs_line_256_col_9.log",
+      "diff_path": "diff/crates__eventstore__src__lib.rs_line_256_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.241909375,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.379768583,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/eventstore/src/lib.rs:275:9: replace Store::version -> Result<u64, Error> with Ok(0)",
+          "package": "eventstore",
+          "file": "crates/eventstore/src/lib.rs",
+          "function": {
+            "function_name": "Store::version",
+            "return_type": "-> Result<u64, Error>",
+            "span": {
+              "start": {
+                "line": 269,
+                "column": 5
+              },
+              "end": {
+                "line": 276,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 275,
+              "column": 9
+            },
+            "end": {
+              "line": 275,
+              "column": 40
+            }
+          },
+          "replacement": "Ok(0)",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__eventstore__src__lib.rs_line_275_col_9.log",
+      "diff_path": "diff/crates__eventstore__src__lib.rs_line_275_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.129119292,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.434417625,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/eventstore/src/lib.rs:275:9: replace Store::version -> Result<u64, Error> with Ok(1)",
+          "package": "eventstore",
+          "file": "crates/eventstore/src/lib.rs",
+          "function": {
+            "function_name": "Store::version",
+            "return_type": "-> Result<u64, Error>",
+            "span": {
+              "start": {
+                "line": 269,
+                "column": 5
+              },
+              "end": {
+                "line": 276,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 275,
+              "column": 9
+            },
+            "end": {
+              "line": 275,
+              "column": 40
+            }
+          },
+          "replacement": "Ok(1)",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__eventstore__src__lib.rs_line_275_col_9_001.log",
+      "diff_path": "diff/crates__eventstore__src__lib.rs_line_275_col_9_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.233733083,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.431152833,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/eventstore/src/lib.rs:284:9: replace Store::receipt -> Result<Option<u64>, Error> with Ok(None)",
+          "package": "eventstore",
+          "file": "crates/eventstore/src/lib.rs",
+          "function": {
+            "function_name": "Store::receipt",
+            "return_type": "-> Result<Option<u64>, Error>",
+            "span": {
+              "start": {
+                "line": 278,
+                "column": 5
+              },
+              "end": {
+                "line": 288,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 284,
+              "column": 9
+            },
+            "end": {
+              "line": 287,
+              "column": 26
+            }
+          },
+          "replacement": "Ok(None)",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__eventstore__src__lib.rs_line_284_col_9.log",
+      "diff_path": "diff/crates__eventstore__src__lib.rs_line_284_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.29128,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.594979583,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/eventstore/src/lib.rs:284:9: replace Store::receipt -> Result<Option<u64>, Error> with Ok(Some(0))",
+          "package": "eventstore",
+          "file": "crates/eventstore/src/lib.rs",
+          "function": {
+            "function_name": "Store::receipt",
+            "return_type": "-> Result<Option<u64>, Error>",
+            "span": {
+              "start": {
+                "line": 278,
+                "column": 5
+              },
+              "end": {
+                "line": 288,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 284,
+              "column": 9
+            },
+            "end": {
+              "line": 287,
+              "column": 26
+            }
+          },
+          "replacement": "Ok(Some(0))",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__eventstore__src__lib.rs_line_284_col_9_001.log",
+      "diff_path": "diff/crates__eventstore__src__lib.rs_line_284_col_9_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.24019775,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.540774708,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/eventstore/src/lib.rs:284:9: replace Store::receipt -> Result<Option<u64>, Error> with Ok(Some(1))",
+          "package": "eventstore",
+          "file": "crates/eventstore/src/lib.rs",
+          "function": {
+            "function_name": "Store::receipt",
+            "return_type": "-> Result<Option<u64>, Error>",
+            "span": {
+              "start": {
+                "line": 278,
+                "column": 5
+              },
+              "end": {
+                "line": 288,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 284,
+              "column": 9
+            },
+            "end": {
+              "line": 287,
+              "column": 26
+            }
+          },
+          "replacement": "Ok(Some(1))",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__eventstore__src__lib.rs_line_284_col_9_002.log",
+      "diff_path": "diff/crates__eventstore__src__lib.rs_line_284_col_9_002.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.123328875,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.642752708,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/eventstore/src/lib.rs:307:5: replace receipt_in -> Result<Option<(String, u64)>, Error> with Ok(None)",
+          "package": "eventstore",
+          "file": "crates/eventstore/src/lib.rs",
+          "function": {
+            "function_name": "receipt_in",
+            "return_type": "-> Result<Option<(String, u64)>, Error>",
+            "span": {
+              "start": {
+                "line": 305,
+                "column": 1
+              },
+              "end": {
+                "line": 312,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 307,
+              "column": 5
+            },
+            "end": {
+              "line": 311,
+              "column": 22
+            }
+          },
+          "replacement": "Ok(None)",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__eventstore__src__lib.rs_line_307_col_5.log",
+      "diff_path": "diff/crates__eventstore__src__lib.rs_line_307_col_5.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.057324917,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.436694209,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/eventstore/src/lib.rs:299:9: replace Store::streams -> Result<Vec<String>, Error> with Ok(vec![])",
+          "package": "eventstore",
+          "file": "crates/eventstore/src/lib.rs",
+          "function": {
+            "function_name": "Store::streams",
+            "return_type": "-> Result<Vec<String>, Error>",
+            "span": {
+              "start": {
+                "line": 290,
+                "column": 5
+              },
+              "end": {
+                "line": 302,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 299,
+              "column": 9
+            },
+            "end": {
+              "line": 301,
+              "column": 49
+            }
+          },
+          "replacement": "Ok(vec![])",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/crates__eventstore__src__lib.rs_line_299_col_9.log",
+      "diff_path": "diff/crates__eventstore__src__lib.rs_line_299_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.187022917,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.239567583,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/eventstore/src/lib.rs:299:9: replace Store::streams -> Result<Vec<String>, Error> with Ok(vec![\"xyzzy\".into()])",
+          "package": "eventstore",
+          "file": "crates/eventstore/src/lib.rs",
+          "function": {
+            "function_name": "Store::streams",
+            "return_type": "-> Result<Vec<String>, Error>",
+            "span": {
+              "start": {
+                "line": 290,
+                "column": 5
+              },
+              "end": {
+                "line": 302,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 299,
+              "column": 9
+            },
+            "end": {
+              "line": 301,
+              "column": 49
+            }
+          },
+          "replacement": "Ok(vec![\"xyzzy\".into()])",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/crates__eventstore__src__lib.rs_line_299_col_9_002.log",
+      "diff_path": "diff/crates__eventstore__src__lib.rs_line_299_col_9_002.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.135376708,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.231703916,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/eventstore/src/lib.rs:299:9: replace Store::streams -> Result<Vec<String>, Error> with Ok(vec![String::new()])",
+          "package": "eventstore",
+          "file": "crates/eventstore/src/lib.rs",
+          "function": {
+            "function_name": "Store::streams",
+            "return_type": "-> Result<Vec<String>, Error>",
+            "span": {
+              "start": {
+                "line": 290,
+                "column": 5
+              },
+              "end": {
+                "line": 302,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 299,
+              "column": 9
+            },
+            "end": {
+              "line": 301,
+              "column": 49
+            }
+          },
+          "replacement": "Ok(vec![String::new()])",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/crates__eventstore__src__lib.rs_line_299_col_9_001.log",
+      "diff_path": "diff/crates__eventstore__src__lib.rs_line_299_col_9_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.171423875,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.23621725,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/eventstore/src/lib.rs:307:5: replace receipt_in -> Result<Option<(String, u64)>, Error> with Ok(Some((String::new(), 1)))",
+          "package": "eventstore",
+          "file": "crates/eventstore/src/lib.rs",
+          "function": {
+            "function_name": "receipt_in",
+            "return_type": "-> Result<Option<(String, u64)>, Error>",
+            "span": {
+              "start": {
+                "line": 305,
+                "column": 1
+              },
+              "end": {
+                "line": 312,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 307,
+              "column": 5
+            },
+            "end": {
+              "line": 311,
+              "column": 22
+            }
+          },
+          "replacement": "Ok(Some((String::new(), 1)))",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__eventstore__src__lib.rs_line_307_col_5_002.log",
+      "diff_path": "diff/crates__eventstore__src__lib.rs_line_307_col_5_002.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.561427417,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.384855458,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/eventstore/src/lib.rs:307:5: replace receipt_in -> Result<Option<(String, u64)>, Error> with Ok(Some((String::new(), 0)))",
+          "package": "eventstore",
+          "file": "crates/eventstore/src/lib.rs",
+          "function": {
+            "function_name": "receipt_in",
+            "return_type": "-> Result<Option<(String, u64)>, Error>",
+            "span": {
+              "start": {
+                "line": 305,
+                "column": 1
+              },
+              "end": {
+                "line": 312,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 307,
+              "column": 5
+            },
+            "end": {
+              "line": 311,
+              "column": 22
+            }
+          },
+          "replacement": "Ok(Some((String::new(), 0)))",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__eventstore__src__lib.rs_line_307_col_5_001.log",
+      "diff_path": "diff/crates__eventstore__src__lib.rs_line_307_col_5_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.5610825419999999,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.433123625,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/eventstore/src/lib.rs:307:5: replace receipt_in -> Result<Option<(String, u64)>, Error> with Ok(Some((\"xyzzy\".into(), 1)))",
+          "package": "eventstore",
+          "file": "crates/eventstore/src/lib.rs",
+          "function": {
+            "function_name": "receipt_in",
+            "return_type": "-> Result<Option<(String, u64)>, Error>",
+            "span": {
+              "start": {
+                "line": 305,
+                "column": 1
+              },
+              "end": {
+                "line": 312,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 307,
+              "column": 5
+            },
+            "end": {
+              "line": 311,
+              "column": 22
+            }
+          },
+          "replacement": "Ok(Some((\"xyzzy\".into(), 1)))",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__eventstore__src__lib.rs_line_307_col_5_004.log",
+      "diff_path": "diff/crates__eventstore__src__lib.rs_line_307_col_5_004.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.460003458,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.374143709,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/eventstore/src/lib.rs:307:5: replace receipt_in -> Result<Option<(String, u64)>, Error> with Ok(Some((\"xyzzy\".into(), 0)))",
+          "package": "eventstore",
+          "file": "crates/eventstore/src/lib.rs",
+          "function": {
+            "function_name": "receipt_in",
+            "return_type": "-> Result<Option<(String, u64)>, Error>",
+            "span": {
+              "start": {
+                "line": 305,
+                "column": 1
+              },
+              "end": {
+                "line": 312,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 307,
+              "column": 5
+            },
+            "end": {
+              "line": 311,
+              "column": 22
+            }
+          },
+          "replacement": "Ok(Some((\"xyzzy\".into(), 0)))",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__eventstore__src__lib.rs_line_307_col_5_003.log",
+      "diff_path": "diff/crates__eventstore__src__lib.rs_line_307_col_5_003.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.513825292,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.380117834,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/eventstore/src/lib.rs:316:5: replace max_version -> Result<u64, Error> with Ok(0)",
+          "package": "eventstore",
+          "file": "crates/eventstore/src/lib.rs",
+          "function": {
+            "function_name": "max_version",
+            "return_type": "-> Result<u64, Error>",
+            "span": {
+              "start": {
+                "line": 314,
+                "column": 1
+              },
+              "end": {
+                "line": 317,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 316,
+              "column": 5
+            },
+            "end": {
+              "line": 316,
+              "column": 76
+            }
+          },
+          "replacement": "Ok(0)",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__eventstore__src__lib.rs_line_316_col_5.log",
+      "diff_path": "diff/crates__eventstore__src__lib.rs_line_316_col_5.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 3.119447375,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.601582625,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/eventstore/src/lib.rs:316:5: replace max_version -> Result<u64, Error> with Ok(1)",
+          "package": "eventstore",
+          "file": "crates/eventstore/src/lib.rs",
+          "function": {
+            "function_name": "max_version",
+            "return_type": "-> Result<u64, Error>",
+            "span": {
+              "start": {
+                "line": 314,
+                "column": 1
+              },
+              "end": {
+                "line": 317,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 316,
+              "column": 5
+            },
+            "end": {
+              "line": 316,
+              "column": 76
+            }
+          },
+          "replacement": "Ok(1)",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__eventstore__src__lib.rs_line_316_col_5_001.log",
+      "diff_path": "diff/crates__eventstore__src__lib.rs_line_316_col_5_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 3.555085833,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.532869791,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=eventstore@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:176:9: replace Slot::session -> Session with Default::default()",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "Slot::session",
+            "return_type": "-> Session",
+            "span": {
+              "start": {
+                "line": 173,
+                "column": 5
+              },
+              "end": {
+                "line": 177,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 176,
+              "column": 9
+            },
+            "end": {
+              "line": 176,
+              "column": 21
+            }
+          },
+          "replacement": "Default::default()",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "Unviable",
+      "log_path": "log/crates__outbox__src__lib.rs_line_176_col_9.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_176_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.9427193329999999,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:182:9: replace Slot::lease -> Option<Lease> with Some(Default::default())",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "Slot::lease",
+            "return_type": "-> Option<Lease>",
+            "span": {
+              "start": {
+                "line": 179,
+                "column": 5
+              },
+              "end": {
+                "line": 183,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 182,
+              "column": 9
+            },
+            "end": {
+              "line": 182,
+              "column": 19
+            }
+          },
+          "replacement": "Some(Default::default())",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "Unviable",
+      "log_path": "log/crates__outbox__src__lib.rs_line_182_col_9_001.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_182_col_9_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.71409375,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:188:9: replace Slot::is_finished -> bool with true",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "Slot::is_finished",
+            "return_type": "-> bool",
+            "span": {
+              "start": {
+                "line": 185,
+                "column": 5
+              },
+              "end": {
+                "line": 189,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 188,
+              "column": 9
+            },
+            "end": {
+              "line": 188,
+              "column": 43
+            }
+          },
+          "replacement": "true",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_188_col_9.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_188_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 3.01475225,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.496690125,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:188:9: replace Slot::is_finished -> bool with false",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "Slot::is_finished",
+            "return_type": "-> bool",
+            "span": {
+              "start": {
+                "line": 185,
+                "column": 5
+              },
+              "end": {
+                "line": 189,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 188,
+              "column": 9
+            },
+            "end": {
+              "line": 188,
+              "column": 43
+            }
+          },
+          "replacement": "false",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_188_col_9_001.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_188_col_9_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.942530458,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.431082292,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:143:9: replace Event::session -> Option<SessionEvent> with Some(Default::default())",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "Event::session",
+            "return_type": "-> Option<SessionEvent>",
+            "span": {
+              "start": {
+                "line": 140,
+                "column": 5
+              },
+              "end": {
+                "line": 153,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 143,
+              "column": 9
+            },
+            "end": {
+              "line": 152,
+              "column": 10
+            }
+          },
+          "replacement": "Some(Default::default())",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "Unviable",
+      "log_path": "log/crates__outbox__src__lib.rs_line_143_col_9_001.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_143_col_9_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 12.697584833,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:143:9: replace Event::session -> Option<SessionEvent> with None",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "Event::session",
+            "return_type": "-> Option<SessionEvent>",
+            "span": {
+              "start": {
+                "line": 140,
+                "column": 5
+              },
+              "end": {
+                "line": 153,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 143,
+              "column": 9
+            },
+            "end": {
+              "line": 152,
+              "column": 10
+            }
+          },
+          "replacement": "None",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_143_col_9.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_143_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 14.657555292,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.706417666,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:224:9: replace <impl std::error::Error for Error>::source -> Option<&(dyn std::error::Error +'static)> with Some(Box::leak(Box::new(Default::default())))",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "<impl std::error::Error for Error>::source",
+            "return_type": "-> Option<&(dyn std::error::Error +'static)>",
+            "span": {
+              "start": {
+                "line": 223,
+                "column": 5
+              },
+              "end": {
+                "line": 228,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 224,
+              "column": 9
+            },
+            "end": {
+              "line": 227,
+              "column": 10
+            }
+          },
+          "replacement": "Some(Box::leak(Box::new(Default::default())))",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "Unviable",
+      "log_path": "log/crates__outbox__src__lib.rs_line_224_col_9_001.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_224_col_9_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.432416209,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:182:9: replace Slot::lease -> Option<Lease> with None",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "Slot::lease",
+            "return_type": "-> Option<Lease>",
+            "span": {
+              "start": {
+                "line": 179,
+                "column": 5
+              },
+              "end": {
+                "line": 183,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 182,
+              "column": 9
+            },
+            "end": {
+              "line": 182,
+              "column": 19
+            }
+          },
+          "replacement": "None",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_182_col_9.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_182_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 11.482789125,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.5429505,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:233:9: replace <impl From<eventstore::Error> for Error>::from -> Self with Default::default()",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "<impl From<eventstore::Error> for Error>::from",
+            "return_type": "-> Self",
+            "span": {
+              "start": {
+                "line": 232,
+                "column": 5
+              },
+              "end": {
+                "line": 234,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 233,
+              "column": 9
+            },
+            "end": {
+              "line": 233,
+              "column": 27
+            }
+          },
+          "replacement": "Default::default()",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "Unviable",
+      "log_path": "log/crates__outbox__src__lib.rs_line_233_col_9.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_233_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.37252825,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:213:9: replace <impl fmt::Display for Error>::fmt -> fmt::Result with Ok(Default::default())",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "<impl fmt::Display for Error>::fmt",
+            "return_type": "-> fmt::Result",
+            "span": {
+              "start": {
+                "line": 212,
+                "column": 5
+              },
+              "end": {
+                "line": 219,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 213,
+              "column": 9
+            },
+            "end": {
+              "line": 218,
+              "column": 10
+            }
+          },
+          "replacement": "Ok(Default::default())",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_213_col_9.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_213_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.710367708,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.672250833,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:239:5: replace valid_lease -> Option<Lease> with Some(Default::default())",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "valid_lease",
+            "return_type": "-> Option<Lease>",
+            "span": {
+              "start": {
+                "line": 237,
+                "column": 1
+              },
+              "end": {
+                "line": 243,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 239,
+              "column": 5
+            },
+            "end": {
+              "line": 242,
+              "column": 6
+            }
+          },
+          "replacement": "Some(Default::default())",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "Unviable",
+      "log_path": "log/crates__outbox__src__lib.rs_line_239_col_5_001.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_239_col_5_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.48695975,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:224:9: replace <impl std::error::Error for Error>::source -> Option<&(dyn std::error::Error +'static)> with None",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "<impl std::error::Error for Error>::source",
+            "return_type": "-> Option<&(dyn std::error::Error +'static)>",
+            "span": {
+              "start": {
+                "line": 223,
+                "column": 5
+              },
+              "end": {
+                "line": 228,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 224,
+              "column": 9
+            },
+            "end": {
+              "line": 227,
+              "column": 10
+            }
+          },
+          "replacement": "None",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_224_col_9.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_224_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.7017715,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 2.045077292,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:239:5: replace valid_lease -> Option<Lease> with None",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "valid_lease",
+            "return_type": "-> Option<Lease>",
+            "span": {
+              "start": {
+                "line": 237,
+                "column": 1
+              },
+              "end": {
+                "line": 243,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 239,
+              "column": 5
+            },
+            "end": {
+              "line": 242,
+              "column": 6
+            }
+          },
+          "replacement": "None",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_239_col_5.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_239_col_5.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.833271042,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.43583025,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:240:24: replace match guard lease.worker == worker && now < lease.deadline with true in valid_lease",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "valid_lease",
+            "return_type": "-> Option<Lease>",
+            "span": {
+              "start": {
+                "line": 237,
+                "column": 1
+              },
+              "end": {
+                "line": 243,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 240,
+              "column": 24
+            },
+            "end": {
+              "line": 240,
+              "column": 70
+            }
+          },
+          "replacement": "true",
+          "genre": "MatchArmGuard"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_240_col_24.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_240_col_24.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.7949667910000002,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.486889208,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:240:24: replace match guard lease.worker == worker && now < lease.deadline with false in valid_lease",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "valid_lease",
+            "return_type": "-> Option<Lease>",
+            "span": {
+              "start": {
+                "line": 237,
+                "column": 1
+              },
+              "end": {
+                "line": 243,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 240,
+              "column": 24
+            },
+            "end": {
+              "line": 240,
+              "column": 70
+            }
+          },
+          "replacement": "false",
+          "genre": "MatchArmGuard"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_240_col_24_001.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_240_col_24_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.716868833,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.6580655,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:240:47: replace && with || in valid_lease",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "valid_lease",
+            "return_type": "-> Option<Lease>",
+            "span": {
+              "start": {
+                "line": 237,
+                "column": 1
+              },
+              "end": {
+                "line": 243,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 240,
+              "column": 47
+            },
+            "end": {
+              "line": 240,
+              "column": 49
+            }
+          },
+          "replacement": "||",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_240_col_47.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_240_col_47.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.4362487919999998,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.59257525,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:240:37: replace == with != in valid_lease",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "valid_lease",
+            "return_type": "-> Option<Lease>",
+            "span": {
+              "start": {
+                "line": 237,
+                "column": 1
+              },
+              "end": {
+                "line": 243,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 240,
+              "column": 37
+            },
+            "end": {
+              "line": 240,
+              "column": 39
+            }
+          },
+          "replacement": "!=",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_240_col_37.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_240_col_37.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.004096583,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.378623333,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:240:54: replace < with > in valid_lease",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "valid_lease",
+            "return_type": "-> Option<Lease>",
+            "span": {
+              "start": {
+                "line": 237,
+                "column": 1
+              },
+              "end": {
+                "line": 243,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 240,
+              "column": 54
+            },
+            "end": {
+              "line": 240,
+              "column": 55
+            }
+          },
+          "replacement": ">",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_240_col_54_001.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_240_col_54_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.65184825,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.485296417,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:240:54: replace < with == in valid_lease",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "valid_lease",
+            "return_type": "-> Option<Lease>",
+            "span": {
+              "start": {
+                "line": 237,
+                "column": 1
+              },
+              "end": {
+                "line": 243,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 240,
+              "column": 54
+            },
+            "end": {
+              "line": 240,
+              "column": 55
+            }
+          },
+          "replacement": "==",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_240_col_54.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_240_col_54.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.914035417,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.54334025,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:240:54: replace < with <= in valid_lease",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "valid_lease",
+            "return_type": "-> Option<Lease>",
+            "span": {
+              "start": {
+                "line": 237,
+                "column": 1
+              },
+              "end": {
+                "line": 243,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 240,
+              "column": 54
+            },
+            "end": {
+              "line": 240,
+              "column": 55
+            }
+          },
+          "replacement": "<=",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_240_col_54_002.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_240_col_54_002.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.753845,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.431986583,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:259:5: replace decide -> Option<Reduction> with None",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "decide",
+            "return_type": "-> Option<Reduction>",
+            "span": {
+              "start": {
+                "line": 251,
+                "column": 1
+              },
+              "end": {
+                "line": 338,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 259,
+              "column": 5
+            },
+            "end": {
+              "line": 337,
+              "column": 6
+            }
+          },
+          "replacement": "None",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_259_col_5.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_259_col_5.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.695347458,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.43079025,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:273:31: replace + with - in decide",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "decide",
+            "return_type": "-> Option<Reduction>",
+            "span": {
+              "start": {
+                "line": 251,
+                "column": 1
+              },
+              "end": {
+                "line": 338,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 273,
+              "column": 31
+            },
+            "end": {
+              "line": 273,
+              "column": 32
+            }
+          },
+          "replacement": "-",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_273_col_31.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_273_col_31.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.5424889999999998,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.532851792,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:259:5: replace decide -> Option<Reduction> with Some(Default::default())",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "decide",
+            "return_type": "-> Option<Reduction>",
+            "span": {
+              "start": {
+                "line": 251,
+                "column": 1
+              },
+              "end": {
+                "line": 338,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 259,
+              "column": 5
+            },
+            "end": {
+              "line": 337,
+              "column": 6
+            }
+          },
+          "replacement": "Some(Default::default())",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_259_col_5_001.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_259_col_5_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.718603958,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.488234458,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:273:31: replace + with * in decide",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "decide",
+            "return_type": "-> Option<Reduction>",
+            "span": {
+              "start": {
+                "line": 251,
+                "column": 1
+              },
+              "end": {
+                "line": 338,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 273,
+              "column": 31
+            },
+            "end": {
+              "line": 273,
+              "column": 32
+            }
+          },
+          "replacement": "*",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_273_col_31_001.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_273_col_31_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.598124792,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.427674041,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:322:20: replace < with == in decide",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "decide",
+            "return_type": "-> Option<Reduction>",
+            "span": {
+              "start": {
+                "line": 251,
+                "column": 1
+              },
+              "end": {
+                "line": 338,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 322,
+              "column": 20
+            },
+            "end": {
+              "line": 322,
+              "column": 21
+            }
+          },
+          "replacement": "==",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_322_col_20.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_322_col_20.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.593691583,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.429717541,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:322:20: replace < with > in decide",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "decide",
+            "return_type": "-> Option<Reduction>",
+            "span": {
+              "start": {
+                "line": 251,
+                "column": 1
+              },
+              "end": {
+                "line": 338,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 322,
+              "column": 20
+            },
+            "end": {
+              "line": 322,
+              "column": 21
+            }
+          },
+          "replacement": ">",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_322_col_20_001.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_322_col_20_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.779901458,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.547491,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:322:20: replace < with <= in decide",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "decide",
+            "return_type": "-> Option<Reduction>",
+            "span": {
+              "start": {
+                "line": 251,
+                "column": 1
+              },
+              "end": {
+                "line": 338,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 322,
+              "column": 20
+            },
+            "end": {
+              "line": 322,
+              "column": 21
+            }
+          },
+          "replacement": "<=",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_322_col_20_002.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_322_col_20_002.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.847697708,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.441524125,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:342:5: replace expire -> Option<Reduction> with Some(Default::default())",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "expire",
+            "return_type": "-> Option<Reduction>",
+            "span": {
+              "start": {
+                "line": 340,
+                "column": 1
+              },
+              "end": {
+                "line": 355,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 342,
+              "column": 5
+            },
+            "end": {
+              "line": 354,
+              "column": 7
+            }
+          },
+          "replacement": "Some(Default::default())",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_342_col_5_001.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_342_col_5_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.8508706249999998,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.431440917,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:342:5: replace expire -> Option<Reduction> with None",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "expire",
+            "return_type": "-> Option<Reduction>",
+            "span": {
+              "start": {
+                "line": 340,
+                "column": 1
+              },
+              "end": {
+                "line": 355,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 342,
+              "column": 5
+            },
+            "end": {
+              "line": 354,
+              "column": 7
+            }
+          },
+          "replacement": "None",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_342_col_5.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_342_col_5.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.947343333,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.374215375,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:343:51: replace < with == in expire",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "expire",
+            "return_type": "-> Option<Reduction>",
+            "span": {
+              "start": {
+                "line": 340,
+                "column": 1
+              },
+              "end": {
+                "line": 355,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 343,
+              "column": 51
+            },
+            "end": {
+              "line": 343,
+              "column": 52
+            }
+          },
+          "replacement": "==",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_343_col_51.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_343_col_51.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.433399166,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.545998833,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:343:51: replace < with > in expire",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "expire",
+            "return_type": "-> Option<Reduction>",
+            "span": {
+              "start": {
+                "line": 340,
+                "column": 1
+              },
+              "end": {
+                "line": 355,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 343,
+              "column": 51
+            },
+            "end": {
+              "line": 343,
+              "column": 52
+            }
+          },
+          "replacement": ">",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_343_col_51_001.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_343_col_51_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.696311083,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.481991417,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:343:51: replace < with <= in expire",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "expire",
+            "return_type": "-> Option<Reduction>",
+            "span": {
+              "start": {
+                "line": 340,
+                "column": 1
+              },
+              "end": {
+                "line": 355,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 343,
+              "column": 51
+            },
+            "end": {
+              "line": 343,
+              "column": 52
+            }
+          },
+          "replacement": "<=",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_343_col_51_002.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_343_col_51_002.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.760465375,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.3846425,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:373:5: replace parse_kind -> Result<Event, Error> with Ok(Default::default())",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "parse_kind",
+            "return_type": "-> Result<Event, Error>",
+            "span": {
+              "start": {
+                "line": 371,
+                "column": 1
+              },
+              "end": {
+                "line": 384,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 373,
+              "column": 5
+            },
+            "end": {
+              "line": 383,
+              "column": 6
+            }
+          },
+          "replacement": "Ok(Default::default())",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "Unviable",
+      "log_path": "log/crates__outbox__src__lib.rs_line_373_col_5.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_373_col_5.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.430144166,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:359:5: replace kind -> &'static str with \"\"",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "kind",
+            "return_type": "-> &'static str",
+            "span": {
+              "start": {
+                "line": 357,
+                "column": 1
+              },
+              "end": {
+                "line": 369,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 359,
+              "column": 5
+            },
+            "end": {
+              "line": 368,
+              "column": 6
+            }
+          },
+          "replacement": "\"\"",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_359_col_5.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_359_col_5.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.6919206669999998,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.40222675,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:359:5: replace kind -> &'static str with \"xyzzy\"",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "kind",
+            "return_type": "-> &'static str",
+            "span": {
+              "start": {
+                "line": 357,
+                "column": 1
+              },
+              "end": {
+                "line": 369,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 359,
+              "column": 5
+            },
+            "end": {
+              "line": 368,
+              "column": 6
+            }
+          },
+          "replacement": "\"xyzzy\"",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_359_col_5_001.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_359_col_5_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.808204334,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.414914458,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:374:9: delete match arm \"enqueue\" in parse_kind",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "parse_kind",
+            "return_type": "-> Result<Event, Error>",
+            "span": {
+              "start": {
+                "line": 371,
+                "column": 1
+              },
+              "end": {
+                "line": 384,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 374,
+              "column": 9
+            },
+            "end": {
+              "line": 374,
+              "column": 41
+            }
+          },
+          "replacement": "",
+          "genre": "MatchArm"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_374_col_9.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_374_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.384168167,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.247964084,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:375:9: delete match arm \"claim\" in parse_kind",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "parse_kind",
+            "return_type": "-> Result<Event, Error>",
+            "span": {
+              "start": {
+                "line": 371,
+                "column": 1
+              },
+              "end": {
+                "line": 384,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 375,
+              "column": 9
+            },
+            "end": {
+              "line": 375,
+              "column": 37
+            }
+          },
+          "replacement": "",
+          "genre": "MatchArm"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_375_col_9.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_375_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.5920713749999997,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.297375292,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:376:9: delete match arm \"start\" in parse_kind",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "parse_kind",
+            "return_type": "-> Result<Event, Error>",
+            "span": {
+              "start": {
+                "line": 371,
+                "column": 1
+              },
+              "end": {
+                "line": 384,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 376,
+              "column": 9
+            },
+            "end": {
+              "line": 376,
+              "column": 37
+            }
+          },
+          "replacement": "",
+          "genre": "MatchArm"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_376_col_9.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_376_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.962121875,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.41883425,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:377:9: delete match arm \"expire\" in parse_kind",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "parse_kind",
+            "return_type": "-> Result<Event, Error>",
+            "span": {
+              "start": {
+                "line": 371,
+                "column": 1
+              },
+              "end": {
+                "line": 384,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 377,
+              "column": 9
+            },
+            "end": {
+              "line": 377,
+              "column": 39
+            }
+          },
+          "replacement": "",
+          "genre": "MatchArm"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_377_col_9.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_377_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.464060209,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.96984675,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:378:9: delete match arm \"retry\" in parse_kind",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "parse_kind",
+            "return_type": "-> Result<Event, Error>",
+            "span": {
+              "start": {
+                "line": 371,
+                "column": 1
+              },
+              "end": {
+                "line": 384,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 378,
+              "column": 9
+            },
+            "end": {
+              "line": 378,
+              "column": 37
+            }
+          },
+          "replacement": "",
+          "genre": "MatchArm"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_378_col_9.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_378_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.321899416,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.199370166,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:379:9: delete match arm \"succeed\" in parse_kind",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "parse_kind",
+            "return_type": "-> Result<Event, Error>",
+            "span": {
+              "start": {
+                "line": 371,
+                "column": 1
+              },
+              "end": {
+                "line": 384,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 379,
+              "column": 9
+            },
+            "end": {
+              "line": 379,
+              "column": 41
+            }
+          },
+          "replacement": "",
+          "genre": "MatchArm"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_379_col_9.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_379_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.799813917,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.474779625,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:380:9: delete match arm \"fail\" in parse_kind",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "parse_kind",
+            "return_type": "-> Result<Event, Error>",
+            "span": {
+              "start": {
+                "line": 371,
+                "column": 1
+              },
+              "end": {
+                "line": 384,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 380,
+              "column": 9
+            },
+            "end": {
+              "line": 380,
+              "column": 35
+            }
+          },
+          "replacement": "",
+          "genre": "MatchArm"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_380_col_9.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_380_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.534666875,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.481758458,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:381:9: delete match arm \"cancel\" in parse_kind",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "parse_kind",
+            "return_type": "-> Result<Event, Error>",
+            "span": {
+              "start": {
+                "line": 371,
+                "column": 1
+              },
+              "end": {
+                "line": 384,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 381,
+              "column": 9
+            },
+            "end": {
+              "line": 381,
+              "column": 39
+            }
+          },
+          "replacement": "",
+          "genre": "MatchArm"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_381_col_9.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_381_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.120889833,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.559447417,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:396:5: replace parse_lease -> Result<Lease, Error> with Ok(Default::default())",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "parse_lease",
+            "return_type": "-> Result<Lease, Error>",
+            "span": {
+              "start": {
+                "line": 394,
+                "column": 1
+              },
+              "end": {
+                "line": 401,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 396,
+              "column": 5
+            },
+            "end": {
+              "line": 400,
+              "column": 7
+            }
+          },
+          "replacement": "Ok(Default::default())",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "Unviable",
+      "log_path": "log/crates__outbox__src__lib.rs_line_396_col_5.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_396_col_5.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.592306292,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:405:5: replace encode -> NewEvent with Default::default()",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "encode",
+            "return_type": "-> NewEvent",
+            "span": {
+              "start": {
+                "line": 403,
+                "column": 1
+              },
+              "end": {
+                "line": 409,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 405,
+              "column": 5
+            },
+            "end": {
+              "line": 408,
+              "column": 6
+            }
+          },
+          "replacement": "Default::default()",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "Unviable",
+      "log_path": "log/crates__outbox__src__lib.rs_line_405_col_5.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_405_col_5.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.824367292,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:388:5: replace payload -> String with String::new()",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "payload",
+            "return_type": "-> String",
+            "span": {
+              "start": {
+                "line": 386,
+                "column": 1
+              },
+              "end": {
+                "line": 392,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 388,
+              "column": 5
+            },
+            "end": {
+              "line": 391,
+              "column": 6
+            }
+          },
+          "replacement": "String::new()",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_388_col_5.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_388_col_5.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.82555175,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.413067667,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:389:9: delete match arm (Event::Claim, Some(lease)) in payload",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "payload",
+            "return_type": "-> String",
+            "span": {
+              "start": {
+                "line": 386,
+                "column": 1
+              },
+              "end": {
+                "line": 392,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 389,
+              "column": 9
+            },
+            "end": {
+              "line": 389,
+              "column": 87
+            }
+          },
+          "replacement": "",
+          "genre": "MatchArm"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_389_col_9.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_389_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.301508917,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.298546334,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:388:5: replace payload -> String with \"xyzzy\".into()",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "payload",
+            "return_type": "-> String",
+            "span": {
+              "start": {
+                "line": 386,
+                "column": 1
+              },
+              "end": {
+                "line": 392,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 388,
+              "column": 5
+            },
+            "end": {
+              "line": 391,
+              "column": 6
+            }
+          },
+          "replacement": "\"xyzzy\".into()",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_388_col_5_001.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_388_col_5_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.339529042,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.407372208,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:460:9: replace Outbox::open_in_memory -> Result<Self, Error> with Ok(Default::default())",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "Outbox::open_in_memory",
+            "return_type": "-> Result<Self, Error>",
+            "span": {
+              "start": {
+                "line": 454,
+                "column": 5
+              },
+              "end": {
+                "line": 464,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 460,
+              "column": 9
+            },
+            "end": {
+              "line": 463,
+              "column": 11
+            }
+          },
+          "replacement": "Ok(Default::default())",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "Unviable",
+      "log_path": "log/crates__outbox__src__lib.rs_line_460_col_9.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_460_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.534894,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:472:9: replace Outbox::open -> Result<Self, Error> with Ok(Default::default())",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "Outbox::open",
+            "return_type": "-> Result<Self, Error>",
+            "span": {
+              "start": {
+                "line": 466,
+                "column": 5
+              },
+              "end": {
+                "line": 476,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 472,
+              "column": 9
+            },
+            "end": {
+              "line": 475,
+              "column": 11
+            }
+          },
+          "replacement": "Ok(Default::default())",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "Unviable",
+      "log_path": "log/crates__outbox__src__lib.rs_line_472_col_9.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_472_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.544483083,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:443:5: replace stream_name -> String with String::new()",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "stream_name",
+            "return_type": "-> String",
+            "span": {
+              "start": {
+                "line": 441,
+                "column": 1
+              },
+              "end": {
+                "line": 444,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 443,
+              "column": 5
+            },
+            "end": {
+              "line": 443,
+              "column": 41
+            }
+          },
+          "replacement": "String::new()",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_443_col_5.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_443_col_5.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.101735333,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.195149375,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:413:5: replace fold -> Result<Slot, Error> with Ok(Default::default())",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "fold",
+            "return_type": "-> Result<Slot, Error>",
+            "span": {
+              "start": {
+                "line": 411,
+                "column": 1
+              },
+              "end": {
+                "line": 439,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 413,
+              "column": 5
+            },
+            "end": {
+              "line": 438,
+              "column": 40
+            }
+          },
+          "replacement": "Ok(Default::default())",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_413_col_5.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_413_col_5.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.09472325,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.86284725,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:502:9: replace Outbox::claim -> Result<Lease, Error> with Ok(Default::default())",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "Outbox::claim",
+            "return_type": "-> Result<Lease, Error>",
+            "span": {
+              "start": {
+                "line": 488,
+                "column": 5
+              },
+              "end": {
+                "line": 504,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 502,
+              "column": 9
+            },
+            "end": {
+              "line": 503,
+              "column": 43
+            }
+          },
+          "replacement": "Ok(Default::default())",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "Unviable",
+      "log_path": "log/crates__outbox__src__lib.rs_line_502_col_9.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_502_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.605128417,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:443:5: replace stream_name -> String with \"xyzzy\".into()",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "stream_name",
+            "return_type": "-> String",
+            "span": {
+              "start": {
+                "line": 441,
+                "column": 1
+              },
+              "end": {
+                "line": 444,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 443,
+              "column": 5
+            },
+            "end": {
+              "line": 443,
+              "column": 41
+            }
+          },
+          "replacement": "\"xyzzy\".into()",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_443_col_5_001.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_443_col_5_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.6730105,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.501806208,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:484:9: replace Outbox::enqueue -> Result<(), Error> with Ok(())",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "Outbox::enqueue",
+            "return_type": "-> Result<(), Error>",
+            "span": {
+              "start": {
+                "line": 478,
+                "column": 5
+              },
+              "end": {
+                "line": 486,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 484,
+              "column": 9
+            },
+            "end": {
+              "line": 485,
+              "column": 15
+            }
+          },
+          "replacement": "Ok(())",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_484_col_9.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_484_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.73780475,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 2.113582667,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:538:9: replace Outbox::succeed -> Result<(), Error> with Ok(())",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "Outbox::succeed",
+            "return_type": "-> Result<(), Error>",
+            "span": {
+              "start": {
+                "line": 524,
+                "column": 5
+              },
+              "end": {
+                "line": 540,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 538,
+              "column": 9
+            },
+            "end": {
+              "line": 539,
+              "column": 15
+            }
+          },
+          "replacement": "Ok(())",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_538_col_9.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_538_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.426252833,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.590545792,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:520:9: replace Outbox::start -> Result<(), Error> with Ok(())",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "Outbox::start",
+            "return_type": "-> Result<(), Error>",
+            "span": {
+              "start": {
+                "line": 506,
+                "column": 5
+              },
+              "end": {
+                "line": 522,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 520,
+              "column": 9
+            },
+            "end": {
+              "line": 521,
+              "column": 15
+            }
+          },
+          "replacement": "Ok(())",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_520_col_9.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_520_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.441032834,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.749282333,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:556:9: replace Outbox::fail -> Result<(), Error> with Ok(())",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "Outbox::fail",
+            "return_type": "-> Result<(), Error>",
+            "span": {
+              "start": {
+                "line": 542,
+                "column": 5
+              },
+              "end": {
+                "line": 558,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 556,
+              "column": 9
+            },
+            "end": {
+              "line": 557,
+              "column": 15
+            }
+          },
+          "replacement": "Ok(())",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_556_col_9.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_556_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.123361458,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.796438458,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:575:9: replace Outbox::abandon -> Result<(), Error> with Ok(())",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "Outbox::abandon",
+            "return_type": "-> Result<(), Error>",
+            "span": {
+              "start": {
+                "line": 560,
+                "column": 5
+              },
+              "end": {
+                "line": 577,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 575,
+              "column": 9
+            },
+            "end": {
+              "line": 576,
+              "column": 15
+            }
+          },
+          "replacement": "Ok(())",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_575_col_9.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_575_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.7227148749999999,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.747009708,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:599:9: replace Outbox::cancel -> Result<(), Error> with Ok(())",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "Outbox::cancel",
+            "return_type": "-> Result<(), Error>",
+            "span": {
+              "start": {
+                "line": 591,
+                "column": 5
+              },
+              "end": {
+                "line": 601,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 599,
+              "column": 9
+            },
+            "end": {
+              "line": 600,
+              "column": 15
+            }
+          },
+          "replacement": "Ok(())",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_599_col_9.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_599_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.647940667,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.51149875,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:587:9: replace Outbox::reap -> Result<(), Error> with Ok(())",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "Outbox::reap",
+            "return_type": "-> Result<(), Error>",
+            "span": {
+              "start": {
+                "line": 579,
+                "column": 5
+              },
+              "end": {
+                "line": 589,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 587,
+              "column": 9
+            },
+            "end": {
+              "line": 588,
+              "column": 15
+            }
+          },
+          "replacement": "Ok(())",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_587_col_9.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_587_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.737520458,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.5149856659999998,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:611:9: replace Outbox::slot -> Result<Slot, Error> with Ok(Default::default())",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "Outbox::slot",
+            "return_type": "-> Result<Slot, Error>",
+            "span": {
+              "start": {
+                "line": 603,
+                "column": 5
+              },
+              "end": {
+                "line": 616,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 611,
+              "column": 9
+            },
+            "end": {
+              "line": 615,
+              "column": 22
+            }
+          },
+          "replacement": "Ok(Default::default())",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_611_col_9.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_611_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.373711125,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.4435461250000001,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:628:9: replace Outbox::deliveries -> Result<Vec<u64>, Error> with Ok(vec![])",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "Outbox::deliveries",
+            "return_type": "-> Result<Vec<u64>, Error>",
+            "span": {
+              "start": {
+                "line": 618,
+                "column": 5
+              },
+              "end": {
+                "line": 637,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 628,
+              "column": 9
+            },
+            "end": {
+              "line": 636,
+              "column": 23
+            }
+          },
+          "replacement": "Ok(vec![])",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_628_col_9.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_628_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.832007,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.987378334,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:628:9: replace Outbox::deliveries -> Result<Vec<u64>, Error> with Ok(vec![0])",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "Outbox::deliveries",
+            "return_type": "-> Result<Vec<u64>, Error>",
+            "span": {
+              "start": {
+                "line": 618,
+                "column": 5
+              },
+              "end": {
+                "line": 637,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 628,
+              "column": 9
+            },
+            "end": {
+              "line": 636,
+              "column": 23
+            }
+          },
+          "replacement": "Ok(vec![0])",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_628_col_9_001.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_628_col_9_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.591923333,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.739473541,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:645:9: replace Outbox::version -> Result<u64, Error> with Ok(0)",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "Outbox::version",
+            "return_type": "-> Result<u64, Error>",
+            "span": {
+              "start": {
+                "line": 639,
+                "column": 5
+              },
+              "end": {
+                "line": 646,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 645,
+              "column": 9
+            },
+            "end": {
+              "line": 645,
+              "column": 56
+            }
+          },
+          "replacement": "Ok(0)",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_645_col_9.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_645_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.7043159169999997,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.334859,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:628:9: replace Outbox::deliveries -> Result<Vec<u64>, Error> with Ok(vec![1])",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "Outbox::deliveries",
+            "return_type": "-> Result<Vec<u64>, Error>",
+            "span": {
+              "start": {
+                "line": 618,
+                "column": 5
+              },
+              "end": {
+                "line": 637,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 628,
+              "column": 9
+            },
+            "end": {
+              "line": 636,
+              "column": 23
+            }
+          },
+          "replacement": "Ok(vec![1])",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_628_col_9_002.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_628_col_9_002.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.697657458,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.689233708,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:645:9: replace Outbox::version -> Result<u64, Error> with Ok(1)",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "Outbox::version",
+            "return_type": "-> Result<u64, Error>",
+            "span": {
+              "start": {
+                "line": 639,
+                "column": 5
+              },
+              "end": {
+                "line": 646,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 645,
+              "column": 9
+            },
+            "end": {
+              "line": 645,
+              "column": 56
+            }
+          },
+          "replacement": "Ok(1)",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_645_col_9_001.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_645_col_9_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.895595792,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.303718041,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:664:30: replace && with || in Outbox::run",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "Outbox::run",
+            "return_type": "-> Result<Slot, Error>",
+            "span": {
+              "start": {
+                "line": 648,
+                "column": 5
+              },
+              "end": {
+                "line": 678,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 664,
+              "column": 30
+            },
+            "end": {
+              "line": 664,
+              "column": 32
+            }
+          },
+          "replacement": "||",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_664_col_30.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_664_col_30.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.641122833,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.747579375,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:650:9: replace Outbox::run -> Result<Slot, Error> with Ok(Default::default())",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "Outbox::run",
+            "return_type": "-> Result<Slot, Error>",
+            "span": {
+              "start": {
+                "line": 648,
+                "column": 5
+              },
+              "end": {
+                "line": 678,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 650,
+              "column": 9
+            },
+            "end": {
+              "line": 677,
+              "column": 17
+            }
+          },
+          "replacement": "Ok(Default::default())",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_650_col_9.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_650_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.5933495,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.067469041,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "crates/outbox/src/lib.rs:664:33: delete ! in Outbox::run",
+          "package": "outbox",
+          "file": "crates/outbox/src/lib.rs",
+          "function": {
+            "function_name": "Outbox::run",
+            "return_type": "-> Result<Slot, Error>",
+            "span": {
+              "start": {
+                "line": 648,
+                "column": 5
+              },
+              "end": {
+                "line": 678,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 664,
+              "column": 33
+            },
+            "end": {
+              "line": 664,
+              "column": 34
+            }
+          },
+          "replacement": "",
+          "genre": "UnaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/crates__outbox__src__lib.rs_line_664_col_33.log",
+      "diff_path": "diff/crates__outbox__src__lib.rs_line_664_col_33.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.590811583,
+          "process_status": "Success",
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.136062292,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=outbox@2026.11.1"
+          ]
+        }
+      ]
+    }
+  ],
+  "total_mutants": 104,
+  "missed": 3,
+  "caught": 81,
+  "timeout": 0,
+  "unviable": 20,
+  "success": 0,
+  "start_time": "2026-12-08T06:26:00.129205Z",
+  "end_time": "2026-12-08T06:27:32.336096Z",
+  "cargo_mutants_version": "27.1.0"
+}

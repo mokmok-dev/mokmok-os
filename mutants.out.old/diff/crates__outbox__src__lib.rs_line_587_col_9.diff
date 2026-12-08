@@ -1,0 +1,22 @@
+--- crates/outbox/src/lib.rs
++++ replace Outbox::reap -> Result<(), Error> with Ok(())
+@@ -579,18 +579,17 @@
+     /// Expire a lease that ran out, retrying the delivery while attempts remain.
+     ///
+     /// # Errors
+     ///
+     /// Fails with [`Error::UnknownDelivery`] when the delivery was never enqueued, with
+     /// [`Error::NotAllowed`] when no lease of the delivery is due at `now`, and with
+     /// [`Error::Store`] when a racing writer already advanced the stream.
+     pub fn reap(&mut self, command_id: &str, delivery: u64, now: u64) -> Result<(), Error> {
+-        self.run(command_id, delivery, Command::Reap { now })?;
+-        Ok(())
++        Ok(()) /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// Call off a pending, claimed or running delivery.
+     ///
+     /// # Errors
+     ///
+     /// Fails with [`Error::UnknownDelivery`] when the delivery was never enqueued, with
+     /// [`Error::NotAllowed`] when it already finished, and with [`Error::Store`] when a

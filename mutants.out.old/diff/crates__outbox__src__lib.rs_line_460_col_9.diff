@@ -1,0 +1,24 @@
+--- crates/outbox/src/lib.rs
++++ replace Outbox::open_in_memory -> Result<Self, Error> with Ok(Default::default())
+@@ -452,20 +452,17 @@
+ 
+ impl Outbox {
+     /// Open an empty outbox that lives in memory and disappears on drop.
+     ///
+     /// # Errors
+     ///
+     /// Fails when the store cannot be opened.
+     pub fn open_in_memory(policy: Policy) -> Result<Self, Error> {
+-        Ok(Self {
+-            store: Store::open_in_memory()?,
+-            policy,
+-        })
++        Ok(Default::default()) /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// Open the outbox in the file at `path`, creating it when it is missing.
+     ///
+     /// # Errors
+     ///
+     /// Fails when the store cannot be opened.
+     pub fn open(path: impl AsRef<Path>, policy: Policy) -> Result<Self, Error> {

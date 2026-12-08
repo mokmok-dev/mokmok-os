@@ -1,0 +1,21 @@
+--- crates/eventstore/src/lib.rs
++++ replace += with -= in Store::append
+@@ -225,17 +225,17 @@
+             }
+         } else {
+             let actual = max_version(&tx, stream)?;
+             if actual != expected {
+                 return Err(AppendError::VersionConflict { expected, actual }.into());
+             }
+             let mut version = expected;
+             for event in events {
+-                version += 1;
++                version -= /* ~ changed by cargo-mutants ~ */ 1;
+                 tx.execute(
+                     "INSERT INTO events (stream_id, version, kind, payload) VALUES (?1, ?2, ?3, ?4)",
+                     params![stream, version, event.kind, event.payload],
+                 )?;
+             }
+             tx.execute(
+                 "INSERT INTO receipts (command_id, stream_id, version) VALUES (?1, ?2, ?3)",
+                 params![command_id, stream, version],

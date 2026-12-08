@@ -1,0 +1,14 @@
+--- crates/eventstore/src/lib.rs
++++ replace max_version -> Result<u64, Error> with Ok(1)
+@@ -308,10 +308,10 @@
+         .query_row(RECEIPT_SQL, params![command_id], |row| {
+             Ok((row.get(0)?, row.get(1)?))
+         })
+         .optional()?)
+ }
+ 
+ /// Current version of a stream, `0` when it has no events.
+ fn max_version(conn: &Connection, stream: &str) -> Result<u64, Error> {
+-    Ok(conn.query_row(MAX_VERSION_SQL, params![stream], |row| row.get(0))?)
++    Ok(1) /* ~ changed by cargo-mutants ~ */
+ }

@@ -1,0 +1,21 @@
+--- crates/outbox/src/lib.rs
++++ replace stream_name -> String with "xyzzy".into()
+@@ -435,17 +435,17 @@
+         };
+         state = Some(Slot { session, lease });
+     }
+     state.ok_or(Error::UnknownDelivery)
+ }
+ 
+ /// The stream that holds one delivery.
+ fn stream_name(delivery: u64) -> String {
+-    format!("{STREAM_PREFIX}{delivery}")
++    "xyzzy".into() /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// A leased outbox backed by an [`eventstore::Store`].
+ #[derive(Debug)]
+ pub struct Outbox {
+     store: Store,
+     policy: Policy,
+ }
