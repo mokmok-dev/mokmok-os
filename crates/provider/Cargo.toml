@@ -1,0 +1,14 @@
+[package]
+edition.workspace = true
+license.workspace = true
+name = "provider"
+version.workspace = true
+
+[dependencies]
+runner = { path = "../runner" }
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true
