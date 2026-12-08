@@ -1,0 +1,16 @@
+[package]
+edition.workspace = true
+license.workspace = true
+name = "history"
+version.workspace = true
+
+[dependencies]
+eventstore = { path = "../eventstore" }
+
+[dev-dependencies]
+proptest.workspace = true
+stateright.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true

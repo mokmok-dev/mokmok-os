@@ -294,6 +294,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "history"
+version = "2026.11.1"
+dependencies = [
+ "eventstore",
+ "proptest",
+ "stateright",
+ "tempfile",
+]
+
+[[package]]
 name = "httpdate"
 version = "1.0.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
