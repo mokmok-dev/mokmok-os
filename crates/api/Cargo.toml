@@ -1,0 +1,19 @@
+[package]
+edition.workspace = true
+license.workspace = true
+name = "api"
+version.workspace = true
+
+[dependencies]
+eventstore = { path = "../eventstore" }
+outbox = { path = "../outbox" }
+runner = { path = "../runner" }
+session = { path = "../session" }
+worker = { path = "../worker" }
+
+[dev-dependencies]
+proptest.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true

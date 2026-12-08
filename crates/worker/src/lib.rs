@@ -142,6 +142,18 @@ impl<J: Job> Worker<J> {
         &self.outbox
     }
 
+    /// The outbox this worker pulls from, to enqueue into.
+    #[must_use]
+    pub const fn outbox_mut(&mut self) -> &mut Outbox {
+        &mut self.outbox
+    }
+
+    /// The job this worker runs, to record a request before it is delivered.
+    #[must_use]
+    pub const fn job_mut(&mut self) -> &mut J {
+        &mut self.job
+    }
+
     /// Take `delivery` as far as it goes at `now`.
     ///
     /// A finished delivery is [`Step::Idle`]; a delivery whose lease ran out is reaped,
