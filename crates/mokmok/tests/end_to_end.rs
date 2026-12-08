@@ -2,11 +2,30 @@
 //!
 //! Nothing here is mocked. The test starts `mokmok` the way a person would, learns the port it
 //! bound from the line it prints, and then queues a delivery, runs it, and reads the run back.
+//!
+//! Two ways of moving work are covered: `POST /work`, which the tests drive by hand with the
+//! sweeper off, and the sweeper itself, which is the only thing that runs in
+//! [`the_sweeper_runs_a_delivery_without_a_work_request`].
 
 mod support;
 
-use support::{TestResult, call, get, post, start};
+use std::error::Error as StdError;
+use std::net::SocketAddr;
+use std::thread;
+use std::time::{Duration, Instant};
+
+use support::{TestResult, call, get, post, start, start_with};
 use tempfile::TempDir;
+
+/// How often the sweeper runs in the test that relies on it: often enough to be quick, slow
+/// enough that one sweep is not competing with the next while the test polls.
+const SWEEP_MS: &str = "20";
+
+/// How long a poll waits for a phase before it calls the process broken.
+const DEADLINE: Duration = Duration::from_secs(5);
+
+/// How long one poll waits before it asks again.
+const POLL: Duration = Duration::from_millis(20);
 
 /// A prompt with a quote and a newline inside it: the wire must carry it byte for byte.
 const PROMPT: &str = "say \"hi\"\nand then stop";
@@ -104,4 +123,52 @@ fn the_database_survives_the_process() -> TestResult {
         "and it is still succeeded"
     );
     Ok(())
+}
+
+#[test]
+fn the_sweeper_runs_a_delivery_without_a_work_request() -> TestResult {
+    let dir = TempDir::new()?;
+    let (_running, addr) = start_with(&dir, &[("MOKMOK_SWEEP_MS", SWEEP_MS)])?;
+
+    answered!(addr, post("/deliveries", PROMPT), 201);
+
+    let shown = wait_for_phase(addr, 1, "succeed")?;
+    assert!(
+        shown.contains("\"attempts\":1"),
+        "one attempt was enough: {shown}"
+    );
+    assert!(
+        shown.contains(&format!(
+            "{{\"version\":3,\"kind\":\"completed\",\"payload\":\"{ESCAPED}\"}}"
+        )),
+        "the echo answered with the prompt: {shown}"
+    );
+    Ok(())
+}
+
+/// Poll `GET /deliveries/<id>` until its phase is `phase`, and hand back the last body.
+///
+/// The wait is bounded: a process that never gets there fails the test with the state it was
+/// last seen in, instead of hanging.
+fn wait_for_phase(
+    addr: SocketAddr,
+    delivery: u64,
+    phase: &str,
+) -> Result<String, Box<dyn StdError>> {
+    let waited = format!("\"phase\":\"{phase}\"");
+    let deadline = Instant::now() + DEADLINE;
+    loop {
+        let (code, body) = call(addr, &get(&format!("/deliveries/{delivery}")))?;
+        assert_eq!(code, 200, "the status of the delivery: {body}");
+        if body.contains(&waited) {
+            return Ok(body);
+        }
+        if Instant::now() >= deadline {
+            return Err(format!(
+                "delivery {delivery} never reached {phase} within {DEADLINE:?}: last body {body}"
+            )
+            .into());
+        }
+        thread::sleep(POLL);
+    }
 }

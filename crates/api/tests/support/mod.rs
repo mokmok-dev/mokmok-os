@@ -4,7 +4,7 @@
 use std::error::Error as StdError;
 use std::path::PathBuf;
 
-use api::{Api, Method, Request};
+use api::{Api, Method, Request, Shared};
 use eventstore::{Store, StoredEvent};
 use outbox::{Outbox, Policy};
 use runner::{Failure, Model, Reply, Request as ModelRequest, Runner};
@@ -76,6 +76,16 @@ impl Fixture {
             outbox,
             Runner::new(model, store),
         )))
+    }
+
+    /// A shared api over this fixture's file, running `model`: the handle the http loop and a
+    /// sweeper would both hold.
+    ///
+    /// # Errors
+    ///
+    /// Fails when the store or the outbox cannot be opened.
+    pub fn shared<M: Model>(&self, model: M) -> Result<Shared<M>, Box<dyn StdError>> {
+        Ok(Shared::new(self.api(model)?))
     }
 
     /// Every event of `stream`, oldest first.

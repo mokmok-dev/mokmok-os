@@ -19,10 +19,10 @@ use support::{Echo, Fixture, TestResult, fixture};
 /// answers it needs.
 fn served<M: Model + Send + 'static>(model: M) -> Result<(Fixture, SocketAddr), Box<dyn StdError>> {
     let home = fixture()?;
-    let api = home.api(model)?;
+    let shared = home.shared(model)?;
     let listener = TcpListener::bind("127.0.0.1:0")?;
     let addr = listener.local_addr()?;
-    let _accepting = thread::spawn(move || serve_listener(api, &listener, || 0));
+    let _accepting = thread::spawn(move || serve_listener(&shared, &listener, || 0));
     Ok((home, addr))
 }
 
@@ -164,10 +164,10 @@ fn a_body_beyond_the_read_budget_is_refused() -> TestResult {
 #[test]
 fn an_address_that_is_taken_cannot_be_served() -> TestResult {
     let home = fixture()?;
-    let api = home.api(Echo)?;
+    let shared = home.shared(Echo)?;
     let taken = TcpListener::bind("127.0.0.1:0")?;
     let addr = taken.local_addr()?;
-    let result = serve(api, addr, || 0);
+    let result = serve(&shared, addr, || 0);
     assert!(result.is_err(), "the port is already bound");
     Ok(())
 }
