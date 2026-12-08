@@ -140,7 +140,7 @@ fn an_unknown_delivery_is_unknown_and_writes_nothing() -> TestResult {
         Vec::<String>::new(),
         "nothing was written"
     );
-    assert!(kinds(&path, 42)?.is_empty());
+    assert_eq!(kinds(&path, 42)?.len(), 0, "nothing was written");
     assert_eq!(probe.calls(), 0);
     Ok(())
 }
