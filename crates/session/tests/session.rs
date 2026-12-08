@@ -3,7 +3,7 @@ use session::{Session, SessionEvent, SessionModel, SessionPhase, transition};
 use stateright::{Checker, Model, Path};
 
 /// The legal edges, written out independently of `transition`.
-const LEGAL: [(SessionPhase, SessionEvent, SessionPhase); 7] = {
+const LEGAL: [(SessionPhase, SessionEvent, SessionPhase); 12] = {
     use SessionEvent as E;
     use SessionPhase as P;
     [
@@ -14,6 +14,11 @@ const LEGAL: [(SessionPhase, SessionEvent, SessionPhase); 7] = {
         (P::Expired, E::Retry, P::Pending),
         (P::Running, E::Succeed, P::Succeed),
         (P::Running, E::Fail, P::Failed),
+        (P::Expired, E::Fail, P::Failed),
+        (P::Pending, E::Cancel, P::Cancelled),
+        (P::Claimed, E::Cancel, P::Cancelled),
+        (P::Running, E::Cancel, P::Cancelled),
+        (P::Expired, E::Cancel, P::Cancelled),
     ]
 };
 
@@ -71,7 +76,13 @@ fn terminal_phases_absorb_every_event() -> Result<(), &'static str> {
         SessionEvent::Succeed,
     ])?;
     let failed = advance(&[SessionEvent::Claim, SessionEvent::Start, SessionEvent::Fail])?;
-    for session in [succeed, failed] {
+    let failed_after_lapse = advance(&[
+        SessionEvent::Claim,
+        SessionEvent::Expire,
+        SessionEvent::Fail,
+    ])?;
+    let cancelled = advance(&[SessionEvent::Cancel])?;
+    for session in [succeed, failed, failed_after_lapse, cancelled] {
         let phase = session.phase();
         for event in SessionEvent::ALL {
             assert_eq!(session.apply(event), None, "{phase:?} + {event:?}");
@@ -118,46 +129,101 @@ fn retry_returns_expired_to_pending() {
 fn checker_explores_every_phase() {
     let checker = SessionModel.checker().spawn_bfs().join();
     assert!(checker.is_done());
-    let states = checker.unique_state_count();
+    // `attempts` grows on every start, so the space is large but finite: it saturates at
+    // `u8::MAX`. Guard against a checker that explored almost nothing instead of pinning an
+    // exact count, which would churn whenever an edge is added.
+    assert!(
+        checker.unique_state_count() > 1_000,
+        "the checker explored only {} states",
+        checker.unique_state_count()
+    );
     checker.assert_properties();
-    assert_eq!(
-        states, 11,
-        "five phases are reachable with and without a prior expiry, plus Expired, which \
-         exists only after one"
-    );
-    checker.assert_discovery(
+    for name in [
+        "a session can expire",
+        "a session can succeed",
+        "a session can fail",
+        "a session can be cancelled",
         "an expired session can return to pending",
-        vec![
-            SessionEvent::Claim,
-            SessionEvent::Expire,
-            SessionEvent::Retry,
-        ],
-    );
+    ] {
+        assert!(
+            checker.discovery(name).is_some(),
+            "{name} was never reached"
+        );
+    }
 }
 
 /// A retry property that the initial `Pending` state satisfies is found on a zero-action path
-/// and proves nothing. Reject that state and assert the three-action path that remains.
+/// and proves nothing. Reject that state and assert a real three-action retry satisfies it.
 #[test]
-fn retry_property_needs_a_real_retry() {
+fn retry_property_needs_a_real_retry() -> Result<(), &'static str> {
     let property = SessionModel.property("an expired session can return to pending");
     assert!(
         !(property.condition)(&SessionModel, &Session::pending()),
         "the initial state satisfies the retry property, so its discovery proves nothing"
     );
 
-    let checker = SessionModel.checker().spawn_bfs().join();
-    assert!(checker.is_done());
-    let discovery = checker
-        .discovery("an expired session can return to pending")
-        .map(Path::into_actions);
-    assert_eq!(
-        discovery,
-        Some(vec![
+    let retried = advance(&[
+        SessionEvent::Claim,
+        SessionEvent::Expire,
+        SessionEvent::Retry,
+    ])?;
+    assert_eq!(retried.phase(), SessionPhase::Pending);
+    assert!(retried.was_expired());
+    assert!(
+        (property.condition)(&SessionModel, &retried),
+        "a real retry must satisfy the property"
+    );
+    Ok(())
+}
+
+#[test]
+fn every_attempt_counts() -> Result<(), &'static str> {
+    let mut session = Session::pending();
+    for expected in 1..=2u8 {
+        for event in [SessionEvent::Claim, SessionEvent::Start] {
+            session = session
+                .apply(event)
+                .ok_or("a live session accepts a claim then a start")?;
+        }
+        assert_eq!(session.attempts(), expected);
+        for event in [SessionEvent::Expire, SessionEvent::Retry] {
+            session = session
+                .apply(event)
+                .ok_or("a lapsed session can be retried")?;
+        }
+    }
+    Ok(())
+}
+
+#[test]
+fn attempts_saturate_instead_of_wrapping() -> Result<(), &'static str> {
+    let mut session = Session::pending();
+    for _ in 0..300 {
+        for event in [
             SessionEvent::Claim,
+            SessionEvent::Start,
             SessionEvent::Expire,
             SessionEvent::Retry,
-        ])
-    );
+        ] {
+            session = session.apply(event).ok_or("a retry cycle is legal")?;
+        }
+    }
+    assert_eq!(session.attempts(), u8::MAX);
+    assert_eq!(session.phase(), SessionPhase::Pending);
+    Ok(())
+}
+
+#[test]
+fn a_finished_session_cannot_be_revived() -> Result<(), &'static str> {
+    let succeed = advance(&[
+        SessionEvent::Claim,
+        SessionEvent::Start,
+        SessionEvent::Succeed,
+    ])?;
+    assert_eq!(succeed.apply(SessionEvent::Cancel), None);
+    let cancelled = advance(&[SessionEvent::Cancel])?;
+    assert_eq!(cancelled.apply(SessionEvent::Claim), None);
+    Ok(())
 }
 
 proptest! {
@@ -169,13 +235,18 @@ proptest! {
         ),
     ) {
         let mut session = Session::pending();
+        let mut starts = 0u8;
         prop_assert!(!session.was_expired());
         prop_assert_eq!(session.phase().is_terminal(), session.ever_terminal());
         for event in &events {
             let Some(next) = session.apply(*event) else {
                 break;
             };
+            if *event == SessionEvent::Start {
+                starts = starts.saturating_add(1);
+            }
             session = next;
+            prop_assert_eq!(session.attempts(), starts);
             prop_assert_eq!(session.phase().is_terminal(), session.ever_terminal());
         }
         let (phase, was_expired) = expected_history(&events);
