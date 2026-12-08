@@ -5,6 +5,7 @@ members = [
     "crates/history",
     "crates/mokmok",
     "crates/outbox",
+    "crates/provider",
     "crates/runner",
     "crates/session",
     "crates/worker",
