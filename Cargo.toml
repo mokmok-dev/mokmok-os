@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/eventstore", "crates/session"]
+members = ["crates/eventstore", "crates/outbox", "crates/session"]
 resolver = "3"
 
 [workspace.dependencies]
