@@ -3,6 +3,7 @@ members = [
     "crates/api",
     "crates/eventstore",
     "crates/history",
+    "crates/mokmok",
     "crates/outbox",
     "crates/runner",
     "crates/session",
