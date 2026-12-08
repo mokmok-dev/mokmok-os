@@ -2,6 +2,9 @@
 
 mod support;
 
+use std::cell::Cell;
+use std::rc::Rc;
+
 use eventstore::{NewEvent, Store};
 use outbox::{Outbox, Policy};
 use session::SessionPhase;
@@ -17,6 +20,29 @@ fn the_worker_answers_for_its_id_and_its_outbox() -> TestResult {
     assert_eq!(worker.id(), 5);
     assert_eq!(worker.outbox().version(7)?, 1);
     assert_eq!(worker.outbox().version(8)?, 0);
+    Ok(())
+}
+
+#[test]
+fn the_job_accessor_reaches_the_live_job() -> TestResult {
+    struct Count(Rc<Cell<u32>>);
+
+    impl worker::Job for Count {
+        fn run(&mut self, _delivery: u64) -> Outcome {
+            self.0.set(self.0.get() + 1);
+            Outcome::Done
+        }
+    }
+
+    let mut outbox = Outbox::open_in_memory(POLICY)?;
+    outbox.enqueue("enqueue", 7)?;
+    let calls = Rc::new(Cell::new(0));
+    let mut worker = Worker::new(WORKER, outbox, Count(Rc::clone(&calls)));
+
+    // State written through the accessor is the state the worker's own run observes.
+    worker.job_mut().0.set(41);
+    assert_eq!(worker.run_once(7, 0)?, Step::Succeeded);
+    assert_eq!(calls.get(), 42, "the live job counted the attempt");
     Ok(())
 }
 
