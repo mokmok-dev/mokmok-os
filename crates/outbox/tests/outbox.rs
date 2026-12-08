@@ -435,3 +435,47 @@ fn a_racing_worker_loses_with_a_version_conflict() -> TestResult {
     );
     Ok(())
 }
+
+#[test]
+fn deliveries_lists_every_stream_in_numeric_order() -> TestResult {
+    let mut outbox = memory()?;
+    for delivery in [10, 2, 33] {
+        outbox.enqueue(&format!("c{delivery}"), delivery)?;
+    }
+    assert_eq!(outbox.deliveries()?, vec![2, 10, 33]);
+    assert_eq!(outbox.version(10)?, 1, "one enqueue, one event");
+    assert_eq!(outbox.version(99)?, 0, "a delivery that was never queued");
+    Ok(())
+}
+
+#[test]
+fn streams_that_are_not_deliveries_are_skipped() -> TestResult {
+    let (_dir, path, mut outbox) = file_outbox(POLICY)?;
+    outbox.enqueue("c1", 4)?;
+
+    let mut store = Store::open(&path)?;
+    store.append("foreign-command", "account/1", 0, &[event("opened", "")])?;
+    drop(store);
+
+    assert_eq!(
+        outbox.deliveries()?,
+        vec![4],
+        "a stream outside the delivery prefix is not a delivery"
+    );
+    Ok(())
+}
+
+#[test]
+fn a_delivery_stream_with_a_non_numeric_name_is_corrupt() -> TestResult {
+    let (_dir, path, outbox) = file_outbox(POLICY)?;
+    let mut store = Store::open(&path)?;
+    store.append("c1", "delivery/seven", 0, &[event("enqueue", "")])?;
+    drop(store);
+
+    assert!(
+        matches!(outbox.deliveries(), Err(Error::Corrupt)),
+        "expected Corrupt, got {:?}",
+        outbox.deliveries()
+    );
+    Ok(())
+}

@@ -58,6 +58,9 @@ const MAX_VERSION_SQL: &str = "SELECT COALESCE(MAX(version), 0) FROM events WHER
 /// Version and stream recorded for an already applied command.
 const RECEIPT_SQL: &str = "SELECT stream_id, version FROM receipts WHERE command_id = ?1";
 
+/// Every stream that holds at least one event.
+const STREAMS_SQL: &str = "SELECT DISTINCT stream_id FROM events ORDER BY stream_id ASC";
+
 /// One event about to be appended.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct NewEvent {
@@ -282,6 +285,20 @@ impl Store {
             .conn
             .query_row(RECEIPT_SQL, params![command_id], |row| row.get(1))
             .optional()?)
+    }
+
+    /// Every stream that holds at least one event, in ascending order.
+    ///
+    /// A queue needs this to find work: a stream with no events is a stream that does not
+    /// exist yet, so every id it returns is one that has been written at least once.
+    ///
+    /// # Errors
+    ///
+    /// Fails when the query cannot run or a stream name cannot be read.
+    pub fn streams(&self) -> Result<Vec<String>, Error> {
+        let mut stmt = self.conn.prepare(STREAMS_SQL)?;
+        let rows = stmt.query_map([], |row| row.get(0))?;
+        Ok(rows.collect::<Result<Vec<_>, _>>()?)
     }
 }
 
