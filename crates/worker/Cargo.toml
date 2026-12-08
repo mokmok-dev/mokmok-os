@@ -1,0 +1,17 @@
+[package]
+edition.workspace = true
+license.workspace = true
+name = "worker"
+version.workspace = true
+
+[dependencies]
+outbox = { path = "../outbox" }
+session = { path = "../session" }
+
+[dev-dependencies]
+eventstore = { path = "../eventstore" }
+proptest.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true
