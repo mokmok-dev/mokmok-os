@@ -576,6 +576,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "runner"
+version = "2026.11.1"
+dependencies = [
+ "eventstore",
+ "proptest",
+ "tempfile",
+ "worker",
+]
+
+[[package]]
 name = "rusqlite"
 version = "0.43.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
