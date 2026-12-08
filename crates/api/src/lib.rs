@@ -6,6 +6,13 @@
 //! and those three, so a test drives the whole entry point over a real `TcpStream` without
 //! mocking anything.
 //!
+//! # One api, more than one caller
+//!
+//! [`Shared`] is the handle a caller holds: one [`Api`] behind one lock. The http loop answers
+//! a request through it, and a caller outside the loop, such as a sweeper thread, runs a sweep
+//! through it. Both go through the same lock, so an answer and a sweep never interleave, and
+//! one process stays the only writer to the database.
+//!
 //! # The protocol on purpose
 //!
 //! One request per connection: the server reads one request, writes one response and closes,
@@ -39,7 +46,7 @@
 use std::fmt;
 use std::io::{Read, Write};
 use std::net::{SocketAddr, TcpListener, TcpStream};
-use std::sync::{Arc, Mutex, PoisonError};
+use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::thread;
 
 use eventstore::StoredEvent;
@@ -350,6 +357,53 @@ pub struct Api<M> {
     next_delivery: Option<u64>,
 }
 
+/// One api shared by the http loop and the sweeper.
+///
+/// A handle, not an api: cloning it clones the reference, so every clone answers against the
+/// same [`Api`] and the same database connection.
+#[derive(Debug)]
+pub struct Shared<M>(Arc<Mutex<Api<M>>>);
+
+impl<M> Clone for Shared<M> {
+    fn clone(&self) -> Self {
+        Self(Arc::clone(&self.0))
+    }
+}
+
+impl<M: Model> Shared<M> {
+    /// Share `api`.
+    #[must_use]
+    pub fn new(api: Api<M>) -> Self {
+        Self(Arc::new(Mutex::new(api)))
+    }
+
+    /// Answer `request`, taking the lock for the whole answer.
+    ///
+    /// A store failure is never a panic and never half an answer: it comes back as `500` with
+    /// the error's own words, the same way [`Api::handle`] answers.
+    #[must_use]
+    pub fn handle(&self, request: Request, now: u64) -> Response {
+        self.lock().handle(request, now)
+    }
+
+    /// Run one sweep at `now`, taking the lock while it runs.
+    ///
+    /// The steps are the ones `POST /work` reports for the same state, one per delivery,
+    /// because both ask [`Api::steps`]: there is one sweep, not two that could drift.
+    ///
+    /// # Errors
+    ///
+    /// Propagates the outbox failure [`Worker::sweep`] reports.
+    pub fn sweep(&self, now: u64) -> Result<Vec<(u64, Step)>, outbox::Error> {
+        self.lock().steps(now)
+    }
+
+    /// The api, held for as long as the caller keeps the guard.
+    fn lock(&self) -> MutexGuard<'_, Api<M>> {
+        self.0.lock().unwrap_or_else(PoisonError::into_inner)
+    }
+}
+
 impl<M: Model> Api<M> {
     /// An api over `worker`. The first delivery id is read from the outbox, so a new api over an
     /// old database keeps counting where the old one stopped.
@@ -386,10 +440,10 @@ impl<M: Model> Api<M> {
             Target::Create => self.create(request.body),
             Target::Delivery(delivery) => self.show(delivery),
             Target::Cancel(delivery) => self.cancel(delivery),
-            Target::Work => match self.work(now) {
-                Ok(body) => Response {
+            Target::Work => match self.steps(now) {
+                Ok(steps) => Response {
                     status: Status::Ok,
-                    body,
+                    body: steps_body(&steps),
                 },
                 Err(error) => failed(error),
             },
@@ -472,21 +526,27 @@ impl<M: Model> Api<M> {
         }
     }
 
-    /// Run one sweep at `now` and report the step each delivery took.
-    fn work(&mut self, now: u64) -> Result<String, outbox::Error> {
-        let steps: Vec<String> = self
-            .worker
-            .sweep(now)?
-            .iter()
-            .map(|&(delivery, step)| {
-                format!(
-                    "{{\"delivery\":{delivery},\"step\":{}}}",
-                    quoted(step_name(step))
-                )
-            })
-            .collect();
-        Ok(format!("{{\"steps\":[{}]}}", steps.join(",")))
+    /// Run one sweep at `now`, and report the step each delivery took.
+    ///
+    /// This is the only sweep: `POST /work` renders what it returns, and [`Shared::sweep`]
+    /// hands the same values to a caller outside the http loop.
+    fn steps(&mut self, now: u64) -> Result<Vec<(u64, Step)>, outbox::Error> {
+        self.worker.sweep(now)
     }
+}
+
+/// The JSON body for the steps one sweep reported.
+fn steps_body(steps: &[(u64, Step)]) -> String {
+    let steps: Vec<String> = steps
+        .iter()
+        .map(|&(delivery, step)| {
+            format!(
+                "{{\"delivery\":{delivery},\"step\":{}}}",
+                quoted(step_name(step))
+            )
+        })
+        .collect();
+    format!("{{\"steps\":[{}]}}", steps.join(","))
 }
 
 /// The JSON body for one delivery's state and run history.
@@ -590,55 +650,57 @@ fn malformed() -> Response {
     }
 }
 
-/// Serve `api` on `addr` until accepting a connection fails.
+/// Serve the api `shared` reaches on `addr` until accepting a connection fails.
 ///
 /// Every connection is answered on its own thread and then closed, and `clock` stamps the
-/// request with the value it has when the connection is accepted.
+/// request with the value it has when the connection is accepted. The handle is borrowed, not
+/// taken: the caller keeps it, and the loop clones it once per connection.
 ///
 /// # Errors
 ///
 /// Fails when the address cannot be bound, or when the listener stops accepting.
 pub fn serve<M: Model + Send + 'static>(
-    api: Api<M>,
+    shared: &Shared<M>,
     addr: SocketAddr,
     clock: impl Fn() -> u64,
 ) -> std::io::Result<()> {
     let listener = TcpListener::bind(addr)?;
-    serve_listener(api, &listener, clock)
+    serve_listener(shared, &listener, clock)
 }
 
-/// Serve `api` on a listener the caller made, until accepting a connection fails.
+/// Serve the api `shared` reaches on a listener the caller made, until accepting a connection
+/// fails.
 ///
 /// There is no shutdown command: the loop ends only when `accept` fails. A test that drives
 /// this runs it on a thread of its own, asserts the answers it gets, and lets the process end
 /// with the accepting thread still blocked.
 ///
+/// The lock lives behind the handle, so `accept` never holds it: a sweep from another thread
+/// that is running while this loop waits for a connection is not a stall, and a connection
+/// that arrives mid-sweep waits for the sweep to finish rather than splitting it.
+///
 /// # Errors
 ///
 /// Fails when the listener stops accepting.
 pub fn serve_listener<M: Model + Send + 'static>(
-    api: Api<M>,
+    shared: &Shared<M>,
     listener: &TcpListener,
     clock: impl Fn() -> u64,
 ) -> std::io::Result<()> {
-    let api = Arc::new(Mutex::new(api));
     loop {
         let (stream, _peer) = listener.accept()?;
-        let api = Arc::clone(&api);
+        let shared = shared.clone();
         let now = clock();
-        if let Err(error) = thread::Builder::new().spawn(move || answer(&api, stream, now)) {
+        if let Err(error) = thread::Builder::new().spawn(move || answer(&shared, stream, now)) {
             eprintln!("a connection thread could not start: {error}");
         }
     }
 }
 
 /// Read one request from a connection, answer it, and close the connection.
-fn answer<M: Model>(api: &Mutex<Api<M>>, mut stream: TcpStream, now: u64) {
+fn answer<M: Model>(shared: &Shared<M>, mut stream: TcpStream, now: u64) {
     let response = match read_request(&mut stream) {
-        Ok(request) => api
-            .lock()
-            .unwrap_or_else(PoisonError::into_inner)
-            .handle(request, now),
+        Ok(request) => shared.handle(request, now),
         Err(response) => response,
     };
     if let Err(error) = stream.write_all(render(&response).as_bytes()) {

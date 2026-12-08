@@ -5,6 +5,7 @@ use std::collections::HashMap;
 use std::error::Error as StdError;
 use std::net::SocketAddr;
 use std::path::PathBuf;
+use std::time::Duration;
 
 use mokmok::{Config, ConfigError, parse};
 
@@ -33,6 +34,7 @@ fn nothing_set_gives_the_defaults() -> TestResult {
             db: PathBuf::from("mokmok.db"),
             addr: SocketAddr::from(([127, 0, 0, 1], 8080)),
             worker: 1,
+            sweep: Some(Duration::from_millis(5000)),
         }
     );
     Ok(())
@@ -87,17 +89,35 @@ fn worker_zero_is_a_worker_id() -> TestResult {
 }
 
 #[test]
+fn a_sweeper_interval_overrides_the_default() -> TestResult {
+    let config = read(&[("MOKMOK_SWEEP_MS", "250")])?;
+    assert_eq!(config.sweep, Some(Duration::from_millis(250)));
+    assert_eq!(config.db, PathBuf::from("mokmok.db"));
+    assert_eq!(config.addr, SocketAddr::from(([127, 0, 0, 1], 8080)));
+    assert_eq!(config.worker, 1);
+    Ok(())
+}
+
+#[test]
+fn a_sweeper_interval_of_zero_turns_the_sweeper_off() -> TestResult {
+    assert_eq!(read(&[("MOKMOK_SWEEP_MS", "0")])?.sweep, None);
+    Ok(())
+}
+
+#[test]
 fn every_variable_together_overrides_every_default() -> TestResult {
     assert_eq!(
         read(&[
             ("MOKMOK_DB", "elsewhere.db"),
             ("MOKMOK_ADDR", "10.1.2.3:4444"),
             ("MOKMOK_WORKER", "9"),
+            ("MOKMOK_SWEEP_MS", "100"),
         ])?,
         Config {
             db: PathBuf::from("elsewhere.db"),
             addr: SocketAddr::from(([10, 1, 2, 3], 4444)),
             worker: 9,
+            sweep: Some(Duration::from_millis(100)),
         }
     );
     Ok(())
@@ -131,6 +151,15 @@ fn an_empty_worker_id_is_an_error() -> TestResult {
 }
 
 #[test]
+fn an_empty_sweeper_interval_is_an_error() -> TestResult {
+    assert_eq!(
+        parse(environment(&[("MOKMOK_SWEEP_MS", "")])),
+        Err(ConfigError::Empty("MOKMOK_SWEEP_MS"))
+    );
+    Ok(())
+}
+
+#[test]
 fn an_address_that_does_not_parse_is_an_error() -> TestResult {
     assert_eq!(
         parse(environment(&[("MOKMOK_ADDR", "localhost")])),
@@ -153,6 +182,18 @@ fn a_worker_id_that_is_not_a_number_is_an_error() -> TestResult {
         parse(environment(&[("MOKMOK_WORKER", "-1")])),
         Err(ConfigError::Worker("-1".to_owned()))
     );
+    Ok(())
+}
+
+#[test]
+fn a_sweeper_interval_that_is_not_a_number_is_an_error() -> TestResult {
+    for value in ["soon", "-1", "1.5", "5000ms"] {
+        assert_eq!(
+            parse(environment(&[("MOKMOK_SWEEP_MS", value)])),
+            Err(ConfigError::Sweep(value.to_owned())),
+            "the value {value}"
+        );
+    }
     Ok(())
 }
 

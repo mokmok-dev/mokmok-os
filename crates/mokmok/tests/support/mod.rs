@@ -48,12 +48,37 @@ impl Drop for Running {
 
 /// Spawn the real binary over a database in `dir`, and wait for it to say where it listens.
 ///
-/// The address is taken from the announcement, so the process may be told to bind port `0`.
+/// The sweeper is off, so a test that drives `POST /work` owns every step of a delivery.
+/// [`start_with`] is the way to turn it back on.
+///
+/// # Errors
+///
+/// Fails when the process cannot be spawned, or never announces its address.
 pub fn start(dir: &TempDir) -> Result<(Running, SocketAddr), Box<dyn StdError>> {
-    let mut child = Command::new(env!("CARGO_BIN_EXE_mokmok"))
+    start_with(dir, &[("MOKMOK_SWEEP_MS", "0")])
+}
+
+/// Spawn the real binary over a database in `dir` with `extra` set, and wait for it to say
+/// where it listens.
+///
+/// The address is taken from the announcement, so the process may be told to bind port `0`.
+///
+/// # Errors
+///
+/// Fails when the process cannot be spawned, or never announces its address.
+pub fn start_with(
+    dir: &TempDir,
+    extra: &[(&str, &str)],
+) -> Result<(Running, SocketAddr), Box<dyn StdError>> {
+    let mut command = Command::new(env!("CARGO_BIN_EXE_mokmok"));
+    command
         .env("MOKMOK_DB", dir.path().join("mokmok.db"))
         .env("MOKMOK_ADDR", "127.0.0.1:0")
-        .env("MOKMOK_WORKER", "1")
+        .env("MOKMOK_WORKER", "1");
+    for (name, value) in extra {
+        command.env(name, value);
+    }
+    let mut child = command
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
