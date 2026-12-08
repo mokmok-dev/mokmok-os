@@ -1,0 +1,21 @@
+--- crates/outbox/src/lib.rs
++++ replace match guard lease.worker == worker && now < lease.deadline with true in valid_lease
+@@ -232,17 +232,17 @@
+     fn from(error: eventstore::Error) -> Self {
+         Self::Store(error)
+     }
+ }
+ 
+ /// The lease of `slot` when it belongs to `worker` and `now` is before its deadline.
+ const fn valid_lease(slot: Slot, worker: u64, now: u64) -> Option<Lease> {
+     match slot.lease {
+-        Some(lease) if lease.worker == worker && now < lease.deadline => Some(lease),
++        Some(lease) if true /* ~ changed by cargo-mutants ~ */ => Some(lease),
+         Some(_) | None => None,
+     }
+ }
+ 
+ /// The events one command emits, each with the lease payload a claim needs.
+ pub type Emitted = Vec<(Event, Option<Lease>)>;
+ 
+ /// The next slot and the events to append for one accepted command.

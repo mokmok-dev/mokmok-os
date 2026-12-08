@@ -1,0 +1,394 @@
+
+*** crates/eventstore/src/lib.rs:216:9: replace Store::append -> Result<u64, Error> with Ok(1)
+
+*** mutation diff:
+--- crates/eventstore/src/lib.rs
++++ replace Store::append -> Result<u64, Error> with Ok(1)
+@@ -208,48 +208,17 @@
+     /// write.
+     pub fn append(
+         &mut self,
+         command_id: &str,
+         stream: &str,
+         expected: u64,
+         events: &[NewEvent],
+     ) -> Result<u64, Error> {
+-        let tx = self
+-            .conn
+-            .transaction_with_behavior(TransactionBehavior::Immediate)?;
+-
+-        let version = if let Some((receipt_stream, version)) = receipt_in(&tx, command_id)? {
+-            if receipt_stream == stream {
+-                version
+-            } else {
+-                return Err(AppendError::CommandReused.into());
+-            }
+-        } else {
+-            let actual = max_version(&tx, stream)?;
+-            if actual != expected {
+-                return Err(AppendError::VersionConflict { expected, actual }.into());
+-            }
+-            let mut version = expected;
+-            for event in events {
+-                version += 1;
+-                tx.execute(
+-                    "INSERT INTO events (stream_id, version, kind, payload) VALUES (?1, ?2, ?3, ?4)",
+-                    params![stream, version, event.kind, event.payload],
+-                )?;
+-            }
+-            tx.execute(
+-                "INSERT INTO receipts (command_id, stream_id, version) VALUES (?1, ?2, ?3)",
+-                params![command_id, stream, version],
+-            )?;
+-            version
+-        };
+-
+-        tx.commit()?;
+-        Ok(version)
++        Ok(1) /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// Every event of `stream`, oldest first.
+     ///
+     /// # Errors
+     ///
+     /// Fails when the query cannot run or a row cannot be read.
+     pub fn load(&self, stream: &str) -> Result<Vec<StoredEvent>, Error> {
+
+
+*** /nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo test --no-run --verbose --package=eventstore@2026.11.1
+    Blocking waiting for file lock on package cache
+       Fresh rand_core v0.10.1
+       Fresh shlex v2.0.1
+       Fresh find-msvc-tools v0.1.17
+       Fresh cfg-if v1.0.5
+       Fresh bitflags v2.13.2
+       Fresh pkg-config v0.3.34
+       Fresh vcpkg v0.2.15
+       Fresh libc v0.2.191
+       Fresh cc v1.13.0
+       Fresh autocfg v1.5.1
+       Fresh foldhash v0.2.0
+       Fresh once_cell v1.21.4
+       Fresh fastrand v2.5.0
+       Fresh quick-error v1.2.3
+       Fresh fallible-streaming-iterator v0.1.9
+       Fresh errno v0.3.15
+       Fresh getrandom v0.4.3
+       Fresh hashbrown v0.17.2
+       Fresh wait-timeout v0.2.1
+       Fresh fnv v1.0.7
+       Fresh fallible-iterator v0.3.0
+       Fresh bit-vec v0.10.2
+       Fresh smallvec v1.16.6
+       Fresh rustix v1.1.6
+       Fresh hashlink v0.12.2
+       Fresh bit-set v0.11.1
+       Fresh rand v0.10.4
+       Fresh chacha20 v0.10.2
+       Fresh rand_xorshift v0.5.0
+       Fresh core_detect v1.0.0
+       Fresh regex-syntax v0.8.12
+       Fresh tempfile v3.27.0
+       Fresh libsqlite3-sys v0.40.0
+       Fresh num-traits v0.2.19
+       Fresh unarray v0.1.4
+       Fresh rusty-fork v0.3.1
+       Fresh rusqlite v0.43.0
+       Fresh proptest v1.12.0
+   Compiling eventstore v2026.11.1 (/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/crates/eventstore)
+     Running `/nix/store/54lhm9szgs564bfrcqkwpslil9rxyr9p-sccache-0.19.0/bin/sccache rustc --crate-name eventstore --edition=2024 crates/eventstore/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat,unused-externs-silent --emit=dep-info,link -C embed-bitcode=no -C debuginfo=2 -C split-debuginfo=unpacked '--warn=clippy::use_self' '--warn=clippy::unwrap_used' --deny=unsafe_code --warn=unexpected_cfgs '--warn=clippy::todo' '--warn=clippy::suboptimal_flops' '--warn=clippy::significant_drop_tightening' '--warn=clippy::redundant_pub_crate' '--warn=clippy::redundant_clone' '--warn=clippy::pedantic' '--warn=clippy::panic' '--warn=clippy::option_if_let_else' '--warn=clippy::missing_const_for_fn' '--warn=clippy::expect_used' '--warn=clippy::doc_link_code' '--warn=clippy::all' --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=8e78b135fc1fc0fe -C extra-filename=-92e82602d0b8bf97 --out-dir /private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/eventstore/92e82602d0b8bf97/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/bit-set/cd464fb3246dc705/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/bit-vec/a36a47710f03257d/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/bitflags/3b5c63e0daa9e0d2/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/cfg-if/9efc7a8c8a7f54b6/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/chacha20/9d5859ed61c0bdcc/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/core_detect/a4ee67ba91e7f31d/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/errno/87ab446aa3dfccd0/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/fallible-iterator/d58156c62d9213cf/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/fallible-streaming-iterator/f626f65087f5b7d2/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/fastrand/be3f2a2e424bc299/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/fnv/d60e9e1bcf0f2cc0/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/foldhash/49766d3e43bc9284/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/getrandom/1b83e93b08570e52/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/hashbrown/0ff487bb1d8b60f3/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/hashlink/e93025c4fd1e6195/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/libc/dd5cc5c8b0aae8c9/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/libsqlite3-sys/ed0557955b35a106/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/num-traits/cdf7a68dbc147bf4/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/once_cell/7c917dad5c36176b/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/quick-error/c24a91a29a7b29df/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/rand/952b297e8300e188/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/rand_core/77e903ab1f1bed79/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/rand_xorshift/3cf7e839c93ccabe/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/regex-syntax/e2dd8bdea467c4c5/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/rustix/e6fa32ee11bd354f/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/rusty-fork/4d292eaab13d6550/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/smallvec/f34a0876d37f007f/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/tempfile/18adcb84e3756e7c/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/unarray/12ec00569dff031b/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/wait-timeout/13c4c274efe8bf97/out --extern proptest=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/proptest/1311654236f9c2c0/out/libproptest-1311654236f9c2c0.rlib --extern rusqlite=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/rusqlite/5540475ac74d3fa5/out/librusqlite-5540475ac74d3fa5.rlib --extern tempfile=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/tempfile/18adcb84e3756e7c/out/libtempfile-18adcb84e3756e7c.rlib --force-warn=unused_crate_dependencies -L native=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/libsqlite3-sys/f7e8cb9ba03f6f01/out`
+     Running `/nix/store/54lhm9szgs564bfrcqkwpslil9rxyr9p-sccache-0.19.0/bin/sccache rustc --crate-name eventstore --edition=2024 crates/eventstore/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat,unused-externs-silent --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debuginfo=2 -C split-debuginfo=unpacked '--warn=clippy::use_self' '--warn=clippy::unwrap_used' --deny=unsafe_code --warn=unexpected_cfgs '--warn=clippy::todo' '--warn=clippy::suboptimal_flops' '--warn=clippy::significant_drop_tightening' '--warn=clippy::redundant_pub_crate' '--warn=clippy::redundant_clone' '--warn=clippy::pedantic' '--warn=clippy::panic' '--warn=clippy::option_if_let_else' '--warn=clippy::missing_const_for_fn' '--warn=clippy::expect_used' '--warn=clippy::doc_link_code' '--warn=clippy::all' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=53b91612a63347ea -C extra-filename=-3ccbdf17c767eb67 --out-dir /private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/eventstore/3ccbdf17c767eb67/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/bitflags/3b5c63e0daa9e0d2/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/fallible-iterator/d58156c62d9213cf/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/fallible-streaming-iterator/f626f65087f5b7d2/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/foldhash/49766d3e43bc9284/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/hashbrown/0ff487bb1d8b60f3/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/hashlink/e93025c4fd1e6195/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/libsqlite3-sys/ed0557955b35a106/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/smallvec/f34a0876d37f007f/out --extern rusqlite=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/rusqlite/5540475ac74d3fa5/out/librusqlite-5540475ac74d3fa5.rmeta --force-warn=unused_crate_dependencies -L native=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/libsqlite3-sys/f7e8cb9ba03f6f01/out`
+warning: unused import: `TransactionBehavior`
+  --> crates/eventstore/src/lib.rs:30:47
+   |
+30 | use rusqlite::{Connection, OptionalExtension, TransactionBehavior, params};
+   |                                               ^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `command_id`
+   --> crates/eventstore/src/lib.rs:211:9
+    |
+211 |         command_id: &str,
+    |         ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_command_id`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `stream`
+   --> crates/eventstore/src/lib.rs:212:9
+    |
+212 |         stream: &str,
+    |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_stream`
+
+warning: unused variable: `expected`
+   --> crates/eventstore/src/lib.rs:213:9
+    |
+213 |         expected: u64,
+    |         ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_expected`
+
+warning: unused variable: `events`
+   --> crates/eventstore/src/lib.rs:214:9
+    |
+214 |         events: &[NewEvent],
+    |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_events`
+
+warning: function `receipt_in` is never used
+   --> crates/eventstore/src/lib.rs:275:4
+    |
+275 | fn receipt_in(conn: &Connection, command_id: &str) -> Result<Option<(String, u64)>, Error> {
+    |    ^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `eventstore` (lib) generated 6 warnings (6 duplicates)
+     Running `/nix/store/54lhm9szgs564bfrcqkwpslil9rxyr9p-sccache-0.19.0/bin/sccache rustc --crate-name store --edition=2024 crates/eventstore/tests/store.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat,unused-externs-silent --emit=dep-info,link -C embed-bitcode=no -C debuginfo=2 -C split-debuginfo=unpacked '--warn=clippy::use_self' '--warn=clippy::unwrap_used' --deny=unsafe_code --warn=unexpected_cfgs '--warn=clippy::todo' '--warn=clippy::suboptimal_flops' '--warn=clippy::significant_drop_tightening' '--warn=clippy::redundant_pub_crate' '--warn=clippy::redundant_clone' '--warn=clippy::pedantic' '--warn=clippy::panic' '--warn=clippy::option_if_let_else' '--warn=clippy::missing_const_for_fn' '--warn=clippy::expect_used' '--warn=clippy::doc_link_code' '--warn=clippy::all' --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=3aa4b9cd8a8d0b3b -C extra-filename=-93a204b14410c5d0 --out-dir /private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/eventstore/93a204b14410c5d0/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/bit-set/cd464fb3246dc705/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/bit-vec/a36a47710f03257d/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/bitflags/3b5c63e0daa9e0d2/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/cfg-if/9efc7a8c8a7f54b6/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/chacha20/9d5859ed61c0bdcc/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/core_detect/a4ee67ba91e7f31d/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/errno/87ab446aa3dfccd0/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/fallible-iterator/d58156c62d9213cf/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/fallible-streaming-iterator/f626f65087f5b7d2/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/fastrand/be3f2a2e424bc299/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/fnv/d60e9e1bcf0f2cc0/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/foldhash/49766d3e43bc9284/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/getrandom/1b83e93b08570e52/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/hashbrown/0ff487bb1d8b60f3/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/hashlink/e93025c4fd1e6195/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/libc/dd5cc5c8b0aae8c9/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/libsqlite3-sys/ed0557955b35a106/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/num-traits/cdf7a68dbc147bf4/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/once_cell/7c917dad5c36176b/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/quick-error/c24a91a29a7b29df/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/rand/952b297e8300e188/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/rand_core/77e903ab1f1bed79/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/rand_xorshift/3cf7e839c93ccabe/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/regex-syntax/e2dd8bdea467c4c5/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/rusqlite/5540475ac74d3fa5/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/rustix/e6fa32ee11bd354f/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/rusty-fork/4d292eaab13d6550/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/smallvec/f34a0876d37f007f/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/tempfile/18adcb84e3756e7c/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/unarray/12ec00569dff031b/out -L dependency=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/wait-timeout/13c4c274efe8bf97/out --extern eventstore=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/eventstore/3ccbdf17c767eb67/out/libeventstore-3ccbdf17c767eb67.rlib --extern proptest=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/proptest/1311654236f9c2c0/out/libproptest-1311654236f9c2c0.rlib --extern rusqlite=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/rusqlite/5540475ac74d3fa5/out/librusqlite-5540475ac74d3fa5.rlib --extern tempfile=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/tempfile/18adcb84e3756e7c/out/libtempfile-18adcb84e3756e7c.rlib --force-warn=unused_crate_dependencies -L native=/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/libsqlite3-sys/f7e8cb9ba03f6f01/out`
+warning: `eventstore` (lib test) generated 6 warnings (run `cargo fix --lib -p eventstore --tests` to apply 5 suggestions)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.14s
+  Executable `/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/eventstore/92e82602d0b8bf97/out/eventstore-92e82602d0b8bf97`
+  Executable `/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/eventstore/93a204b14410c5d0/out/store-93a204b14410c5d0`
+
+*** result: Success
+
+*** /nix/store/bv3k4r95nfg4vc530sfs8akvrmhr6wd2-cargo-1.100.0-aarch64-apple-darwin/bin/cargo test --verbose --package=eventstore@2026.11.1
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+       Fresh libc v0.2.191
+       Fresh rand_core v0.10.1
+       Fresh shlex v2.0.1
+       Fresh find-msvc-tools v0.1.17
+       Fresh cfg-if v1.0.5
+       Fresh bitflags v2.13.2
+       Fresh cc v1.13.0
+       Fresh vcpkg v0.2.15
+       Fresh pkg-config v0.3.34
+       Fresh getrandom v0.4.3
+       Fresh errno v0.3.15
+       Fresh autocfg v1.5.1
+       Fresh foldhash v0.2.0
+       Fresh once_cell v1.21.4
+       Fresh fastrand v2.5.0
+       Fresh wait-timeout v0.2.1
+       Fresh smallvec v1.16.6
+       Fresh quick-error v1.2.3
+       Fresh fallible-streaming-iterator v0.1.9
+       Fresh fnv v1.0.7
+       Fresh rustix v1.1.6
+       Fresh hashbrown v0.17.2
+       Fresh libsqlite3-sys v0.40.0
+       Fresh fallible-iterator v0.3.0
+       Fresh bit-vec v0.10.2
+       Fresh rand v0.10.4
+       Fresh chacha20 v0.10.2
+       Fresh rand_xorshift v0.5.0
+       Fresh core_detect v1.0.0
+       Fresh regex-syntax v0.8.12
+       Fresh tempfile v3.27.0
+       Fresh hashlink v0.12.2
+       Fresh bit-set v0.11.1
+       Fresh unarray v0.1.4
+       Fresh rusqlite v0.43.0
+       Fresh num-traits v0.2.19
+       Fresh rusty-fork v0.3.1
+       Fresh proptest v1.12.0
+warning: unused import: `TransactionBehavior`
+  --> crates/eventstore/src/lib.rs:30:47
+   |
+30 | use rusqlite::{Connection, OptionalExtension, TransactionBehavior, params};
+   |                                               ^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `command_id`
+   --> crates/eventstore/src/lib.rs:211:9
+    |
+211 |         command_id: &str,
+    |         ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_command_id`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `stream`
+   --> crates/eventstore/src/lib.rs:212:9
+    |
+212 |         stream: &str,
+    |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_stream`
+
+warning: unused variable: `expected`
+   --> crates/eventstore/src/lib.rs:213:9
+    |
+213 |         expected: u64,
+    |         ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_expected`
+
+warning: unused variable: `events`
+   --> crates/eventstore/src/lib.rs:214:9
+    |
+214 |         events: &[NewEvent],
+    |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_events`
+
+warning: function `receipt_in` is never used
+   --> crates/eventstore/src/lib.rs:275:4
+    |
+275 | fn receipt_in(conn: &Connection, command_id: &str) -> Result<Option<(String, u64)>, Error> {
+    |    ^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `eventstore` (lib) generated 6 warnings (run `cargo fix --lib -p eventstore` to apply 5 suggestions)
+       Fresh eventstore v2026.11.1 (/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/crates/eventstore)
+warning: `eventstore` (lib test) generated 6 warnings (6 duplicates)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.06s
+     Running `/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/eventstore/92e82602d0b8bf97/out/eventstore-92e82602d0b8bf97`
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running `/private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/target/debug/build/eventstore/93a204b14410c5d0/out/store-93a204b14410c5d0`
+
+running 19 tests
+test errors_describe_themselves ... ok
+test open_reports_a_missing_directory ... ok
+test replay_then_reuse_is_still_refused ... FAILED
+test conflict_on_unknown_stream_reports_expected_and_zero ... FAILED
+test empty_batch_records_the_receipt_and_returns_expected ... FAILED
+test append_one_and_two_events_then_load_in_order ... FAILED
+test empty_batch_is_still_checked_against_the_version ... FAILED
+test refused_append_leaves_the_store_unchanged ... FAILED
+test receipt_is_none_before_and_some_after_the_append ... FAILED
+test streams_are_independent ... FAILED
+test reusing_a_command_on_another_stream_is_refused ... FAILED
+test version_above_actual_is_a_conflict ... FAILED
+test replaying_a_command_is_idempotent ... FAILED
+test unknown_stream_has_version_zero_and_no_events ... ok
+test version_below_actual_is_a_conflict ... FAILED
+test reopening_keeps_receipts_idempotent ... FAILED
+test file_database_round_trips_and_uses_wal ... FAILED
+test random_commands_keep_the_store_consistent ... FAILED
+test two_stores_share_one_file ... FAILED
+
+failures:
+
+---- replay_then_reuse_is_still_refused stdout ----
+Error: "expected command reuse, got Ok(1)"
+
+---- conflict_on_unknown_stream_reports_expected_and_zero stdout ----
+Error: "expected a version conflict, got Ok(1)"
+
+---- empty_batch_records_the_receipt_and_returns_expected stdout ----
+
+thread 'empty_batch_records_the_receipt_and_returns_expected' (7274125) panicked at crates/eventstore/tests/store.rs:172:5:
+assertion `left == right` failed
+  left: 1
+ right: 0
+
+---- append_one_and_two_events_then_load_in_order stdout ----
+
+thread 'append_one_and_two_events_then_load_in_order' (7274122) panicked at crates/eventstore/tests/store.rs:49:5:
+assertion `left == right` failed
+  left: 1
+ right: 3
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- empty_batch_is_still_checked_against_the_version stdout ----
+Error: "expected a version conflict, got Ok(1)"
+
+---- refused_append_leaves_the_store_unchanged stdout ----
+Error: "expected a version conflict, got Ok(1)"
+
+---- receipt_is_none_before_and_some_after_the_append stdout ----
+
+thread 'receipt_is_none_before_and_some_after_the_append' (7274130) panicked at crates/eventstore/tests/store.rs:202:5:
+assertion `left == right` failed
+  left: None
+ right: Some(2)
+
+---- streams_are_independent stdout ----
+
+thread 'streams_are_independent' (7274136) panicked at crates/eventstore/tests/store.rs:214:5:
+assertion `left == right` failed
+  left: 0
+ right: 2
+
+---- reusing_a_command_on_another_stream_is_refused stdout ----
+Error: "expected command reuse, got Ok(1)"
+
+---- version_above_actual_is_a_conflict stdout ----
+Error: "expected a version conflict, got Ok(1)"
+
+---- replaying_a_command_is_idempotent stdout ----
+
+thread 'replaying_a_command_is_idempotent' (7274134) panicked at crates/eventstore/tests/store.rs:131:5:
+assertion `left == right` failed
+  left: 1
+ right: 2
+
+---- version_below_actual_is_a_conflict stdout ----
+Error: "expected a version conflict, got Ok(1)"
+
+---- reopening_keeps_receipts_idempotent stdout ----
+
+thread 'reopening_keeps_receipts_idempotent' (7274132) panicked at crates/eventstore/tests/store.rs:271:5:
+assertion `left == right` failed
+  left: []
+ right: [StoredEvent { version: 1, kind: "a", payload: "1" }]
+
+---- file_database_round_trips_and_uses_wal stdout ----
+
+thread 'file_database_round_trips_and_uses_wal' (7274127) panicked at crates/eventstore/tests/store.rs:246:5:
+assertion `left == right` failed
+  left: []
+ right: [StoredEvent { version: 1, kind: "a", payload: "1" }, StoredEvent { version: 2, kind: "b", payload: "2" }, StoredEvent { version: 3, kind: "c", payload: "3" }]
+
+---- random_commands_keep_the_store_consistent stdout ----
+proptest: FileFailurePersistence::SourceParallel set, but failed to find lib.rs or main.rs
+proptest: FileFailurePersistence::SourceParallel set, but failed to find lib.rs or main.rs
+proptest: Saving this and future failures in /private/tmp/nix-shell.yLSjwz/cargo-mutants-mokmok-os-kjTX8Z.tmp/crates/eventstore/tests/store.proptest-regressions
+proptest: If this test was run on a CI system, you may wish to add the following line to your copy of the file. (You may need to create it.)
+cc f097b2f2552a6d65825ca1e5341c38e3d6773ab0815581f9f53ffca33c47d21e
+
+thread 'random_commands_keep_the_store_consistent' (7274129) panicked at crates/eventstore/tests/store.rs:476:1:
+Test failed: appending command-0 returned 1, want 0.
+minimal failing input: ops = [
+    Op {
+        stream: 0,
+        events: [],
+        replay: None,
+    },
+]
+	successes: 0
+	local rejects: 0
+	global rejects: 0
+
+
+---- two_stores_share_one_file stdout ----
+
+thread 'two_stores_share_one_file' (7274137) panicked at crates/eventstore/tests/store.rs:286:5:
+assertion `left == right` failed
+  left: 0
+ right: 2
+
+
+failures:
+    append_one_and_two_events_then_load_in_order
+    conflict_on_unknown_stream_reports_expected_and_zero
+    empty_batch_is_still_checked_against_the_version
+    empty_batch_records_the_receipt_and_returns_expected
+    file_database_round_trips_and_uses_wal
+    random_commands_keep_the_store_consistent
+    receipt_is_none_before_and_some_after_the_append
+    refused_append_leaves_the_store_unchanged
+    reopening_keeps_receipts_idempotent
+    replay_then_reuse_is_still_refused
+    replaying_a_command_is_idempotent
+    reusing_a_command_on_another_stream_is_refused
+    streams_are_independent
+    two_stores_share_one_file
+    version_above_actual_is_a_conflict
+    version_below_actual_is_a_conflict
+
+test result: FAILED. 3 passed; 16 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p eventstore --test store`
+
+*** result: Failure(101)

@@ -1,0 +1,22 @@
+--- crates/outbox/src/lib.rs
++++ replace Outbox::fail -> Result<(), Error> with Ok(())
+@@ -548,18 +548,17 @@
+     /// with [`Error::Store`] when a racing writer already advanced the stream.
+     pub fn fail(
+         &mut self,
+         command_id: &str,
+         delivery: u64,
+         worker: u64,
+         now: u64,
+     ) -> Result<(), Error> {
+-        self.run(command_id, delivery, Command::Fail { worker, now })?;
+-        Ok(())
++        Ok(()) /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// Give up a held delivery, retrying it while attempts remain.
+     ///
+     /// # Errors
+     ///
+     /// Fails with [`Error::UnknownDelivery`] when the delivery was never enqueued, with
+     /// [`Error::NotAllowed`] when it is not claimed or running under a valid lease of

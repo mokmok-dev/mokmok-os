@@ -1,0 +1,23 @@
+--- crates/eventstore/src/lib.rs
++++ replace receipt_in -> Result<Option<(String, u64)>, Error> with Ok(Some((String::new(), 0)))
+@@ -299,19 +299,15 @@
+         let mut stmt = self.conn.prepare(STREAMS_SQL)?;
+         let rows = stmt.query_map([], |row| row.get(0))?;
+         Ok(rows.collect::<Result<Vec<_>, _>>()?)
+     }
+ }
+ 
+ /// Version and stream recorded for a command, if it was applied already.
+ fn receipt_in(conn: &Connection, command_id: &str) -> Result<Option<(String, u64)>, Error> {
+-    Ok(conn
+-        .query_row(RECEIPT_SQL, params![command_id], |row| {
+-            Ok((row.get(0)?, row.get(1)?))
+-        })
+-        .optional()?)
++    Ok(Some((String::new(), 0))) /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// Current version of a stream, `0` when it has no events.
+ fn max_version(conn: &Connection, stream: &str) -> Result<u64, Error> {
+     Ok(conn.query_row(MAX_VERSION_SQL, params![stream], |row| row.get(0))?)
+ }

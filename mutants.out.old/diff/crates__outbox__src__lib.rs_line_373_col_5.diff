@@ -1,0 +1,31 @@
+--- crates/outbox/src/lib.rs
++++ replace parse_kind -> Result<Event, Error> with Ok(Default::default())
+@@ -365,27 +365,17 @@
+         Event::Succeed => "succeed",
+         Event::Fail => "fail",
+         Event::Cancel => "cancel",
+     }
+ }
+ 
+ /// The event read back for `kind`.
+ fn parse_kind(kind: &str) -> Result<Event, Error> {
+-    match kind {
+-        "enqueue" => Ok(Event::Enqueue),
+-        "claim" => Ok(Event::Claim),
+-        "start" => Ok(Event::Start),
+-        "expire" => Ok(Event::Expire),
+-        "retry" => Ok(Event::Retry),
+-        "succeed" => Ok(Event::Succeed),
+-        "fail" => Ok(Event::Fail),
+-        "cancel" => Ok(Event::Cancel),
+-        _ => Err(Error::Corrupt),
+-    }
++    Ok(Default::default()) /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// The payload written for `event`: a claim carries its lease, everything else is empty.
+ fn payload(event: Event, lease: Option<Lease>) -> String {
+     match (event, lease) {
+         (Event::Claim, Some(lease)) => format!("{} {}", lease.worker, lease.deadline),
+         _ => String::new(),
+     }

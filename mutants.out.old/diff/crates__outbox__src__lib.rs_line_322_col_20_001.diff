@@ -1,0 +1,21 @@
+--- crates/outbox/src/lib.rs
++++ replace < with > in decide
+@@ -314,17 +314,17 @@
+             ))
+         }
+         Command::Abandon { worker, now } => {
+             valid_lease(slot, worker, now)?;
+             expire(slot.session, policy)
+         }
+         Command::Reap { now } => {
+             let lease = slot.lease?;
+-            if now < lease.deadline {
++            if now > /* ~ changed by cargo-mutants ~ */ lease.deadline {
+                 return None;
+             }
+             expire(slot.session, policy)
+         }
+         Command::Cancel => {
+             let session = slot.session.apply(SessionEvent::Cancel)?;
+             Some((
+                 Slot {

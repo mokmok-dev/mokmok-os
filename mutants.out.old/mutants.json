@@ -1,0 +1,3330 @@
+[
+  {
+    "diff": "--- crates/eventstore/src/lib.rs\n+++ replace Error::append -> Option<AppendError> with None\n@@ -103,20 +103,17 @@\n     /// The append was refused for a logical reason.\n     Append(AppendError),\n }\n \n impl Error {\n     /// The append error, when this failure is one.\n     #[must_use]\n     pub const fn append(&self) -> Option<AppendError> {\n-        match self {\n-            Self::Append(reason) => Some(*reason),\n-            Self::Db(_) => None,\n-        }\n+        None /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n impl fmt::Display for AppendError {\n     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {\n         match self {\n             Self::VersionConflict { expected, actual } => {\n                 write!(f, \"version conflict: expected {expected}, actual {actual}\")\n",
+    "file": "crates/eventstore/src/lib.rs",
+    "function": {
+      "function_name": "Error::append",
+      "return_type": "-> Option<AppendError>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 115
+        },
+        "start": {
+          "column": 5,
+          "line": 108
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/eventstore/src/lib.rs:111:9: replace Error::append -> Option<AppendError> with None",
+    "package": "eventstore",
+    "replacement": "None",
+    "span": {
+      "end": {
+        "column": 10,
+        "line": 114
+      },
+      "start": {
+        "column": 9,
+        "line": 111
+      }
+    }
+  },
+  {
+    "diff": "--- crates/eventstore/src/lib.rs\n+++ replace Error::append -> Option<AppendError> with Some(Default::default())\n@@ -103,20 +103,17 @@\n     /// The append was refused for a logical reason.\n     Append(AppendError),\n }\n \n impl Error {\n     /// The append error, when this failure is one.\n     #[must_use]\n     pub const fn append(&self) -> Option<AppendError> {\n-        match self {\n-            Self::Append(reason) => Some(*reason),\n-            Self::Db(_) => None,\n-        }\n+        Some(Default::default()) /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n impl fmt::Display for AppendError {\n     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {\n         match self {\n             Self::VersionConflict { expected, actual } => {\n                 write!(f, \"version conflict: expected {expected}, actual {actual}\")\n",
+    "file": "crates/eventstore/src/lib.rs",
+    "function": {
+      "function_name": "Error::append",
+      "return_type": "-> Option<AppendError>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 115
+        },
+        "start": {
+          "column": 5,
+          "line": 108
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/eventstore/src/lib.rs:111:9: replace Error::append -> Option<AppendError> with Some(Default::default())",
+    "package": "eventstore",
+    "replacement": "Some(Default::default())",
+    "span": {
+      "end": {
+        "column": 10,
+        "line": 114
+      },
+      "start": {
+        "column": 9,
+        "line": 111
+      }
+    }
+  },
+  {
+    "diff": "--- crates/eventstore/src/lib.rs\n+++ replace <impl fmt::Display for AppendError>::fmt -> fmt::Result with Ok(Default::default())\n@@ -112,24 +112,17 @@\n             Self::Append(reason) => Some(*reason),\n             Self::Db(_) => None,\n         }\n     }\n }\n \n impl fmt::Display for AppendError {\n     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {\n-        match self {\n-            Self::VersionConflict { expected, actual } => {\n-                write!(f, \"version conflict: expected {expected}, actual {actual}\")\n-            }\n-            Self::CommandReused => {\n-                f.write_str(\"command id was already applied to a different stream\")\n-            }\n-        }\n+        Ok(Default::default()) /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n impl std::error::Error for AppendError {}\n \n impl fmt::Display for Error {\n     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {\n         match self {\n",
+    "file": "crates/eventstore/src/lib.rs",
+    "function": {
+      "function_name": "<impl fmt::Display for AppendError>::fmt",
+      "return_type": "-> fmt::Result",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 128
+        },
+        "start": {
+          "column": 5,
+          "line": 119
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/eventstore/src/lib.rs:120:9: replace <impl fmt::Display for AppendError>::fmt -> fmt::Result with Ok(Default::default())",
+    "package": "eventstore",
+    "replacement": "Ok(Default::default())",
+    "span": {
+      "end": {
+        "column": 10,
+        "line": 127
+      },
+      "start": {
+        "column": 9,
+        "line": 120
+      }
+    }
+  },
+  {
+    "diff": "--- crates/eventstore/src/lib.rs\n+++ replace <impl fmt::Display for Error>::fmt -> fmt::Result with Ok(Default::default())\n@@ -127,20 +127,17 @@\n         }\n     }\n }\n \n impl std::error::Error for AppendError {}\n \n impl fmt::Display for Error {\n     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {\n-        match self {\n-            Self::Db(error) => write!(f, \"database error: {error}\"),\n-            Self::Append(error) => error.fmt(f),\n-        }\n+        Ok(Default::default()) /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n impl std::error::Error for Error {\n     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {\n         match self {\n             Self::Db(error) => Some(error),\n             Self::Append(_) => None,\n",
+    "file": "crates/eventstore/src/lib.rs",
+    "function": {
+      "function_name": "<impl fmt::Display for Error>::fmt",
+      "return_type": "-> fmt::Result",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 139
+        },
+        "start": {
+          "column": 5,
+          "line": 134
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/eventstore/src/lib.rs:135:9: replace <impl fmt::Display for Error>::fmt -> fmt::Result with Ok(Default::default())",
+    "package": "eventstore",
+    "replacement": "Ok(Default::default())",
+    "span": {
+      "end": {
+        "column": 10,
+        "line": 138
+      },
+      "start": {
+        "column": 9,
+        "line": 135
+      }
+    }
+  },
+  {
+    "diff": "--- crates/eventstore/src/lib.rs\n+++ replace <impl std::error::Error for Error>::source -> Option<&(dyn std::error::Error +'static)> with None\n@@ -136,20 +136,17 @@\n             Self::Db(error) => write!(f, \"database error: {error}\"),\n             Self::Append(error) => error.fmt(f),\n         }\n     }\n }\n \n impl std::error::Error for Error {\n     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {\n-        match self {\n-            Self::Db(error) => Some(error),\n-            Self::Append(_) => None,\n-        }\n+        None /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n impl From<rusqlite::Error> for Error {\n     fn from(error: rusqlite::Error) -> Self {\n         Self::Db(error)\n     }\n }\n",
+    "file": "crates/eventstore/src/lib.rs",
+    "function": {
+      "function_name": "<impl std::error::Error for Error>::source",
+      "return_type": "-> Option<&(dyn std::error::Error +'static)>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 148
+        },
+        "start": {
+          "column": 5,
+          "line": 143
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/eventstore/src/lib.rs:144:9: replace <impl std::error::Error for Error>::source -> Option<&(dyn std::error::Error +'static)> with None",
+    "package": "eventstore",
+    "replacement": "None",
+    "span": {
+      "end": {
+        "column": 10,
+        "line": 147
+      },
+      "start": {
+        "column": 9,
+        "line": 144
+      }
+    }
+  },
+  {
+    "diff": "--- crates/eventstore/src/lib.rs\n+++ replace <impl std::error::Error for Error>::source -> Option<&(dyn std::error::Error +'static)> with Some(Box::leak(Box::new(Default::default())))\n@@ -136,20 +136,17 @@\n             Self::Db(error) => write!(f, \"database error: {error}\"),\n             Self::Append(error) => error.fmt(f),\n         }\n     }\n }\n \n impl std::error::Error for Error {\n     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {\n-        match self {\n-            Self::Db(error) => Some(error),\n-            Self::Append(_) => None,\n-        }\n+        Some(Box::leak(Box::new(Default::default()))) /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n impl From<rusqlite::Error> for Error {\n     fn from(error: rusqlite::Error) -> Self {\n         Self::Db(error)\n     }\n }\n",
+    "file": "crates/eventstore/src/lib.rs",
+    "function": {
+      "function_name": "<impl std::error::Error for Error>::source",
+      "return_type": "-> Option<&(dyn std::error::Error +'static)>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 148
+        },
+        "start": {
+          "column": 5,
+          "line": 143
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/eventstore/src/lib.rs:144:9: replace <impl std::error::Error for Error>::source -> Option<&(dyn std::error::Error +'static)> with Some(Box::leak(Box::new(Default::default())))",
+    "package": "eventstore",
+    "replacement": "Some(Box::leak(Box::new(Default::default())))",
+    "span": {
+      "end": {
+        "column": 10,
+        "line": 147
+      },
+      "start": {
+        "column": 9,
+        "line": 144
+      }
+    }
+  },
+  {
+    "diff": "--- crates/eventstore/src/lib.rs\n+++ replace <impl From<rusqlite::Error> for Error>::from -> Self with Default::default()\n@@ -145,17 +145,17 @@\n             Self::Db(error) => Some(error),\n             Self::Append(_) => None,\n         }\n     }\n }\n \n impl From<rusqlite::Error> for Error {\n     fn from(error: rusqlite::Error) -> Self {\n-        Self::Db(error)\n+        Default::default() /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n impl From<AppendError> for Error {\n     fn from(error: AppendError) -> Self {\n         Self::Append(error)\n     }\n }\n",
+    "file": "crates/eventstore/src/lib.rs",
+    "function": {
+      "function_name": "<impl From<rusqlite::Error> for Error>::from",
+      "return_type": "-> Self",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 154
+        },
+        "start": {
+          "column": 5,
+          "line": 152
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/eventstore/src/lib.rs:153:9: replace <impl From<rusqlite::Error> for Error>::from -> Self with Default::default()",
+    "package": "eventstore",
+    "replacement": "Default::default()",
+    "span": {
+      "end": {
+        "column": 24,
+        "line": 153
+      },
+      "start": {
+        "column": 9,
+        "line": 153
+      }
+    }
+  },
+  {
+    "diff": "--- crates/eventstore/src/lib.rs\n+++ replace <impl From<AppendError> for Error>::from -> Self with Default::default()\n@@ -151,17 +151,17 @@\n impl From<rusqlite::Error> for Error {\n     fn from(error: rusqlite::Error) -> Self {\n         Self::Db(error)\n     }\n }\n \n impl From<AppendError> for Error {\n     fn from(error: AppendError) -> Self {\n-        Self::Append(error)\n+        Default::default() /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n /// An append-only store of events, grouped into streams.\n #[derive(Debug)]\n pub struct Store {\n     conn: Connection,\n }\n",
+    "file": "crates/eventstore/src/lib.rs",
+    "function": {
+      "function_name": "<impl From<AppendError> for Error>::from",
+      "return_type": "-> Self",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 160
+        },
+        "start": {
+          "column": 5,
+          "line": 158
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/eventstore/src/lib.rs:159:9: replace <impl From<AppendError> for Error>::from -> Self with Default::default()",
+    "package": "eventstore",
+    "replacement": "Default::default()",
+    "span": {
+      "end": {
+        "column": 28,
+        "line": 159
+      },
+      "start": {
+        "column": 9,
+        "line": 159
+      }
+    }
+  },
+  {
+    "diff": "--- crates/eventstore/src/lib.rs\n+++ replace Store::open_in_memory -> Result<Self, Error> with Ok(Default::default())\n@@ -169,17 +169,17 @@\n impl Store {\n     /// Open an empty store that lives in memory and disappears on drop.\n     ///\n     /// # Errors\n     ///\n     /// Fails when the connection cannot be configured or the schema cannot be\n     /// created.\n     pub fn open_in_memory() -> Result<Self, Error> {\n-        Self::prepare(Connection::open_in_memory()?)\n+        Ok(Default::default()) /* ~ changed by cargo-mutants ~ */\n     }\n \n     /// Open a store in the file at `path`, creating it when it is missing.\n     ///\n     /// # Errors\n     ///\n     /// Fails when the file cannot be opened, configured, or filled with the\n     /// schema.\n",
+    "file": "crates/eventstore/src/lib.rs",
+    "function": {
+      "function_name": "Store::open_in_memory",
+      "return_type": "-> Result<Self, Error>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 178
+        },
+        "start": {
+          "column": 5,
+          "line": 170
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/eventstore/src/lib.rs:177:9: replace Store::open_in_memory -> Result<Self, Error> with Ok(Default::default())",
+    "package": "eventstore",
+    "replacement": "Ok(Default::default())",
+    "span": {
+      "end": {
+        "column": 53,
+        "line": 177
+      },
+      "start": {
+        "column": 9,
+        "line": 177
+      }
+    }
+  },
+  {
+    "diff": "--- crates/eventstore/src/lib.rs\n+++ replace Store::open -> Result<Self, Error> with Ok(Default::default())\n@@ -179,17 +179,17 @@\n \n     /// Open a store in the file at `path`, creating it when it is missing.\n     ///\n     /// # Errors\n     ///\n     /// Fails when the file cannot be opened, configured, or filled with the\n     /// schema.\n     pub fn open(path: impl AsRef<Path>) -> Result<Self, Error> {\n-        Self::prepare(Connection::open(path)?)\n+        Ok(Default::default()) /* ~ changed by cargo-mutants ~ */\n     }\n \n     /// Configure a fresh connection and make sure the schema exists.\n     fn prepare(conn: Connection) -> Result<Self, Error> {\n         conn.execute_batch(SETUP)?;\n         Ok(Self { conn })\n     }\n \n",
+    "file": "crates/eventstore/src/lib.rs",
+    "function": {
+      "function_name": "Store::open",
+      "return_type": "-> Result<Self, Error>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 188
+        },
+        "start": {
+          "column": 5,
+          "line": 180
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/eventstore/src/lib.rs:187:9: replace Store::open -> Result<Self, Error> with Ok(Default::default())",
+    "package": "eventstore",
+    "replacement": "Ok(Default::default())",
+    "span": {
+      "end": {
+        "column": 47,
+        "line": 187
+      },
+      "start": {
+        "column": 9,
+        "line": 187
+      }
+    }
+  },
+  {
+    "diff": "--- crates/eventstore/src/lib.rs\n+++ replace Store::prepare -> Result<Self, Error> with Ok(Default::default())\n@@ -184,18 +184,17 @@\n     /// Fails when the file cannot be opened, configured, or filled with the\n     /// schema.\n     pub fn open(path: impl AsRef<Path>) -> Result<Self, Error> {\n         Self::prepare(Connection::open(path)?)\n     }\n \n     /// Configure a fresh connection and make sure the schema exists.\n     fn prepare(conn: Connection) -> Result<Self, Error> {\n-        conn.execute_batch(SETUP)?;\n-        Ok(Self { conn })\n+        Ok(Default::default()) /* ~ changed by cargo-mutants ~ */\n     }\n \n     /// Append `events` to `stream`, which must be at version `expected`.\n     ///\n     /// Returns the version of the last appended event, which is `expected` for\n     /// an empty batch. A repeated `command_id` on the same stream is an\n     /// idempotent replay: nothing is written and the recorded version is\n     /// returned.\n",
+    "file": "crates/eventstore/src/lib.rs",
+    "function": {
+      "function_name": "Store::prepare",
+      "return_type": "-> Result<Self, Error>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 194
+        },
+        "start": {
+          "column": 5,
+          "line": 190
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/eventstore/src/lib.rs:192:9: replace Store::prepare -> Result<Self, Error> with Ok(Default::default())",
+    "package": "eventstore",
+    "replacement": "Ok(Default::default())",
+    "span": {
+      "end": {
+        "column": 26,
+        "line": 193
+      },
+      "start": {
+        "column": 9,
+        "line": 192
+      }
+    }
+  },
+  {
+    "diff": "--- crates/eventstore/src/lib.rs\n+++ replace Store::append -> Result<u64, Error> with Ok(0)\n@@ -208,48 +208,17 @@\n     /// write.\n     pub fn append(\n         &mut self,\n         command_id: &str,\n         stream: &str,\n         expected: u64,\n         events: &[NewEvent],\n     ) -> Result<u64, Error> {\n-        let tx = self\n-            .conn\n-            .transaction_with_behavior(TransactionBehavior::Immediate)?;\n-\n-        let version = if let Some((receipt_stream, version)) = receipt_in(&tx, command_id)? {\n-            if receipt_stream == stream {\n-                version\n-            } else {\n-                return Err(AppendError::CommandReused.into());\n-            }\n-        } else {\n-            let actual = max_version(&tx, stream)?;\n-            if actual != expected {\n-                return Err(AppendError::VersionConflict { expected, actual }.into());\n-            }\n-            let mut version = expected;\n-            for event in events {\n-                version += 1;\n-                tx.execute(\n-                    \"INSERT INTO events (stream_id, version, kind, payload) VALUES (?1, ?2, ?3, ?4)\",\n-                    params![stream, version, event.kind, event.payload],\n-                )?;\n-            }\n-            tx.execute(\n-                \"INSERT INTO receipts (command_id, stream_id, version) VALUES (?1, ?2, ?3)\",\n-                params![command_id, stream, version],\n-            )?;\n-            version\n-        };\n-\n-        tx.commit()?;\n-        Ok(version)\n+        Ok(0) /* ~ changed by cargo-mutants ~ */\n     }\n \n     /// Every event of `stream`, oldest first.\n     ///\n     /// # Errors\n     ///\n     /// Fails when the query cannot run or a row cannot be read.\n     pub fn load(&self, stream: &str) -> Result<Vec<StoredEvent>, Error> {\n",
+    "file": "crates/eventstore/src/lib.rs",
+    "function": {
+      "function_name": "Store::append",
+      "return_type": "-> Result<u64, Error>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 248
+        },
+        "start": {
+          "column": 5,
+          "line": 196
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/eventstore/src/lib.rs:216:9: replace Store::append -> Result<u64, Error> with Ok(0)",
+    "package": "eventstore",
+    "replacement": "Ok(0)",
+    "span": {
+      "end": {
+        "column": 20,
+        "line": 247
+      },
+      "start": {
+        "column": 9,
+        "line": 216
+      }
+    }
+  },
+  {
+    "diff": "--- crates/eventstore/src/lib.rs\n+++ replace Store::append -> Result<u64, Error> with Ok(1)\n@@ -208,48 +208,17 @@\n     /// write.\n     pub fn append(\n         &mut self,\n         command_id: &str,\n         stream: &str,\n         expected: u64,\n         events: &[NewEvent],\n     ) -> Result<u64, Error> {\n-        let tx = self\n-            .conn\n-            .transaction_with_behavior(TransactionBehavior::Immediate)?;\n-\n-        let version = if let Some((receipt_stream, version)) = receipt_in(&tx, command_id)? {\n-            if receipt_stream == stream {\n-                version\n-            } else {\n-                return Err(AppendError::CommandReused.into());\n-            }\n-        } else {\n-            let actual = max_version(&tx, stream)?;\n-            if actual != expected {\n-                return Err(AppendError::VersionConflict { expected, actual }.into());\n-            }\n-            let mut version = expected;\n-            for event in events {\n-                version += 1;\n-                tx.execute(\n-                    \"INSERT INTO events (stream_id, version, kind, payload) VALUES (?1, ?2, ?3, ?4)\",\n-                    params![stream, version, event.kind, event.payload],\n-                )?;\n-            }\n-            tx.execute(\n-                \"INSERT INTO receipts (command_id, stream_id, version) VALUES (?1, ?2, ?3)\",\n-                params![command_id, stream, version],\n-            )?;\n-            version\n-        };\n-\n-        tx.commit()?;\n-        Ok(version)\n+        Ok(1) /* ~ changed by cargo-mutants ~ */\n     }\n \n     /// Every event of `stream`, oldest first.\n     ///\n     /// # Errors\n     ///\n     /// Fails when the query cannot run or a row cannot be read.\n     pub fn load(&self, stream: &str) -> Result<Vec<StoredEvent>, Error> {\n",
+    "file": "crates/eventstore/src/lib.rs",
+    "function": {
+      "function_name": "Store::append",
+      "return_type": "-> Result<u64, Error>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 248
+        },
+        "start": {
+          "column": 5,
+          "line": 196
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/eventstore/src/lib.rs:216:9: replace Store::append -> Result<u64, Error> with Ok(1)",
+    "package": "eventstore",
+    "replacement": "Ok(1)",
+    "span": {
+      "end": {
+        "column": 20,
+        "line": 247
+      },
+      "start": {
+        "column": 9,
+        "line": 216
+      }
+    }
+  },
+  {
+    "diff": "--- crates/eventstore/src/lib.rs\n+++ replace == with != in Store::append\n@@ -213,17 +213,17 @@\n         expected: u64,\n         events: &[NewEvent],\n     ) -> Result<u64, Error> {\n         let tx = self\n             .conn\n             .transaction_with_behavior(TransactionBehavior::Immediate)?;\n \n         let version = if let Some((receipt_stream, version)) = receipt_in(&tx, command_id)? {\n-            if receipt_stream == stream {\n+            if receipt_stream != /* ~ changed by cargo-mutants ~ */ stream {\n                 version\n             } else {\n                 return Err(AppendError::CommandReused.into());\n             }\n         } else {\n             let actual = max_version(&tx, stream)?;\n             if actual != expected {\n                 return Err(AppendError::VersionConflict { expected, actual }.into());\n",
+    "file": "crates/eventstore/src/lib.rs",
+    "function": {
+      "function_name": "Store::append",
+      "return_type": "-> Result<u64, Error>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 248
+        },
+        "start": {
+          "column": 5,
+          "line": 196
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "crates/eventstore/src/lib.rs:221:31: replace == with != in Store::append",
+    "package": "eventstore",
+    "replacement": "!=",
+    "span": {
+      "end": {
+        "column": 33,
+        "line": 221
+      },
+      "start": {
+        "column": 31,
+        "line": 221
+      }
+    }
+  },
+  {
+    "diff": "--- crates/eventstore/src/lib.rs\n+++ replace != with == in Store::append\n@@ -220,17 +220,17 @@\n         let version = if let Some((receipt_stream, version)) = receipt_in(&tx, command_id)? {\n             if receipt_stream == stream {\n                 version\n             } else {\n                 return Err(AppendError::CommandReused.into());\n             }\n         } else {\n             let actual = max_version(&tx, stream)?;\n-            if actual != expected {\n+            if actual == /* ~ changed by cargo-mutants ~ */ expected {\n                 return Err(AppendError::VersionConflict { expected, actual }.into());\n             }\n             let mut version = expected;\n             for event in events {\n                 version += 1;\n                 tx.execute(\n                     \"INSERT INTO events (stream_id, version, kind, payload) VALUES (?1, ?2, ?3, ?4)\",\n                     params![stream, version, event.kind, event.payload],\n",
+    "file": "crates/eventstore/src/lib.rs",
+    "function": {
+      "function_name": "Store::append",
+      "return_type": "-> Result<u64, Error>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 248
+        },
+        "start": {
+          "column": 5,
+          "line": 196
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "crates/eventstore/src/lib.rs:228:23: replace != with == in Store::append",
+    "package": "eventstore",
+    "replacement": "==",
+    "span": {
+      "end": {
+        "column": 25,
+        "line": 228
+      },
+      "start": {
+        "column": 23,
+        "line": 228
+      }
+    }
+  },
+  {
+    "diff": "--- crates/eventstore/src/lib.rs\n+++ replace += with -= in Store::append\n@@ -225,17 +225,17 @@\n             }\n         } else {\n             let actual = max_version(&tx, stream)?;\n             if actual != expected {\n                 return Err(AppendError::VersionConflict { expected, actual }.into());\n             }\n             let mut version = expected;\n             for event in events {\n-                version += 1;\n+                version -= /* ~ changed by cargo-mutants ~ */ 1;\n                 tx.execute(\n                     \"INSERT INTO events (stream_id, version, kind, payload) VALUES (?1, ?2, ?3, ?4)\",\n                     params![stream, version, event.kind, event.payload],\n                 )?;\n             }\n             tx.execute(\n                 \"INSERT INTO receipts (command_id, stream_id, version) VALUES (?1, ?2, ?3)\",\n                 params![command_id, stream, version],\n",
+    "file": "crates/eventstore/src/lib.rs",
+    "function": {
+      "function_name": "Store::append",
+      "return_type": "-> Result<u64, Error>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 248
+        },
+        "start": {
+          "column": 5,
+          "line": 196
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "crates/eventstore/src/lib.rs:233:25: replace += with -= in Store::append",
+    "package": "eventstore",
+    "replacement": "-=",
+    "span": {
+      "end": {
+        "column": 27,
+        "line": 233
+      },
+      "start": {
+        "column": 25,
+        "line": 233
+      }
+    }
+  },
+  {
+    "diff": "--- crates/eventstore/src/lib.rs\n+++ replace += with *= in Store::append\n@@ -225,17 +225,17 @@\n             }\n         } else {\n             let actual = max_version(&tx, stream)?;\n             if actual != expected {\n                 return Err(AppendError::VersionConflict { expected, actual }.into());\n             }\n             let mut version = expected;\n             for event in events {\n-                version += 1;\n+                version *= /* ~ changed by cargo-mutants ~ */ 1;\n                 tx.execute(\n                     \"INSERT INTO events (stream_id, version, kind, payload) VALUES (?1, ?2, ?3, ?4)\",\n                     params![stream, version, event.kind, event.payload],\n                 )?;\n             }\n             tx.execute(\n                 \"INSERT INTO receipts (command_id, stream_id, version) VALUES (?1, ?2, ?3)\",\n                 params![command_id, stream, version],\n",
+    "file": "crates/eventstore/src/lib.rs",
+    "function": {
+      "function_name": "Store::append",
+      "return_type": "-> Result<u64, Error>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 248
+        },
+        "start": {
+          "column": 5,
+          "line": 196
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "crates/eventstore/src/lib.rs:233:25: replace += with *= in Store::append",
+    "package": "eventstore",
+    "replacement": "*=",
+    "span": {
+      "end": {
+        "column": 27,
+        "line": 233
+      },
+      "start": {
+        "column": 25,
+        "line": 233
+      }
+    }
+  },
+  {
+    "diff": "--- crates/eventstore/src/lib.rs\n+++ replace Store::load -> Result<Vec<StoredEvent>, Error> with Ok(vec![])\n@@ -248,27 +248,17 @@\n     }\n \n     /// Every event of `stream`, oldest first.\n     ///\n     /// # Errors\n     ///\n     /// Fails when the query cannot run or a row cannot be read.\n     pub fn load(&self, stream: &str) -> Result<Vec<StoredEvent>, Error> {\n-        let mut stmt = self.conn.prepare(\n-            \"SELECT version, kind, payload FROM events WHERE stream_id = ?1 ORDER BY version ASC\",\n-        )?;\n-        let rows = stmt.query_map(params![stream], |row| {\n-            Ok(StoredEvent {\n-                version: row.get(0)?,\n-                kind: row.get(1)?,\n-                payload: row.get(2)?,\n-            })\n-        })?;\n-        Ok(rows.collect::<Result<Vec<_>, _>>()?)\n+        Ok(vec![]) /* ~ changed by cargo-mutants ~ */\n     }\n \n     /// Current version of `stream`, `0` when the stream has no events.\n     ///\n     /// # Errors\n     ///\n     /// Fails when the query cannot run or the version cannot be read.\n     pub fn version(&self, stream: &str) -> Result<u64, Error> {\n",
+    "file": "crates/eventstore/src/lib.rs",
+    "function": {
+      "function_name": "Store::load",
+      "return_type": "-> Result<Vec<StoredEvent>, Error>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 267
+        },
+        "start": {
+          "column": 5,
+          "line": 250
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/eventstore/src/lib.rs:256:9: replace Store::load -> Result<Vec<StoredEvent>, Error> with Ok(vec![])",
+    "package": "eventstore",
+    "replacement": "Ok(vec![])",
+    "span": {
+      "end": {
+        "column": 49,
+        "line": 266
+      },
+      "start": {
+        "column": 9,
+        "line": 256
+      }
+    }
+  },
+  {
+    "diff": "--- crates/eventstore/src/lib.rs\n+++ replace Store::load -> Result<Vec<StoredEvent>, Error> with Ok(vec![Default::default()])\n@@ -248,27 +248,17 @@\n     }\n \n     /// Every event of `stream`, oldest first.\n     ///\n     /// # Errors\n     ///\n     /// Fails when the query cannot run or a row cannot be read.\n     pub fn load(&self, stream: &str) -> Result<Vec<StoredEvent>, Error> {\n-        let mut stmt = self.conn.prepare(\n-            \"SELECT version, kind, payload FROM events WHERE stream_id = ?1 ORDER BY version ASC\",\n-        )?;\n-        let rows = stmt.query_map(params![stream], |row| {\n-            Ok(StoredEvent {\n-                version: row.get(0)?,\n-                kind: row.get(1)?,\n-                payload: row.get(2)?,\n-            })\n-        })?;\n-        Ok(rows.collect::<Result<Vec<_>, _>>()?)\n+        Ok(vec![Default::default()]) /* ~ changed by cargo-mutants ~ */\n     }\n \n     /// Current version of `stream`, `0` when the stream has no events.\n     ///\n     /// # Errors\n     ///\n     /// Fails when the query cannot run or the version cannot be read.\n     pub fn version(&self, stream: &str) -> Result<u64, Error> {\n",
+    "file": "crates/eventstore/src/lib.rs",
+    "function": {
+      "function_name": "Store::load",
+      "return_type": "-> Result<Vec<StoredEvent>, Error>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 267
+        },
+        "start": {
+          "column": 5,
+          "line": 250
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/eventstore/src/lib.rs:256:9: replace Store::load -> Result<Vec<StoredEvent>, Error> with Ok(vec![Default::default()])",
+    "package": "eventstore",
+    "replacement": "Ok(vec![Default::default()])",
+    "span": {
+      "end": {
+        "column": 49,
+        "line": 266
+      },
+      "start": {
+        "column": 9,
+        "line": 256
+      }
+    }
+  },
+  {
+    "diff": "--- crates/eventstore/src/lib.rs\n+++ replace Store::version -> Result<u64, Error> with Ok(0)\n@@ -267,17 +267,17 @@\n     }\n \n     /// Current version of `stream`, `0` when the stream has no events.\n     ///\n     /// # Errors\n     ///\n     /// Fails when the query cannot run or the version cannot be read.\n     pub fn version(&self, stream: &str) -> Result<u64, Error> {\n-        max_version(&self.conn, stream)\n+        Ok(0) /* ~ changed by cargo-mutants ~ */\n     }\n \n     /// Version recorded for `command_id`, `None` when the command is unknown.\n     ///\n     /// # Errors\n     ///\n     /// Fails when the query cannot run or the version cannot be read.\n     pub fn receipt(&self, command_id: &str) -> Result<Option<u64>, Error> {\n",
+    "file": "crates/eventstore/src/lib.rs",
+    "function": {
+      "function_name": "Store::version",
+      "return_type": "-> Result<u64, Error>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 276
+        },
+        "start": {
+          "column": 5,
+          "line": 269
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/eventstore/src/lib.rs:275:9: replace Store::version -> Result<u64, Error> with Ok(0)",
+    "package": "eventstore",
+    "replacement": "Ok(0)",
+    "span": {
+      "end": {
+        "column": 40,
+        "line": 275
+      },
+      "start": {
+        "column": 9,
+        "line": 275
+      }
+    }
+  },
+  {
+    "diff": "--- crates/eventstore/src/lib.rs\n+++ replace Store::version -> Result<u64, Error> with Ok(1)\n@@ -267,17 +267,17 @@\n     }\n \n     /// Current version of `stream`, `0` when the stream has no events.\n     ///\n     /// # Errors\n     ///\n     /// Fails when the query cannot run or the version cannot be read.\n     pub fn version(&self, stream: &str) -> Result<u64, Error> {\n-        max_version(&self.conn, stream)\n+        Ok(1) /* ~ changed by cargo-mutants ~ */\n     }\n \n     /// Version recorded for `command_id`, `None` when the command is unknown.\n     ///\n     /// # Errors\n     ///\n     /// Fails when the query cannot run or the version cannot be read.\n     pub fn receipt(&self, command_id: &str) -> Result<Option<u64>, Error> {\n",
+    "file": "crates/eventstore/src/lib.rs",
+    "function": {
+      "function_name": "Store::version",
+      "return_type": "-> Result<u64, Error>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 276
+        },
+        "start": {
+          "column": 5,
+          "line": 269
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/eventstore/src/lib.rs:275:9: replace Store::version -> Result<u64, Error> with Ok(1)",
+    "package": "eventstore",
+    "replacement": "Ok(1)",
+    "span": {
+      "end": {
+        "column": 40,
+        "line": 275
+      },
+      "start": {
+        "column": 9,
+        "line": 275
+      }
+    }
+  },
+  {
+    "diff": "--- crates/eventstore/src/lib.rs\n+++ replace Store::receipt -> Result<Option<u64>, Error> with Ok(None)\n@@ -276,20 +276,17 @@\n     }\n \n     /// Version recorded for `command_id`, `None` when the command is unknown.\n     ///\n     /// # Errors\n     ///\n     /// Fails when the query cannot run or the version cannot be read.\n     pub fn receipt(&self, command_id: &str) -> Result<Option<u64>, Error> {\n-        Ok(self\n-            .conn\n-            .query_row(RECEIPT_SQL, params![command_id], |row| row.get(1))\n-            .optional()?)\n+        Ok(None) /* ~ changed by cargo-mutants ~ */\n     }\n \n     /// Every stream that holds at least one event, in ascending order.\n     ///\n     /// A queue needs this to find work: a stream with no events is a stream that does not\n     /// exist yet, so every id it returns is one that has been written at least once.\n     ///\n     /// # Errors\n",
+    "file": "crates/eventstore/src/lib.rs",
+    "function": {
+      "function_name": "Store::receipt",
+      "return_type": "-> Result<Option<u64>, Error>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 288
+        },
+        "start": {
+          "column": 5,
+          "line": 278
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/eventstore/src/lib.rs:284:9: replace Store::receipt -> Result<Option<u64>, Error> with Ok(None)",
+    "package": "eventstore",
+    "replacement": "Ok(None)",
+    "span": {
+      "end": {
+        "column": 26,
+        "line": 287
+      },
+      "start": {
+        "column": 9,
+        "line": 284
+      }
+    }
+  },
+  {
+    "diff": "--- crates/eventstore/src/lib.rs\n+++ replace Store::receipt -> Result<Option<u64>, Error> with Ok(Some(0))\n@@ -276,20 +276,17 @@\n     }\n \n     /// Version recorded for `command_id`, `None` when the command is unknown.\n     ///\n     /// # Errors\n     ///\n     /// Fails when the query cannot run or the version cannot be read.\n     pub fn receipt(&self, command_id: &str) -> Result<Option<u64>, Error> {\n-        Ok(self\n-            .conn\n-            .query_row(RECEIPT_SQL, params![command_id], |row| row.get(1))\n-            .optional()?)\n+        Ok(Some(0)) /* ~ changed by cargo-mutants ~ */\n     }\n \n     /// Every stream that holds at least one event, in ascending order.\n     ///\n     /// A queue needs this to find work: a stream with no events is a stream that does not\n     /// exist yet, so every id it returns is one that has been written at least once.\n     ///\n     /// # Errors\n",
+    "file": "crates/eventstore/src/lib.rs",
+    "function": {
+      "function_name": "Store::receipt",
+      "return_type": "-> Result<Option<u64>, Error>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 288
+        },
+        "start": {
+          "column": 5,
+          "line": 278
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/eventstore/src/lib.rs:284:9: replace Store::receipt -> Result<Option<u64>, Error> with Ok(Some(0))",
+    "package": "eventstore",
+    "replacement": "Ok(Some(0))",
+    "span": {
+      "end": {
+        "column": 26,
+        "line": 287
+      },
+      "start": {
+        "column": 9,
+        "line": 284
+      }
+    }
+  },
+  {
+    "diff": "--- crates/eventstore/src/lib.rs\n+++ replace Store::receipt -> Result<Option<u64>, Error> with Ok(Some(1))\n@@ -276,20 +276,17 @@\n     }\n \n     /// Version recorded for `command_id`, `None` when the command is unknown.\n     ///\n     /// # Errors\n     ///\n     /// Fails when the query cannot run or the version cannot be read.\n     pub fn receipt(&self, command_id: &str) -> Result<Option<u64>, Error> {\n-        Ok(self\n-            .conn\n-            .query_row(RECEIPT_SQL, params![command_id], |row| row.get(1))\n-            .optional()?)\n+        Ok(Some(1)) /* ~ changed by cargo-mutants ~ */\n     }\n \n     /// Every stream that holds at least one event, in ascending order.\n     ///\n     /// A queue needs this to find work: a stream with no events is a stream that does not\n     /// exist yet, so every id it returns is one that has been written at least once.\n     ///\n     /// # Errors\n",
+    "file": "crates/eventstore/src/lib.rs",
+    "function": {
+      "function_name": "Store::receipt",
+      "return_type": "-> Result<Option<u64>, Error>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 288
+        },
+        "start": {
+          "column": 5,
+          "line": 278
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/eventstore/src/lib.rs:284:9: replace Store::receipt -> Result<Option<u64>, Error> with Ok(Some(1))",
+    "package": "eventstore",
+    "replacement": "Ok(Some(1))",
+    "span": {
+      "end": {
+        "column": 26,
+        "line": 287
+      },
+      "start": {
+        "column": 9,
+        "line": 284
+      }
+    }
+  },
+  {
+    "diff": "--- crates/eventstore/src/lib.rs\n+++ replace Store::streams -> Result<Vec<String>, Error> with Ok(vec![])\n@@ -291,19 +291,17 @@\n     ///\n     /// A queue needs this to find work: a stream with no events is a stream that does not\n     /// exist yet, so every id it returns is one that has been written at least once.\n     ///\n     /// # Errors\n     ///\n     /// Fails when the query cannot run or a stream name cannot be read.\n     pub fn streams(&self) -> Result<Vec<String>, Error> {\n-        let mut stmt = self.conn.prepare(STREAMS_SQL)?;\n-        let rows = stmt.query_map([], |row| row.get(0))?;\n-        Ok(rows.collect::<Result<Vec<_>, _>>()?)\n+        Ok(vec![]) /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n /// Version and stream recorded for a command, if it was applied already.\n fn receipt_in(conn: &Connection, command_id: &str) -> Result<Option<(String, u64)>, Error> {\n     Ok(conn\n         .query_row(RECEIPT_SQL, params![command_id], |row| {\n             Ok((row.get(0)?, row.get(1)?))\n",
+    "file": "crates/eventstore/src/lib.rs",
+    "function": {
+      "function_name": "Store::streams",
+      "return_type": "-> Result<Vec<String>, Error>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 302
+        },
+        "start": {
+          "column": 5,
+          "line": 290
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/eventstore/src/lib.rs:299:9: replace Store::streams -> Result<Vec<String>, Error> with Ok(vec![])",
+    "package": "eventstore",
+    "replacement": "Ok(vec![])",
+    "span": {
+      "end": {
+        "column": 49,
+        "line": 301
+      },
+      "start": {
+        "column": 9,
+        "line": 299
+      }
+    }
+  },
+  {
+    "diff": "--- crates/eventstore/src/lib.rs\n+++ replace Store::streams -> Result<Vec<String>, Error> with Ok(vec![String::new()])\n@@ -291,19 +291,17 @@\n     ///\n     /// A queue needs this to find work: a stream with no events is a stream that does not\n     /// exist yet, so every id it returns is one that has been written at least once.\n     ///\n     /// # Errors\n     ///\n     /// Fails when the query cannot run or a stream name cannot be read.\n     pub fn streams(&self) -> Result<Vec<String>, Error> {\n-        let mut stmt = self.conn.prepare(STREAMS_SQL)?;\n-        let rows = stmt.query_map([], |row| row.get(0))?;\n-        Ok(rows.collect::<Result<Vec<_>, _>>()?)\n+        Ok(vec![String::new()]) /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n /// Version and stream recorded for a command, if it was applied already.\n fn receipt_in(conn: &Connection, command_id: &str) -> Result<Option<(String, u64)>, Error> {\n     Ok(conn\n         .query_row(RECEIPT_SQL, params![command_id], |row| {\n             Ok((row.get(0)?, row.get(1)?))\n",
+    "file": "crates/eventstore/src/lib.rs",
+    "function": {
+      "function_name": "Store::streams",
+      "return_type": "-> Result<Vec<String>, Error>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 302
+        },
+        "start": {
+          "column": 5,
+          "line": 290
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/eventstore/src/lib.rs:299:9: replace Store::streams -> Result<Vec<String>, Error> with Ok(vec![String::new()])",
+    "package": "eventstore",
+    "replacement": "Ok(vec![String::new()])",
+    "span": {
+      "end": {
+        "column": 49,
+        "line": 301
+      },
+      "start": {
+        "column": 9,
+        "line": 299
+      }
+    }
+  },
+  {
+    "diff": "--- crates/eventstore/src/lib.rs\n+++ replace Store::streams -> Result<Vec<String>, Error> with Ok(vec![\"xyzzy\".into()])\n@@ -291,19 +291,17 @@\n     ///\n     /// A queue needs this to find work: a stream with no events is a stream that does not\n     /// exist yet, so every id it returns is one that has been written at least once.\n     ///\n     /// # Errors\n     ///\n     /// Fails when the query cannot run or a stream name cannot be read.\n     pub fn streams(&self) -> Result<Vec<String>, Error> {\n-        let mut stmt = self.conn.prepare(STREAMS_SQL)?;\n-        let rows = stmt.query_map([], |row| row.get(0))?;\n-        Ok(rows.collect::<Result<Vec<_>, _>>()?)\n+        Ok(vec![\"xyzzy\".into()]) /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n /// Version and stream recorded for a command, if it was applied already.\n fn receipt_in(conn: &Connection, command_id: &str) -> Result<Option<(String, u64)>, Error> {\n     Ok(conn\n         .query_row(RECEIPT_SQL, params![command_id], |row| {\n             Ok((row.get(0)?, row.get(1)?))\n",
+    "file": "crates/eventstore/src/lib.rs",
+    "function": {
+      "function_name": "Store::streams",
+      "return_type": "-> Result<Vec<String>, Error>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 302
+        },
+        "start": {
+          "column": 5,
+          "line": 290
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/eventstore/src/lib.rs:299:9: replace Store::streams -> Result<Vec<String>, Error> with Ok(vec![\"xyzzy\".into()])",
+    "package": "eventstore",
+    "replacement": "Ok(vec![\"xyzzy\".into()])",
+    "span": {
+      "end": {
+        "column": 49,
+        "line": 301
+      },
+      "start": {
+        "column": 9,
+        "line": 299
+      }
+    }
+  },
+  {
+    "diff": "--- crates/eventstore/src/lib.rs\n+++ replace receipt_in -> Result<Option<(String, u64)>, Error> with Ok(None)\n@@ -299,19 +299,15 @@\n         let mut stmt = self.conn.prepare(STREAMS_SQL)?;\n         let rows = stmt.query_map([], |row| row.get(0))?;\n         Ok(rows.collect::<Result<Vec<_>, _>>()?)\n     }\n }\n \n /// Version and stream recorded for a command, if it was applied already.\n fn receipt_in(conn: &Connection, command_id: &str) -> Result<Option<(String, u64)>, Error> {\n-    Ok(conn\n-        .query_row(RECEIPT_SQL, params![command_id], |row| {\n-            Ok((row.get(0)?, row.get(1)?))\n-        })\n-        .optional()?)\n+    Ok(None) /* ~ changed by cargo-mutants ~ */\n }\n \n /// Current version of a stream, `0` when it has no events.\n fn max_version(conn: &Connection, stream: &str) -> Result<u64, Error> {\n     Ok(conn.query_row(MAX_VERSION_SQL, params![stream], |row| row.get(0))?)\n }\n",
+    "file": "crates/eventstore/src/lib.rs",
+    "function": {
+      "function_name": "receipt_in",
+      "return_type": "-> Result<Option<(String, u64)>, Error>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 312
+        },
+        "start": {
+          "column": 1,
+          "line": 305
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/eventstore/src/lib.rs:307:5: replace receipt_in -> Result<Option<(String, u64)>, Error> with Ok(None)",
+    "package": "eventstore",
+    "replacement": "Ok(None)",
+    "span": {
+      "end": {
+        "column": 22,
+        "line": 311
+      },
+      "start": {
+        "column": 5,
+        "line": 307
+      }
+    }
+  },
+  {
+    "diff": "--- crates/eventstore/src/lib.rs\n+++ replace receipt_in -> Result<Option<(String, u64)>, Error> with Ok(Some((String::new(), 0)))\n@@ -299,19 +299,15 @@\n         let mut stmt = self.conn.prepare(STREAMS_SQL)?;\n         let rows = stmt.query_map([], |row| row.get(0))?;\n         Ok(rows.collect::<Result<Vec<_>, _>>()?)\n     }\n }\n \n /// Version and stream recorded for a command, if it was applied already.\n fn receipt_in(conn: &Connection, command_id: &str) -> Result<Option<(String, u64)>, Error> {\n-    Ok(conn\n-        .query_row(RECEIPT_SQL, params![command_id], |row| {\n-            Ok((row.get(0)?, row.get(1)?))\n-        })\n-        .optional()?)\n+    Ok(Some((String::new(), 0))) /* ~ changed by cargo-mutants ~ */\n }\n \n /// Current version of a stream, `0` when it has no events.\n fn max_version(conn: &Connection, stream: &str) -> Result<u64, Error> {\n     Ok(conn.query_row(MAX_VERSION_SQL, params![stream], |row| row.get(0))?)\n }\n",
+    "file": "crates/eventstore/src/lib.rs",
+    "function": {
+      "function_name": "receipt_in",
+      "return_type": "-> Result<Option<(String, u64)>, Error>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 312
+        },
+        "start": {
+          "column": 1,
+          "line": 305
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/eventstore/src/lib.rs:307:5: replace receipt_in -> Result<Option<(String, u64)>, Error> with Ok(Some((String::new(), 0)))",
+    "package": "eventstore",
+    "replacement": "Ok(Some((String::new(), 0)))",
+    "span": {
+      "end": {
+        "column": 22,
+        "line": 311
+      },
+      "start": {
+        "column": 5,
+        "line": 307
+      }
+    }
+  },
+  {
+    "diff": "--- crates/eventstore/src/lib.rs\n+++ replace receipt_in -> Result<Option<(String, u64)>, Error> with Ok(Some((String::new(), 1)))\n@@ -299,19 +299,15 @@\n         let mut stmt = self.conn.prepare(STREAMS_SQL)?;\n         let rows = stmt.query_map([], |row| row.get(0))?;\n         Ok(rows.collect::<Result<Vec<_>, _>>()?)\n     }\n }\n \n /// Version and stream recorded for a command, if it was applied already.\n fn receipt_in(conn: &Connection, command_id: &str) -> Result<Option<(String, u64)>, Error> {\n-    Ok(conn\n-        .query_row(RECEIPT_SQL, params![command_id], |row| {\n-            Ok((row.get(0)?, row.get(1)?))\n-        })\n-        .optional()?)\n+    Ok(Some((String::new(), 1))) /* ~ changed by cargo-mutants ~ */\n }\n \n /// Current version of a stream, `0` when it has no events.\n fn max_version(conn: &Connection, stream: &str) -> Result<u64, Error> {\n     Ok(conn.query_row(MAX_VERSION_SQL, params![stream], |row| row.get(0))?)\n }\n",
+    "file": "crates/eventstore/src/lib.rs",
+    "function": {
+      "function_name": "receipt_in",
+      "return_type": "-> Result<Option<(String, u64)>, Error>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 312
+        },
+        "start": {
+          "column": 1,
+          "line": 305
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/eventstore/src/lib.rs:307:5: replace receipt_in -> Result<Option<(String, u64)>, Error> with Ok(Some((String::new(), 1)))",
+    "package": "eventstore",
+    "replacement": "Ok(Some((String::new(), 1)))",
+    "span": {
+      "end": {
+        "column": 22,
+        "line": 311
+      },
+      "start": {
+        "column": 5,
+        "line": 307
+      }
+    }
+  },
+  {
+    "diff": "--- crates/eventstore/src/lib.rs\n+++ replace receipt_in -> Result<Option<(String, u64)>, Error> with Ok(Some((\"xyzzy\".into(), 0)))\n@@ -299,19 +299,15 @@\n         let mut stmt = self.conn.prepare(STREAMS_SQL)?;\n         let rows = stmt.query_map([], |row| row.get(0))?;\n         Ok(rows.collect::<Result<Vec<_>, _>>()?)\n     }\n }\n \n /// Version and stream recorded for a command, if it was applied already.\n fn receipt_in(conn: &Connection, command_id: &str) -> Result<Option<(String, u64)>, Error> {\n-    Ok(conn\n-        .query_row(RECEIPT_SQL, params![command_id], |row| {\n-            Ok((row.get(0)?, row.get(1)?))\n-        })\n-        .optional()?)\n+    Ok(Some((\"xyzzy\".into(), 0))) /* ~ changed by cargo-mutants ~ */\n }\n \n /// Current version of a stream, `0` when it has no events.\n fn max_version(conn: &Connection, stream: &str) -> Result<u64, Error> {\n     Ok(conn.query_row(MAX_VERSION_SQL, params![stream], |row| row.get(0))?)\n }\n",
+    "file": "crates/eventstore/src/lib.rs",
+    "function": {
+      "function_name": "receipt_in",
+      "return_type": "-> Result<Option<(String, u64)>, Error>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 312
+        },
+        "start": {
+          "column": 1,
+          "line": 305
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/eventstore/src/lib.rs:307:5: replace receipt_in -> Result<Option<(String, u64)>, Error> with Ok(Some((\"xyzzy\".into(), 0)))",
+    "package": "eventstore",
+    "replacement": "Ok(Some((\"xyzzy\".into(), 0)))",
+    "span": {
+      "end": {
+        "column": 22,
+        "line": 311
+      },
+      "start": {
+        "column": 5,
+        "line": 307
+      }
+    }
+  },
+  {
+    "diff": "--- crates/eventstore/src/lib.rs\n+++ replace receipt_in -> Result<Option<(String, u64)>, Error> with Ok(Some((\"xyzzy\".into(), 1)))\n@@ -299,19 +299,15 @@\n         let mut stmt = self.conn.prepare(STREAMS_SQL)?;\n         let rows = stmt.query_map([], |row| row.get(0))?;\n         Ok(rows.collect::<Result<Vec<_>, _>>()?)\n     }\n }\n \n /// Version and stream recorded for a command, if it was applied already.\n fn receipt_in(conn: &Connection, command_id: &str) -> Result<Option<(String, u64)>, Error> {\n-    Ok(conn\n-        .query_row(RECEIPT_SQL, params![command_id], |row| {\n-            Ok((row.get(0)?, row.get(1)?))\n-        })\n-        .optional()?)\n+    Ok(Some((\"xyzzy\".into(), 1))) /* ~ changed by cargo-mutants ~ */\n }\n \n /// Current version of a stream, `0` when it has no events.\n fn max_version(conn: &Connection, stream: &str) -> Result<u64, Error> {\n     Ok(conn.query_row(MAX_VERSION_SQL, params![stream], |row| row.get(0))?)\n }\n",
+    "file": "crates/eventstore/src/lib.rs",
+    "function": {
+      "function_name": "receipt_in",
+      "return_type": "-> Result<Option<(String, u64)>, Error>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 312
+        },
+        "start": {
+          "column": 1,
+          "line": 305
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/eventstore/src/lib.rs:307:5: replace receipt_in -> Result<Option<(String, u64)>, Error> with Ok(Some((\"xyzzy\".into(), 1)))",
+    "package": "eventstore",
+    "replacement": "Ok(Some((\"xyzzy\".into(), 1)))",
+    "span": {
+      "end": {
+        "column": 22,
+        "line": 311
+      },
+      "start": {
+        "column": 5,
+        "line": 307
+      }
+    }
+  },
+  {
+    "diff": "--- crates/eventstore/src/lib.rs\n+++ replace max_version -> Result<u64, Error> with Ok(0)\n@@ -308,10 +308,10 @@\n         .query_row(RECEIPT_SQL, params![command_id], |row| {\n             Ok((row.get(0)?, row.get(1)?))\n         })\n         .optional()?)\n }\n \n /// Current version of a stream, `0` when it has no events.\n fn max_version(conn: &Connection, stream: &str) -> Result<u64, Error> {\n-    Ok(conn.query_row(MAX_VERSION_SQL, params![stream], |row| row.get(0))?)\n+    Ok(0) /* ~ changed by cargo-mutants ~ */\n }\n",
+    "file": "crates/eventstore/src/lib.rs",
+    "function": {
+      "function_name": "max_version",
+      "return_type": "-> Result<u64, Error>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 317
+        },
+        "start": {
+          "column": 1,
+          "line": 314
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/eventstore/src/lib.rs:316:5: replace max_version -> Result<u64, Error> with Ok(0)",
+    "package": "eventstore",
+    "replacement": "Ok(0)",
+    "span": {
+      "end": {
+        "column": 76,
+        "line": 316
+      },
+      "start": {
+        "column": 5,
+        "line": 316
+      }
+    }
+  },
+  {
+    "diff": "--- crates/eventstore/src/lib.rs\n+++ replace max_version -> Result<u64, Error> with Ok(1)\n@@ -308,10 +308,10 @@\n         .query_row(RECEIPT_SQL, params![command_id], |row| {\n             Ok((row.get(0)?, row.get(1)?))\n         })\n         .optional()?)\n }\n \n /// Current version of a stream, `0` when it has no events.\n fn max_version(conn: &Connection, stream: &str) -> Result<u64, Error> {\n-    Ok(conn.query_row(MAX_VERSION_SQL, params![stream], |row| row.get(0))?)\n+    Ok(1) /* ~ changed by cargo-mutants ~ */\n }\n",
+    "file": "crates/eventstore/src/lib.rs",
+    "function": {
+      "function_name": "max_version",
+      "return_type": "-> Result<u64, Error>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 317
+        },
+        "start": {
+          "column": 1,
+          "line": 314
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/eventstore/src/lib.rs:316:5: replace max_version -> Result<u64, Error> with Ok(1)",
+    "package": "eventstore",
+    "replacement": "Ok(1)",
+    "span": {
+      "end": {
+        "column": 76,
+        "line": 316
+      },
+      "start": {
+        "column": 5,
+        "line": 316
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace Event::session -> Option<SessionEvent> with None\n@@ -135,26 +135,17 @@\n         Self::Succeed,\n         Self::Fail,\n         Self::Cancel,\n     ];\n \n     /// The session event for everything but [`Event::Enqueue`], which has none.\n     #[must_use]\n     pub const fn session(self) -> Option<SessionEvent> {\n-        match self {\n-            Self::Enqueue => None,\n-            Self::Claim => Some(SessionEvent::Claim),\n-            Self::Start => Some(SessionEvent::Start),\n-            Self::Expire => Some(SessionEvent::Expire),\n-            Self::Retry => Some(SessionEvent::Retry),\n-            Self::Succeed => Some(SessionEvent::Succeed),\n-            Self::Fail => Some(SessionEvent::Fail),\n-            Self::Cancel => Some(SessionEvent::Cancel),\n-        }\n+        None /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n /// The state of one delivery: its session plus the lease held on it.\n #[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]\n pub struct Slot {\n     session: Session,\n     lease: Option<Lease>,\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "Event::session",
+      "return_type": "-> Option<SessionEvent>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 153
+        },
+        "start": {
+          "column": 5,
+          "line": 140
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/outbox/src/lib.rs:143:9: replace Event::session -> Option<SessionEvent> with None",
+    "package": "outbox",
+    "replacement": "None",
+    "span": {
+      "end": {
+        "column": 10,
+        "line": 152
+      },
+      "start": {
+        "column": 9,
+        "line": 143
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace Event::session -> Option<SessionEvent> with Some(Default::default())\n@@ -135,26 +135,17 @@\n         Self::Succeed,\n         Self::Fail,\n         Self::Cancel,\n     ];\n \n     /// The session event for everything but [`Event::Enqueue`], which has none.\n     #[must_use]\n     pub const fn session(self) -> Option<SessionEvent> {\n-        match self {\n-            Self::Enqueue => None,\n-            Self::Claim => Some(SessionEvent::Claim),\n-            Self::Start => Some(SessionEvent::Start),\n-            Self::Expire => Some(SessionEvent::Expire),\n-            Self::Retry => Some(SessionEvent::Retry),\n-            Self::Succeed => Some(SessionEvent::Succeed),\n-            Self::Fail => Some(SessionEvent::Fail),\n-            Self::Cancel => Some(SessionEvent::Cancel),\n-        }\n+        Some(Default::default()) /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n /// The state of one delivery: its session plus the lease held on it.\n #[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]\n pub struct Slot {\n     session: Session,\n     lease: Option<Lease>,\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "Event::session",
+      "return_type": "-> Option<SessionEvent>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 153
+        },
+        "start": {
+          "column": 5,
+          "line": 140
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/outbox/src/lib.rs:143:9: replace Event::session -> Option<SessionEvent> with Some(Default::default())",
+    "package": "outbox",
+    "replacement": "Some(Default::default())",
+    "span": {
+      "end": {
+        "column": 10,
+        "line": 152
+      },
+      "start": {
+        "column": 9,
+        "line": 143
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace Slot::session -> Session with Default::default()\n@@ -168,17 +168,17 @@\n             session: Session::pending(),\n             lease: None,\n         }\n     }\n \n     /// The lifecycle state of the delivery.\n     #[must_use]\n     pub const fn session(self) -> Session {\n-        self.session\n+        Default::default() /* ~ changed by cargo-mutants ~ */\n     }\n \n     /// The lease held on the delivery, if any.\n     #[must_use]\n     pub const fn lease(self) -> Option<Lease> {\n         self.lease\n     }\n \n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "Slot::session",
+      "return_type": "-> Session",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 177
+        },
+        "start": {
+          "column": 5,
+          "line": 173
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/outbox/src/lib.rs:176:9: replace Slot::session -> Session with Default::default()",
+    "package": "outbox",
+    "replacement": "Default::default()",
+    "span": {
+      "end": {
+        "column": 21,
+        "line": 176
+      },
+      "start": {
+        "column": 9,
+        "line": 176
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace Slot::lease -> Option<Lease> with None\n@@ -174,17 +174,17 @@\n     #[must_use]\n     pub const fn session(self) -> Session {\n         self.session\n     }\n \n     /// The lease held on the delivery, if any.\n     #[must_use]\n     pub const fn lease(self) -> Option<Lease> {\n-        self.lease\n+        None /* ~ changed by cargo-mutants ~ */\n     }\n \n     /// Whether the delivery reached a terminal phase.\n     #[must_use]\n     pub const fn is_finished(self) -> bool {\n         self.session.phase().is_terminal()\n     }\n }\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "Slot::lease",
+      "return_type": "-> Option<Lease>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 183
+        },
+        "start": {
+          "column": 5,
+          "line": 179
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/outbox/src/lib.rs:182:9: replace Slot::lease -> Option<Lease> with None",
+    "package": "outbox",
+    "replacement": "None",
+    "span": {
+      "end": {
+        "column": 19,
+        "line": 182
+      },
+      "start": {
+        "column": 9,
+        "line": 182
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace Slot::lease -> Option<Lease> with Some(Default::default())\n@@ -174,17 +174,17 @@\n     #[must_use]\n     pub const fn session(self) -> Session {\n         self.session\n     }\n \n     /// The lease held on the delivery, if any.\n     #[must_use]\n     pub const fn lease(self) -> Option<Lease> {\n-        self.lease\n+        Some(Default::default()) /* ~ changed by cargo-mutants ~ */\n     }\n \n     /// Whether the delivery reached a terminal phase.\n     #[must_use]\n     pub const fn is_finished(self) -> bool {\n         self.session.phase().is_terminal()\n     }\n }\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "Slot::lease",
+      "return_type": "-> Option<Lease>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 183
+        },
+        "start": {
+          "column": 5,
+          "line": 179
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/outbox/src/lib.rs:182:9: replace Slot::lease -> Option<Lease> with Some(Default::default())",
+    "package": "outbox",
+    "replacement": "Some(Default::default())",
+    "span": {
+      "end": {
+        "column": 19,
+        "line": 182
+      },
+      "start": {
+        "column": 9,
+        "line": 182
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace Slot::is_finished -> bool with true\n@@ -180,17 +180,17 @@\n     #[must_use]\n     pub const fn lease(self) -> Option<Lease> {\n         self.lease\n     }\n \n     /// Whether the delivery reached a terminal phase.\n     #[must_use]\n     pub const fn is_finished(self) -> bool {\n-        self.session.phase().is_terminal()\n+        true /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n impl Default for Slot {\n     fn default() -> Self {\n         Self::new()\n     }\n }\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "Slot::is_finished",
+      "return_type": "-> bool",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 189
+        },
+        "start": {
+          "column": 5,
+          "line": 185
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/outbox/src/lib.rs:188:9: replace Slot::is_finished -> bool with true",
+    "package": "outbox",
+    "replacement": "true",
+    "span": {
+      "end": {
+        "column": 43,
+        "line": 188
+      },
+      "start": {
+        "column": 9,
+        "line": 188
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace Slot::is_finished -> bool with false\n@@ -180,17 +180,17 @@\n     #[must_use]\n     pub const fn lease(self) -> Option<Lease> {\n         self.lease\n     }\n \n     /// Whether the delivery reached a terminal phase.\n     #[must_use]\n     pub const fn is_finished(self) -> bool {\n-        self.session.phase().is_terminal()\n+        false /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n impl Default for Slot {\n     fn default() -> Self {\n         Self::new()\n     }\n }\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "Slot::is_finished",
+      "return_type": "-> bool",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 189
+        },
+        "start": {
+          "column": 5,
+          "line": 185
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/outbox/src/lib.rs:188:9: replace Slot::is_finished -> bool with false",
+    "package": "outbox",
+    "replacement": "false",
+    "span": {
+      "end": {
+        "column": 43,
+        "line": 188
+      },
+      "start": {
+        "column": 9,
+        "line": 188
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace <impl fmt::Display for Error>::fmt -> fmt::Result with Ok(Default::default())\n@@ -205,22 +205,17 @@\n     /// The command does not apply to the current state; nothing was written.\n     NotAllowed,\n     /// A stored event cannot be folded into a state.\n     Corrupt,\n }\n \n impl fmt::Display for Error {\n     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {\n-        match self {\n-            Self::Store(error) => write!(f, \"store error: {error}\"),\n-            Self::UnknownDelivery => f.write_str(\"delivery has no events\"),\n-            Self::NotAllowed => f.write_str(\"command is not allowed in this state\"),\n-            Self::Corrupt => f.write_str(\"stored event is malformed\"),\n-        }\n+        Ok(Default::default()) /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n impl std::error::Error for Error {\n     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {\n         match self {\n             Self::Store(error) => Some(error),\n             Self::UnknownDelivery | Self::NotAllowed | Self::Corrupt => None,\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "<impl fmt::Display for Error>::fmt",
+      "return_type": "-> fmt::Result",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 219
+        },
+        "start": {
+          "column": 5,
+          "line": 212
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/outbox/src/lib.rs:213:9: replace <impl fmt::Display for Error>::fmt -> fmt::Result with Ok(Default::default())",
+    "package": "outbox",
+    "replacement": "Ok(Default::default())",
+    "span": {
+      "end": {
+        "column": 10,
+        "line": 218
+      },
+      "start": {
+        "column": 9,
+        "line": 213
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace <impl std::error::Error for Error>::source -> Option<&(dyn std::error::Error +'static)> with None\n@@ -216,20 +216,17 @@\n             Self::NotAllowed => f.write_str(\"command is not allowed in this state\"),\n             Self::Corrupt => f.write_str(\"stored event is malformed\"),\n         }\n     }\n }\n \n impl std::error::Error for Error {\n     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {\n-        match self {\n-            Self::Store(error) => Some(error),\n-            Self::UnknownDelivery | Self::NotAllowed | Self::Corrupt => None,\n-        }\n+        None /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n impl From<eventstore::Error> for Error {\n     fn from(error: eventstore::Error) -> Self {\n         Self::Store(error)\n     }\n }\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "<impl std::error::Error for Error>::source",
+      "return_type": "-> Option<&(dyn std::error::Error +'static)>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 228
+        },
+        "start": {
+          "column": 5,
+          "line": 223
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/outbox/src/lib.rs:224:9: replace <impl std::error::Error for Error>::source -> Option<&(dyn std::error::Error +'static)> with None",
+    "package": "outbox",
+    "replacement": "None",
+    "span": {
+      "end": {
+        "column": 10,
+        "line": 227
+      },
+      "start": {
+        "column": 9,
+        "line": 224
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace <impl std::error::Error for Error>::source -> Option<&(dyn std::error::Error +'static)> with Some(Box::leak(Box::new(Default::default())))\n@@ -216,20 +216,17 @@\n             Self::NotAllowed => f.write_str(\"command is not allowed in this state\"),\n             Self::Corrupt => f.write_str(\"stored event is malformed\"),\n         }\n     }\n }\n \n impl std::error::Error for Error {\n     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {\n-        match self {\n-            Self::Store(error) => Some(error),\n-            Self::UnknownDelivery | Self::NotAllowed | Self::Corrupt => None,\n-        }\n+        Some(Box::leak(Box::new(Default::default()))) /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n impl From<eventstore::Error> for Error {\n     fn from(error: eventstore::Error) -> Self {\n         Self::Store(error)\n     }\n }\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "<impl std::error::Error for Error>::source",
+      "return_type": "-> Option<&(dyn std::error::Error +'static)>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 228
+        },
+        "start": {
+          "column": 5,
+          "line": 223
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/outbox/src/lib.rs:224:9: replace <impl std::error::Error for Error>::source -> Option<&(dyn std::error::Error +'static)> with Some(Box::leak(Box::new(Default::default())))",
+    "package": "outbox",
+    "replacement": "Some(Box::leak(Box::new(Default::default())))",
+    "span": {
+      "end": {
+        "column": 10,
+        "line": 227
+      },
+      "start": {
+        "column": 9,
+        "line": 224
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace <impl From<eventstore::Error> for Error>::from -> Self with Default::default()\n@@ -225,17 +225,17 @@\n             Self::Store(error) => Some(error),\n             Self::UnknownDelivery | Self::NotAllowed | Self::Corrupt => None,\n         }\n     }\n }\n \n impl From<eventstore::Error> for Error {\n     fn from(error: eventstore::Error) -> Self {\n-        Self::Store(error)\n+        Default::default() /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n /// The lease of `slot` when it belongs to `worker` and `now` is before its deadline.\n const fn valid_lease(slot: Slot, worker: u64, now: u64) -> Option<Lease> {\n     match slot.lease {\n         Some(lease) if lease.worker == worker && now < lease.deadline => Some(lease),\n         Some(_) | None => None,\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "<impl From<eventstore::Error> for Error>::from",
+      "return_type": "-> Self",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 234
+        },
+        "start": {
+          "column": 5,
+          "line": 232
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/outbox/src/lib.rs:233:9: replace <impl From<eventstore::Error> for Error>::from -> Self with Default::default()",
+    "package": "outbox",
+    "replacement": "Default::default()",
+    "span": {
+      "end": {
+        "column": 27,
+        "line": 233
+      },
+      "start": {
+        "column": 9,
+        "line": 233
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace valid_lease -> Option<Lease> with None\n@@ -231,20 +231,17 @@\n impl From<eventstore::Error> for Error {\n     fn from(error: eventstore::Error) -> Self {\n         Self::Store(error)\n     }\n }\n \n /// The lease of `slot` when it belongs to `worker` and `now` is before its deadline.\n const fn valid_lease(slot: Slot, worker: u64, now: u64) -> Option<Lease> {\n-    match slot.lease {\n-        Some(lease) if lease.worker == worker && now < lease.deadline => Some(lease),\n-        Some(_) | None => None,\n-    }\n+    None /* ~ changed by cargo-mutants ~ */\n }\n \n /// The events one command emits, each with the lease payload a claim needs.\n pub type Emitted = Vec<(Event, Option<Lease>)>;\n \n /// The next slot and the events to append for one accepted command.\n pub type Reduction = (Slot, Emitted);\n \n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "valid_lease",
+      "return_type": "-> Option<Lease>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 243
+        },
+        "start": {
+          "column": 1,
+          "line": 237
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/outbox/src/lib.rs:239:5: replace valid_lease -> Option<Lease> with None",
+    "package": "outbox",
+    "replacement": "None",
+    "span": {
+      "end": {
+        "column": 6,
+        "line": 242
+      },
+      "start": {
+        "column": 5,
+        "line": 239
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace valid_lease -> Option<Lease> with Some(Default::default())\n@@ -231,20 +231,17 @@\n impl From<eventstore::Error> for Error {\n     fn from(error: eventstore::Error) -> Self {\n         Self::Store(error)\n     }\n }\n \n /// The lease of `slot` when it belongs to `worker` and `now` is before its deadline.\n const fn valid_lease(slot: Slot, worker: u64, now: u64) -> Option<Lease> {\n-    match slot.lease {\n-        Some(lease) if lease.worker == worker && now < lease.deadline => Some(lease),\n-        Some(_) | None => None,\n-    }\n+    Some(Default::default()) /* ~ changed by cargo-mutants ~ */\n }\n \n /// The events one command emits, each with the lease payload a claim needs.\n pub type Emitted = Vec<(Event, Option<Lease>)>;\n \n /// The next slot and the events to append for one accepted command.\n pub type Reduction = (Slot, Emitted);\n \n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "valid_lease",
+      "return_type": "-> Option<Lease>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 243
+        },
+        "start": {
+          "column": 1,
+          "line": 237
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/outbox/src/lib.rs:239:5: replace valid_lease -> Option<Lease> with Some(Default::default())",
+    "package": "outbox",
+    "replacement": "Some(Default::default())",
+    "span": {
+      "end": {
+        "column": 6,
+        "line": 242
+      },
+      "start": {
+        "column": 5,
+        "line": 239
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace match guard lease.worker == worker && now < lease.deadline with true in valid_lease\n@@ -232,17 +232,17 @@\n     fn from(error: eventstore::Error) -> Self {\n         Self::Store(error)\n     }\n }\n \n /// The lease of `slot` when it belongs to `worker` and `now` is before its deadline.\n const fn valid_lease(slot: Slot, worker: u64, now: u64) -> Option<Lease> {\n     match slot.lease {\n-        Some(lease) if lease.worker == worker && now < lease.deadline => Some(lease),\n+        Some(lease) if true /* ~ changed by cargo-mutants ~ */ => Some(lease),\n         Some(_) | None => None,\n     }\n }\n \n /// The events one command emits, each with the lease payload a claim needs.\n pub type Emitted = Vec<(Event, Option<Lease>)>;\n \n /// The next slot and the events to append for one accepted command.\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "valid_lease",
+      "return_type": "-> Option<Lease>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 243
+        },
+        "start": {
+          "column": 1,
+          "line": 237
+        }
+      }
+    },
+    "genre": "MatchArmGuard",
+    "name": "crates/outbox/src/lib.rs:240:24: replace match guard lease.worker == worker && now < lease.deadline with true in valid_lease",
+    "package": "outbox",
+    "replacement": "true",
+    "span": {
+      "end": {
+        "column": 70,
+        "line": 240
+      },
+      "start": {
+        "column": 24,
+        "line": 240
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace match guard lease.worker == worker && now < lease.deadline with false in valid_lease\n@@ -232,17 +232,17 @@\n     fn from(error: eventstore::Error) -> Self {\n         Self::Store(error)\n     }\n }\n \n /// The lease of `slot` when it belongs to `worker` and `now` is before its deadline.\n const fn valid_lease(slot: Slot, worker: u64, now: u64) -> Option<Lease> {\n     match slot.lease {\n-        Some(lease) if lease.worker == worker && now < lease.deadline => Some(lease),\n+        Some(lease) if false /* ~ changed by cargo-mutants ~ */ => Some(lease),\n         Some(_) | None => None,\n     }\n }\n \n /// The events one command emits, each with the lease payload a claim needs.\n pub type Emitted = Vec<(Event, Option<Lease>)>;\n \n /// The next slot and the events to append for one accepted command.\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "valid_lease",
+      "return_type": "-> Option<Lease>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 243
+        },
+        "start": {
+          "column": 1,
+          "line": 237
+        }
+      }
+    },
+    "genre": "MatchArmGuard",
+    "name": "crates/outbox/src/lib.rs:240:24: replace match guard lease.worker == worker && now < lease.deadline with false in valid_lease",
+    "package": "outbox",
+    "replacement": "false",
+    "span": {
+      "end": {
+        "column": 70,
+        "line": 240
+      },
+      "start": {
+        "column": 24,
+        "line": 240
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace && with || in valid_lease\n@@ -232,17 +232,17 @@\n     fn from(error: eventstore::Error) -> Self {\n         Self::Store(error)\n     }\n }\n \n /// The lease of `slot` when it belongs to `worker` and `now` is before its deadline.\n const fn valid_lease(slot: Slot, worker: u64, now: u64) -> Option<Lease> {\n     match slot.lease {\n-        Some(lease) if lease.worker == worker && now < lease.deadline => Some(lease),\n+        Some(lease) if lease.worker == worker || /* ~ changed by cargo-mutants ~ */ now < lease.deadline => Some(lease),\n         Some(_) | None => None,\n     }\n }\n \n /// The events one command emits, each with the lease payload a claim needs.\n pub type Emitted = Vec<(Event, Option<Lease>)>;\n \n /// The next slot and the events to append for one accepted command.\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "valid_lease",
+      "return_type": "-> Option<Lease>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 243
+        },
+        "start": {
+          "column": 1,
+          "line": 237
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "crates/outbox/src/lib.rs:240:47: replace && with || in valid_lease",
+    "package": "outbox",
+    "replacement": "||",
+    "span": {
+      "end": {
+        "column": 49,
+        "line": 240
+      },
+      "start": {
+        "column": 47,
+        "line": 240
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace == with != in valid_lease\n@@ -232,17 +232,17 @@\n     fn from(error: eventstore::Error) -> Self {\n         Self::Store(error)\n     }\n }\n \n /// The lease of `slot` when it belongs to `worker` and `now` is before its deadline.\n const fn valid_lease(slot: Slot, worker: u64, now: u64) -> Option<Lease> {\n     match slot.lease {\n-        Some(lease) if lease.worker == worker && now < lease.deadline => Some(lease),\n+        Some(lease) if lease.worker != /* ~ changed by cargo-mutants ~ */ worker && now < lease.deadline => Some(lease),\n         Some(_) | None => None,\n     }\n }\n \n /// The events one command emits, each with the lease payload a claim needs.\n pub type Emitted = Vec<(Event, Option<Lease>)>;\n \n /// The next slot and the events to append for one accepted command.\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "valid_lease",
+      "return_type": "-> Option<Lease>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 243
+        },
+        "start": {
+          "column": 1,
+          "line": 237
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "crates/outbox/src/lib.rs:240:37: replace == with != in valid_lease",
+    "package": "outbox",
+    "replacement": "!=",
+    "span": {
+      "end": {
+        "column": 39,
+        "line": 240
+      },
+      "start": {
+        "column": 37,
+        "line": 240
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace < with == in valid_lease\n@@ -232,17 +232,17 @@\n     fn from(error: eventstore::Error) -> Self {\n         Self::Store(error)\n     }\n }\n \n /// The lease of `slot` when it belongs to `worker` and `now` is before its deadline.\n const fn valid_lease(slot: Slot, worker: u64, now: u64) -> Option<Lease> {\n     match slot.lease {\n-        Some(lease) if lease.worker == worker && now < lease.deadline => Some(lease),\n+        Some(lease) if lease.worker == worker && now == /* ~ changed by cargo-mutants ~ */ lease.deadline => Some(lease),\n         Some(_) | None => None,\n     }\n }\n \n /// The events one command emits, each with the lease payload a claim needs.\n pub type Emitted = Vec<(Event, Option<Lease>)>;\n \n /// The next slot and the events to append for one accepted command.\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "valid_lease",
+      "return_type": "-> Option<Lease>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 243
+        },
+        "start": {
+          "column": 1,
+          "line": 237
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "crates/outbox/src/lib.rs:240:54: replace < with == in valid_lease",
+    "package": "outbox",
+    "replacement": "==",
+    "span": {
+      "end": {
+        "column": 55,
+        "line": 240
+      },
+      "start": {
+        "column": 54,
+        "line": 240
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace < with > in valid_lease\n@@ -232,17 +232,17 @@\n     fn from(error: eventstore::Error) -> Self {\n         Self::Store(error)\n     }\n }\n \n /// The lease of `slot` when it belongs to `worker` and `now` is before its deadline.\n const fn valid_lease(slot: Slot, worker: u64, now: u64) -> Option<Lease> {\n     match slot.lease {\n-        Some(lease) if lease.worker == worker && now < lease.deadline => Some(lease),\n+        Some(lease) if lease.worker == worker && now > /* ~ changed by cargo-mutants ~ */ lease.deadline => Some(lease),\n         Some(_) | None => None,\n     }\n }\n \n /// The events one command emits, each with the lease payload a claim needs.\n pub type Emitted = Vec<(Event, Option<Lease>)>;\n \n /// The next slot and the events to append for one accepted command.\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "valid_lease",
+      "return_type": "-> Option<Lease>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 243
+        },
+        "start": {
+          "column": 1,
+          "line": 237
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "crates/outbox/src/lib.rs:240:54: replace < with > in valid_lease",
+    "package": "outbox",
+    "replacement": ">",
+    "span": {
+      "end": {
+        "column": 55,
+        "line": 240
+      },
+      "start": {
+        "column": 54,
+        "line": 240
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace < with <= in valid_lease\n@@ -232,17 +232,17 @@\n     fn from(error: eventstore::Error) -> Self {\n         Self::Store(error)\n     }\n }\n \n /// The lease of `slot` when it belongs to `worker` and `now` is before its deadline.\n const fn valid_lease(slot: Slot, worker: u64, now: u64) -> Option<Lease> {\n     match slot.lease {\n-        Some(lease) if lease.worker == worker && now < lease.deadline => Some(lease),\n+        Some(lease) if lease.worker == worker && now <= /* ~ changed by cargo-mutants ~ */ lease.deadline => Some(lease),\n         Some(_) | None => None,\n     }\n }\n \n /// The events one command emits, each with the lease payload a claim needs.\n pub type Emitted = Vec<(Event, Option<Lease>)>;\n \n /// The next slot and the events to append for one accepted command.\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "valid_lease",
+      "return_type": "-> Option<Lease>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 243
+        },
+        "start": {
+          "column": 1,
+          "line": 237
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "crates/outbox/src/lib.rs:240:54: replace < with <= in valid_lease",
+    "package": "outbox",
+    "replacement": "<=",
+    "span": {
+      "end": {
+        "column": 55,
+        "line": 240
+      },
+      "start": {
+        "column": 54,
+        "line": 240
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace decide -> Option<Reduction> with None\n@@ -251,95 +251,17 @@\n /// Reduce `command` against `slot`, returning the next slot and the events to append.\n ///\n /// `slot` is `None` when the delivery has no events yet, which is the only state where\n /// [`Command::Enqueue`] is allowed. Returns `None` when the command is not allowed, in\n /// which case nothing must be written. This function holds every lifecycle rule: the\n /// store layer and the model checker both call it.\n #[must_use]\n pub fn decide(slot: Option<Slot>, command: Command, policy: Policy) -> Option<Reduction> {\n-    if let Command::Enqueue = command {\n-        if slot.is_some() {\n-            return None;\n-        }\n-        return Some((Slot::new(), vec![(Event::Enqueue, None)]));\n-    }\n-\n-    let slot = slot?;\n-    match command {\n-        Command::Enqueue => None,\n-        Command::Claim { worker, now } => {\n-            let session = slot.session.apply(SessionEvent::Claim)?;\n-            let lease = Lease {\n-                worker,\n-                deadline: now + policy.ttl,\n-            };\n-            Some((\n-                Slot {\n-                    session,\n-                    lease: Some(lease),\n-                },\n-                vec![(Event::Claim, Some(lease))],\n-            ))\n-        }\n-        Command::Start { worker, now } => {\n-            let lease = valid_lease(slot, worker, now)?;\n-            let session = slot.session.apply(SessionEvent::Start)?;\n-            Some((\n-                Slot {\n-                    session,\n-                    lease: Some(lease),\n-                },\n-                vec![(Event::Start, None)],\n-            ))\n-        }\n-        Command::Succeed { worker, now } => {\n-            valid_lease(slot, worker, now)?;\n-            let session = slot.session.apply(SessionEvent::Succeed)?;\n-            Some((\n-                Slot {\n-                    session,\n-                    lease: None,\n-                },\n-                vec![(Event::Succeed, None)],\n-            ))\n-        }\n-        Command::Fail { worker, now } => {\n-            valid_lease(slot, worker, now)?;\n-            let session = slot.session.apply(SessionEvent::Fail)?;\n-            Some((\n-                Slot {\n-                    session,\n-                    lease: None,\n-                },\n-                vec![(Event::Fail, None)],\n-            ))\n-        }\n-        Command::Abandon { worker, now } => {\n-            valid_lease(slot, worker, now)?;\n-            expire(slot.session, policy)\n-        }\n-        Command::Reap { now } => {\n-            let lease = slot.lease?;\n-            if now < lease.deadline {\n-                return None;\n-            }\n-            expire(slot.session, policy)\n-        }\n-        Command::Cancel => {\n-            let session = slot.session.apply(SessionEvent::Cancel)?;\n-            Some((\n-                Slot {\n-                    session,\n-                    lease: None,\n-                },\n-                vec![(Event::Cancel, None)],\n-            ))\n-        }\n-    }\n+    None /* ~ changed by cargo-mutants ~ */\n }\n \n /// Expire a claimed or running session, then retry it or fail it for good.\n fn expire(session: Session, policy: Policy) -> Option<Reduction> {\n     let expired = session.apply(SessionEvent::Expire)?;\n     let (session, second) = if session.attempts() < policy.max_attempts {\n         (expired.apply(SessionEvent::Retry)?, Event::Retry)\n     } else {\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "decide",
+      "return_type": "-> Option<Reduction>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 338
+        },
+        "start": {
+          "column": 1,
+          "line": 251
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/outbox/src/lib.rs:259:5: replace decide -> Option<Reduction> with None",
+    "package": "outbox",
+    "replacement": "None",
+    "span": {
+      "end": {
+        "column": 6,
+        "line": 337
+      },
+      "start": {
+        "column": 5,
+        "line": 259
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace decide -> Option<Reduction> with Some(Default::default())\n@@ -251,95 +251,17 @@\n /// Reduce `command` against `slot`, returning the next slot and the events to append.\n ///\n /// `slot` is `None` when the delivery has no events yet, which is the only state where\n /// [`Command::Enqueue`] is allowed. Returns `None` when the command is not allowed, in\n /// which case nothing must be written. This function holds every lifecycle rule: the\n /// store layer and the model checker both call it.\n #[must_use]\n pub fn decide(slot: Option<Slot>, command: Command, policy: Policy) -> Option<Reduction> {\n-    if let Command::Enqueue = command {\n-        if slot.is_some() {\n-            return None;\n-        }\n-        return Some((Slot::new(), vec![(Event::Enqueue, None)]));\n-    }\n-\n-    let slot = slot?;\n-    match command {\n-        Command::Enqueue => None,\n-        Command::Claim { worker, now } => {\n-            let session = slot.session.apply(SessionEvent::Claim)?;\n-            let lease = Lease {\n-                worker,\n-                deadline: now + policy.ttl,\n-            };\n-            Some((\n-                Slot {\n-                    session,\n-                    lease: Some(lease),\n-                },\n-                vec![(Event::Claim, Some(lease))],\n-            ))\n-        }\n-        Command::Start { worker, now } => {\n-            let lease = valid_lease(slot, worker, now)?;\n-            let session = slot.session.apply(SessionEvent::Start)?;\n-            Some((\n-                Slot {\n-                    session,\n-                    lease: Some(lease),\n-                },\n-                vec![(Event::Start, None)],\n-            ))\n-        }\n-        Command::Succeed { worker, now } => {\n-            valid_lease(slot, worker, now)?;\n-            let session = slot.session.apply(SessionEvent::Succeed)?;\n-            Some((\n-                Slot {\n-                    session,\n-                    lease: None,\n-                },\n-                vec![(Event::Succeed, None)],\n-            ))\n-        }\n-        Command::Fail { worker, now } => {\n-            valid_lease(slot, worker, now)?;\n-            let session = slot.session.apply(SessionEvent::Fail)?;\n-            Some((\n-                Slot {\n-                    session,\n-                    lease: None,\n-                },\n-                vec![(Event::Fail, None)],\n-            ))\n-        }\n-        Command::Abandon { worker, now } => {\n-            valid_lease(slot, worker, now)?;\n-            expire(slot.session, policy)\n-        }\n-        Command::Reap { now } => {\n-            let lease = slot.lease?;\n-            if now < lease.deadline {\n-                return None;\n-            }\n-            expire(slot.session, policy)\n-        }\n-        Command::Cancel => {\n-            let session = slot.session.apply(SessionEvent::Cancel)?;\n-            Some((\n-                Slot {\n-                    session,\n-                    lease: None,\n-                },\n-                vec![(Event::Cancel, None)],\n-            ))\n-        }\n-    }\n+    Some(Default::default()) /* ~ changed by cargo-mutants ~ */\n }\n \n /// Expire a claimed or running session, then retry it or fail it for good.\n fn expire(session: Session, policy: Policy) -> Option<Reduction> {\n     let expired = session.apply(SessionEvent::Expire)?;\n     let (session, second) = if session.attempts() < policy.max_attempts {\n         (expired.apply(SessionEvent::Retry)?, Event::Retry)\n     } else {\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "decide",
+      "return_type": "-> Option<Reduction>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 338
+        },
+        "start": {
+          "column": 1,
+          "line": 251
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/outbox/src/lib.rs:259:5: replace decide -> Option<Reduction> with Some(Default::default())",
+    "package": "outbox",
+    "replacement": "Some(Default::default())",
+    "span": {
+      "end": {
+        "column": 6,
+        "line": 337
+      },
+      "start": {
+        "column": 5,
+        "line": 259
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace + with - in decide\n@@ -265,17 +265,17 @@\n \n     let slot = slot?;\n     match command {\n         Command::Enqueue => None,\n         Command::Claim { worker, now } => {\n             let session = slot.session.apply(SessionEvent::Claim)?;\n             let lease = Lease {\n                 worker,\n-                deadline: now + policy.ttl,\n+                deadline: now - /* ~ changed by cargo-mutants ~ */ policy.ttl,\n             };\n             Some((\n                 Slot {\n                     session,\n                     lease: Some(lease),\n                 },\n                 vec![(Event::Claim, Some(lease))],\n             ))\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "decide",
+      "return_type": "-> Option<Reduction>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 338
+        },
+        "start": {
+          "column": 1,
+          "line": 251
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "crates/outbox/src/lib.rs:273:31: replace + with - in decide",
+    "package": "outbox",
+    "replacement": "-",
+    "span": {
+      "end": {
+        "column": 32,
+        "line": 273
+      },
+      "start": {
+        "column": 31,
+        "line": 273
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace + with * in decide\n@@ -265,17 +265,17 @@\n \n     let slot = slot?;\n     match command {\n         Command::Enqueue => None,\n         Command::Claim { worker, now } => {\n             let session = slot.session.apply(SessionEvent::Claim)?;\n             let lease = Lease {\n                 worker,\n-                deadline: now + policy.ttl,\n+                deadline: now * /* ~ changed by cargo-mutants ~ */ policy.ttl,\n             };\n             Some((\n                 Slot {\n                     session,\n                     lease: Some(lease),\n                 },\n                 vec![(Event::Claim, Some(lease))],\n             ))\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "decide",
+      "return_type": "-> Option<Reduction>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 338
+        },
+        "start": {
+          "column": 1,
+          "line": 251
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "crates/outbox/src/lib.rs:273:31: replace + with * in decide",
+    "package": "outbox",
+    "replacement": "*",
+    "span": {
+      "end": {
+        "column": 32,
+        "line": 273
+      },
+      "start": {
+        "column": 31,
+        "line": 273
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace < with == in decide\n@@ -314,17 +314,17 @@\n             ))\n         }\n         Command::Abandon { worker, now } => {\n             valid_lease(slot, worker, now)?;\n             expire(slot.session, policy)\n         }\n         Command::Reap { now } => {\n             let lease = slot.lease?;\n-            if now < lease.deadline {\n+            if now == /* ~ changed by cargo-mutants ~ */ lease.deadline {\n                 return None;\n             }\n             expire(slot.session, policy)\n         }\n         Command::Cancel => {\n             let session = slot.session.apply(SessionEvent::Cancel)?;\n             Some((\n                 Slot {\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "decide",
+      "return_type": "-> Option<Reduction>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 338
+        },
+        "start": {
+          "column": 1,
+          "line": 251
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "crates/outbox/src/lib.rs:322:20: replace < with == in decide",
+    "package": "outbox",
+    "replacement": "==",
+    "span": {
+      "end": {
+        "column": 21,
+        "line": 322
+      },
+      "start": {
+        "column": 20,
+        "line": 322
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace < with > in decide\n@@ -314,17 +314,17 @@\n             ))\n         }\n         Command::Abandon { worker, now } => {\n             valid_lease(slot, worker, now)?;\n             expire(slot.session, policy)\n         }\n         Command::Reap { now } => {\n             let lease = slot.lease?;\n-            if now < lease.deadline {\n+            if now > /* ~ changed by cargo-mutants ~ */ lease.deadline {\n                 return None;\n             }\n             expire(slot.session, policy)\n         }\n         Command::Cancel => {\n             let session = slot.session.apply(SessionEvent::Cancel)?;\n             Some((\n                 Slot {\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "decide",
+      "return_type": "-> Option<Reduction>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 338
+        },
+        "start": {
+          "column": 1,
+          "line": 251
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "crates/outbox/src/lib.rs:322:20: replace < with > in decide",
+    "package": "outbox",
+    "replacement": ">",
+    "span": {
+      "end": {
+        "column": 21,
+        "line": 322
+      },
+      "start": {
+        "column": 20,
+        "line": 322
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace < with <= in decide\n@@ -314,17 +314,17 @@\n             ))\n         }\n         Command::Abandon { worker, now } => {\n             valid_lease(slot, worker, now)?;\n             expire(slot.session, policy)\n         }\n         Command::Reap { now } => {\n             let lease = slot.lease?;\n-            if now < lease.deadline {\n+            if now <= /* ~ changed by cargo-mutants ~ */ lease.deadline {\n                 return None;\n             }\n             expire(slot.session, policy)\n         }\n         Command::Cancel => {\n             let session = slot.session.apply(SessionEvent::Cancel)?;\n             Some((\n                 Slot {\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "decide",
+      "return_type": "-> Option<Reduction>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 338
+        },
+        "start": {
+          "column": 1,
+          "line": 251
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "crates/outbox/src/lib.rs:322:20: replace < with <= in decide",
+    "package": "outbox",
+    "replacement": "<=",
+    "span": {
+      "end": {
+        "column": 21,
+        "line": 322
+      },
+      "start": {
+        "column": 20,
+        "line": 322
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace expire -> Option<Reduction> with None\n@@ -334,29 +334,17 @@\n                 vec![(Event::Cancel, None)],\n             ))\n         }\n     }\n }\n \n /// Expire a claimed or running session, then retry it or fail it for good.\n fn expire(session: Session, policy: Policy) -> Option<Reduction> {\n-    let expired = session.apply(SessionEvent::Expire)?;\n-    let (session, second) = if session.attempts() < policy.max_attempts {\n-        (expired.apply(SessionEvent::Retry)?, Event::Retry)\n-    } else {\n-        (expired.apply(SessionEvent::Fail)?, Event::Fail)\n-    };\n-    Some((\n-        Slot {\n-            session,\n-            lease: None,\n-        },\n-        vec![(Event::Expire, None), (second, None)],\n-    ))\n+    None /* ~ changed by cargo-mutants ~ */\n }\n \n /// The event name written for `event`.\n const fn kind(event: Event) -> &'static str {\n     match event {\n         Event::Enqueue => \"enqueue\",\n         Event::Claim => \"claim\",\n         Event::Start => \"start\",\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "expire",
+      "return_type": "-> Option<Reduction>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 355
+        },
+        "start": {
+          "column": 1,
+          "line": 340
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/outbox/src/lib.rs:342:5: replace expire -> Option<Reduction> with None",
+    "package": "outbox",
+    "replacement": "None",
+    "span": {
+      "end": {
+        "column": 7,
+        "line": 354
+      },
+      "start": {
+        "column": 5,
+        "line": 342
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace expire -> Option<Reduction> with Some(Default::default())\n@@ -334,29 +334,17 @@\n                 vec![(Event::Cancel, None)],\n             ))\n         }\n     }\n }\n \n /// Expire a claimed or running session, then retry it or fail it for good.\n fn expire(session: Session, policy: Policy) -> Option<Reduction> {\n-    let expired = session.apply(SessionEvent::Expire)?;\n-    let (session, second) = if session.attempts() < policy.max_attempts {\n-        (expired.apply(SessionEvent::Retry)?, Event::Retry)\n-    } else {\n-        (expired.apply(SessionEvent::Fail)?, Event::Fail)\n-    };\n-    Some((\n-        Slot {\n-            session,\n-            lease: None,\n-        },\n-        vec![(Event::Expire, None), (second, None)],\n-    ))\n+    Some(Default::default()) /* ~ changed by cargo-mutants ~ */\n }\n \n /// The event name written for `event`.\n const fn kind(event: Event) -> &'static str {\n     match event {\n         Event::Enqueue => \"enqueue\",\n         Event::Claim => \"claim\",\n         Event::Start => \"start\",\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "expire",
+      "return_type": "-> Option<Reduction>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 355
+        },
+        "start": {
+          "column": 1,
+          "line": 340
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/outbox/src/lib.rs:342:5: replace expire -> Option<Reduction> with Some(Default::default())",
+    "package": "outbox",
+    "replacement": "Some(Default::default())",
+    "span": {
+      "end": {
+        "column": 7,
+        "line": 354
+      },
+      "start": {
+        "column": 5,
+        "line": 342
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace < with == in expire\n@@ -335,17 +335,17 @@\n             ))\n         }\n     }\n }\n \n /// Expire a claimed or running session, then retry it or fail it for good.\n fn expire(session: Session, policy: Policy) -> Option<Reduction> {\n     let expired = session.apply(SessionEvent::Expire)?;\n-    let (session, second) = if session.attempts() < policy.max_attempts {\n+    let (session, second) = if session.attempts() == /* ~ changed by cargo-mutants ~ */ policy.max_attempts {\n         (expired.apply(SessionEvent::Retry)?, Event::Retry)\n     } else {\n         (expired.apply(SessionEvent::Fail)?, Event::Fail)\n     };\n     Some((\n         Slot {\n             session,\n             lease: None,\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "expire",
+      "return_type": "-> Option<Reduction>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 355
+        },
+        "start": {
+          "column": 1,
+          "line": 340
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "crates/outbox/src/lib.rs:343:51: replace < with == in expire",
+    "package": "outbox",
+    "replacement": "==",
+    "span": {
+      "end": {
+        "column": 52,
+        "line": 343
+      },
+      "start": {
+        "column": 51,
+        "line": 343
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace < with > in expire\n@@ -335,17 +335,17 @@\n             ))\n         }\n     }\n }\n \n /// Expire a claimed or running session, then retry it or fail it for good.\n fn expire(session: Session, policy: Policy) -> Option<Reduction> {\n     let expired = session.apply(SessionEvent::Expire)?;\n-    let (session, second) = if session.attempts() < policy.max_attempts {\n+    let (session, second) = if session.attempts() > /* ~ changed by cargo-mutants ~ */ policy.max_attempts {\n         (expired.apply(SessionEvent::Retry)?, Event::Retry)\n     } else {\n         (expired.apply(SessionEvent::Fail)?, Event::Fail)\n     };\n     Some((\n         Slot {\n             session,\n             lease: None,\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "expire",
+      "return_type": "-> Option<Reduction>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 355
+        },
+        "start": {
+          "column": 1,
+          "line": 340
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "crates/outbox/src/lib.rs:343:51: replace < with > in expire",
+    "package": "outbox",
+    "replacement": ">",
+    "span": {
+      "end": {
+        "column": 52,
+        "line": 343
+      },
+      "start": {
+        "column": 51,
+        "line": 343
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace < with <= in expire\n@@ -335,17 +335,17 @@\n             ))\n         }\n     }\n }\n \n /// Expire a claimed or running session, then retry it or fail it for good.\n fn expire(session: Session, policy: Policy) -> Option<Reduction> {\n     let expired = session.apply(SessionEvent::Expire)?;\n-    let (session, second) = if session.attempts() < policy.max_attempts {\n+    let (session, second) = if session.attempts() <= /* ~ changed by cargo-mutants ~ */ policy.max_attempts {\n         (expired.apply(SessionEvent::Retry)?, Event::Retry)\n     } else {\n         (expired.apply(SessionEvent::Fail)?, Event::Fail)\n     };\n     Some((\n         Slot {\n             session,\n             lease: None,\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "expire",
+      "return_type": "-> Option<Reduction>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 355
+        },
+        "start": {
+          "column": 1,
+          "line": 340
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "crates/outbox/src/lib.rs:343:51: replace < with <= in expire",
+    "package": "outbox",
+    "replacement": "<=",
+    "span": {
+      "end": {
+        "column": 52,
+        "line": 343
+      },
+      "start": {
+        "column": 51,
+        "line": 343
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace kind -> &'static str with \"\"\n@@ -351,26 +351,17 @@\n             lease: None,\n         },\n         vec![(Event::Expire, None), (second, None)],\n     ))\n }\n \n /// The event name written for `event`.\n const fn kind(event: Event) -> &'static str {\n-    match event {\n-        Event::Enqueue => \"enqueue\",\n-        Event::Claim => \"claim\",\n-        Event::Start => \"start\",\n-        Event::Expire => \"expire\",\n-        Event::Retry => \"retry\",\n-        Event::Succeed => \"succeed\",\n-        Event::Fail => \"fail\",\n-        Event::Cancel => \"cancel\",\n-    }\n+    \"\" /* ~ changed by cargo-mutants ~ */\n }\n \n /// The event read back for `kind`.\n fn parse_kind(kind: &str) -> Result<Event, Error> {\n     match kind {\n         \"enqueue\" => Ok(Event::Enqueue),\n         \"claim\" => Ok(Event::Claim),\n         \"start\" => Ok(Event::Start),\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "kind",
+      "return_type": "-> &'static str",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 369
+        },
+        "start": {
+          "column": 1,
+          "line": 357
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/outbox/src/lib.rs:359:5: replace kind -> &'static str with \"\"",
+    "package": "outbox",
+    "replacement": "\"\"",
+    "span": {
+      "end": {
+        "column": 6,
+        "line": 368
+      },
+      "start": {
+        "column": 5,
+        "line": 359
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace kind -> &'static str with \"xyzzy\"\n@@ -351,26 +351,17 @@\n             lease: None,\n         },\n         vec![(Event::Expire, None), (second, None)],\n     ))\n }\n \n /// The event name written for `event`.\n const fn kind(event: Event) -> &'static str {\n-    match event {\n-        Event::Enqueue => \"enqueue\",\n-        Event::Claim => \"claim\",\n-        Event::Start => \"start\",\n-        Event::Expire => \"expire\",\n-        Event::Retry => \"retry\",\n-        Event::Succeed => \"succeed\",\n-        Event::Fail => \"fail\",\n-        Event::Cancel => \"cancel\",\n-    }\n+    \"xyzzy\" /* ~ changed by cargo-mutants ~ */\n }\n \n /// The event read back for `kind`.\n fn parse_kind(kind: &str) -> Result<Event, Error> {\n     match kind {\n         \"enqueue\" => Ok(Event::Enqueue),\n         \"claim\" => Ok(Event::Claim),\n         \"start\" => Ok(Event::Start),\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "kind",
+      "return_type": "-> &'static str",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 369
+        },
+        "start": {
+          "column": 1,
+          "line": 357
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/outbox/src/lib.rs:359:5: replace kind -> &'static str with \"xyzzy\"",
+    "package": "outbox",
+    "replacement": "\"xyzzy\"",
+    "span": {
+      "end": {
+        "column": 6,
+        "line": 368
+      },
+      "start": {
+        "column": 5,
+        "line": 359
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace parse_kind -> Result<Event, Error> with Ok(Default::default())\n@@ -365,27 +365,17 @@\n         Event::Succeed => \"succeed\",\n         Event::Fail => \"fail\",\n         Event::Cancel => \"cancel\",\n     }\n }\n \n /// The event read back for `kind`.\n fn parse_kind(kind: &str) -> Result<Event, Error> {\n-    match kind {\n-        \"enqueue\" => Ok(Event::Enqueue),\n-        \"claim\" => Ok(Event::Claim),\n-        \"start\" => Ok(Event::Start),\n-        \"expire\" => Ok(Event::Expire),\n-        \"retry\" => Ok(Event::Retry),\n-        \"succeed\" => Ok(Event::Succeed),\n-        \"fail\" => Ok(Event::Fail),\n-        \"cancel\" => Ok(Event::Cancel),\n-        _ => Err(Error::Corrupt),\n-    }\n+    Ok(Default::default()) /* ~ changed by cargo-mutants ~ */\n }\n \n /// The payload written for `event`: a claim carries its lease, everything else is empty.\n fn payload(event: Event, lease: Option<Lease>) -> String {\n     match (event, lease) {\n         (Event::Claim, Some(lease)) => format!(\"{} {}\", lease.worker, lease.deadline),\n         _ => String::new(),\n     }\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "parse_kind",
+      "return_type": "-> Result<Event, Error>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 384
+        },
+        "start": {
+          "column": 1,
+          "line": 371
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/outbox/src/lib.rs:373:5: replace parse_kind -> Result<Event, Error> with Ok(Default::default())",
+    "package": "outbox",
+    "replacement": "Ok(Default::default())",
+    "span": {
+      "end": {
+        "column": 6,
+        "line": 383
+      },
+      "start": {
+        "column": 5,
+        "line": 373
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ delete match arm \"enqueue\" in parse_kind\n@@ -366,17 +366,17 @@\n         Event::Fail => \"fail\",\n         Event::Cancel => \"cancel\",\n     }\n }\n \n /// The event read back for `kind`.\n fn parse_kind(kind: &str) -> Result<Event, Error> {\n     match kind {\n-        \"enqueue\" => Ok(Event::Enqueue),\n+         /* ~ changed by cargo-mutants ~ */\n         \"claim\" => Ok(Event::Claim),\n         \"start\" => Ok(Event::Start),\n         \"expire\" => Ok(Event::Expire),\n         \"retry\" => Ok(Event::Retry),\n         \"succeed\" => Ok(Event::Succeed),\n         \"fail\" => Ok(Event::Fail),\n         \"cancel\" => Ok(Event::Cancel),\n         _ => Err(Error::Corrupt),\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "parse_kind",
+      "return_type": "-> Result<Event, Error>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 384
+        },
+        "start": {
+          "column": 1,
+          "line": 371
+        }
+      }
+    },
+    "genre": "MatchArm",
+    "name": "crates/outbox/src/lib.rs:374:9: delete match arm \"enqueue\" in parse_kind",
+    "package": "outbox",
+    "replacement": "",
+    "span": {
+      "end": {
+        "column": 41,
+        "line": 374
+      },
+      "start": {
+        "column": 9,
+        "line": 374
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ delete match arm \"claim\" in parse_kind\n@@ -367,17 +367,17 @@\n         Event::Cancel => \"cancel\",\n     }\n }\n \n /// The event read back for `kind`.\n fn parse_kind(kind: &str) -> Result<Event, Error> {\n     match kind {\n         \"enqueue\" => Ok(Event::Enqueue),\n-        \"claim\" => Ok(Event::Claim),\n+         /* ~ changed by cargo-mutants ~ */\n         \"start\" => Ok(Event::Start),\n         \"expire\" => Ok(Event::Expire),\n         \"retry\" => Ok(Event::Retry),\n         \"succeed\" => Ok(Event::Succeed),\n         \"fail\" => Ok(Event::Fail),\n         \"cancel\" => Ok(Event::Cancel),\n         _ => Err(Error::Corrupt),\n     }\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "parse_kind",
+      "return_type": "-> Result<Event, Error>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 384
+        },
+        "start": {
+          "column": 1,
+          "line": 371
+        }
+      }
+    },
+    "genre": "MatchArm",
+    "name": "crates/outbox/src/lib.rs:375:9: delete match arm \"claim\" in parse_kind",
+    "package": "outbox",
+    "replacement": "",
+    "span": {
+      "end": {
+        "column": 37,
+        "line": 375
+      },
+      "start": {
+        "column": 9,
+        "line": 375
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ delete match arm \"start\" in parse_kind\n@@ -368,17 +368,17 @@\n     }\n }\n \n /// The event read back for `kind`.\n fn parse_kind(kind: &str) -> Result<Event, Error> {\n     match kind {\n         \"enqueue\" => Ok(Event::Enqueue),\n         \"claim\" => Ok(Event::Claim),\n-        \"start\" => Ok(Event::Start),\n+         /* ~ changed by cargo-mutants ~ */\n         \"expire\" => Ok(Event::Expire),\n         \"retry\" => Ok(Event::Retry),\n         \"succeed\" => Ok(Event::Succeed),\n         \"fail\" => Ok(Event::Fail),\n         \"cancel\" => Ok(Event::Cancel),\n         _ => Err(Error::Corrupt),\n     }\n }\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "parse_kind",
+      "return_type": "-> Result<Event, Error>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 384
+        },
+        "start": {
+          "column": 1,
+          "line": 371
+        }
+      }
+    },
+    "genre": "MatchArm",
+    "name": "crates/outbox/src/lib.rs:376:9: delete match arm \"start\" in parse_kind",
+    "package": "outbox",
+    "replacement": "",
+    "span": {
+      "end": {
+        "column": 37,
+        "line": 376
+      },
+      "start": {
+        "column": 9,
+        "line": 376
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ delete match arm \"expire\" in parse_kind\n@@ -369,17 +369,17 @@\n }\n \n /// The event read back for `kind`.\n fn parse_kind(kind: &str) -> Result<Event, Error> {\n     match kind {\n         \"enqueue\" => Ok(Event::Enqueue),\n         \"claim\" => Ok(Event::Claim),\n         \"start\" => Ok(Event::Start),\n-        \"expire\" => Ok(Event::Expire),\n+         /* ~ changed by cargo-mutants ~ */\n         \"retry\" => Ok(Event::Retry),\n         \"succeed\" => Ok(Event::Succeed),\n         \"fail\" => Ok(Event::Fail),\n         \"cancel\" => Ok(Event::Cancel),\n         _ => Err(Error::Corrupt),\n     }\n }\n \n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "parse_kind",
+      "return_type": "-> Result<Event, Error>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 384
+        },
+        "start": {
+          "column": 1,
+          "line": 371
+        }
+      }
+    },
+    "genre": "MatchArm",
+    "name": "crates/outbox/src/lib.rs:377:9: delete match arm \"expire\" in parse_kind",
+    "package": "outbox",
+    "replacement": "",
+    "span": {
+      "end": {
+        "column": 39,
+        "line": 377
+      },
+      "start": {
+        "column": 9,
+        "line": 377
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ delete match arm \"retry\" in parse_kind\n@@ -370,17 +370,17 @@\n \n /// The event read back for `kind`.\n fn parse_kind(kind: &str) -> Result<Event, Error> {\n     match kind {\n         \"enqueue\" => Ok(Event::Enqueue),\n         \"claim\" => Ok(Event::Claim),\n         \"start\" => Ok(Event::Start),\n         \"expire\" => Ok(Event::Expire),\n-        \"retry\" => Ok(Event::Retry),\n+         /* ~ changed by cargo-mutants ~ */\n         \"succeed\" => Ok(Event::Succeed),\n         \"fail\" => Ok(Event::Fail),\n         \"cancel\" => Ok(Event::Cancel),\n         _ => Err(Error::Corrupt),\n     }\n }\n \n /// The payload written for `event`: a claim carries its lease, everything else is empty.\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "parse_kind",
+      "return_type": "-> Result<Event, Error>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 384
+        },
+        "start": {
+          "column": 1,
+          "line": 371
+        }
+      }
+    },
+    "genre": "MatchArm",
+    "name": "crates/outbox/src/lib.rs:378:9: delete match arm \"retry\" in parse_kind",
+    "package": "outbox",
+    "replacement": "",
+    "span": {
+      "end": {
+        "column": 37,
+        "line": 378
+      },
+      "start": {
+        "column": 9,
+        "line": 378
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ delete match arm \"succeed\" in parse_kind\n@@ -371,17 +371,17 @@\n /// The event read back for `kind`.\n fn parse_kind(kind: &str) -> Result<Event, Error> {\n     match kind {\n         \"enqueue\" => Ok(Event::Enqueue),\n         \"claim\" => Ok(Event::Claim),\n         \"start\" => Ok(Event::Start),\n         \"expire\" => Ok(Event::Expire),\n         \"retry\" => Ok(Event::Retry),\n-        \"succeed\" => Ok(Event::Succeed),\n+         /* ~ changed by cargo-mutants ~ */\n         \"fail\" => Ok(Event::Fail),\n         \"cancel\" => Ok(Event::Cancel),\n         _ => Err(Error::Corrupt),\n     }\n }\n \n /// The payload written for `event`: a claim carries its lease, everything else is empty.\n fn payload(event: Event, lease: Option<Lease>) -> String {\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "parse_kind",
+      "return_type": "-> Result<Event, Error>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 384
+        },
+        "start": {
+          "column": 1,
+          "line": 371
+        }
+      }
+    },
+    "genre": "MatchArm",
+    "name": "crates/outbox/src/lib.rs:379:9: delete match arm \"succeed\" in parse_kind",
+    "package": "outbox",
+    "replacement": "",
+    "span": {
+      "end": {
+        "column": 41,
+        "line": 379
+      },
+      "start": {
+        "column": 9,
+        "line": 379
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ delete match arm \"fail\" in parse_kind\n@@ -372,17 +372,17 @@\n fn parse_kind(kind: &str) -> Result<Event, Error> {\n     match kind {\n         \"enqueue\" => Ok(Event::Enqueue),\n         \"claim\" => Ok(Event::Claim),\n         \"start\" => Ok(Event::Start),\n         \"expire\" => Ok(Event::Expire),\n         \"retry\" => Ok(Event::Retry),\n         \"succeed\" => Ok(Event::Succeed),\n-        \"fail\" => Ok(Event::Fail),\n+         /* ~ changed by cargo-mutants ~ */\n         \"cancel\" => Ok(Event::Cancel),\n         _ => Err(Error::Corrupt),\n     }\n }\n \n /// The payload written for `event`: a claim carries its lease, everything else is empty.\n fn payload(event: Event, lease: Option<Lease>) -> String {\n     match (event, lease) {\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "parse_kind",
+      "return_type": "-> Result<Event, Error>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 384
+        },
+        "start": {
+          "column": 1,
+          "line": 371
+        }
+      }
+    },
+    "genre": "MatchArm",
+    "name": "crates/outbox/src/lib.rs:380:9: delete match arm \"fail\" in parse_kind",
+    "package": "outbox",
+    "replacement": "",
+    "span": {
+      "end": {
+        "column": 35,
+        "line": 380
+      },
+      "start": {
+        "column": 9,
+        "line": 380
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ delete match arm \"cancel\" in parse_kind\n@@ -373,17 +373,17 @@\n     match kind {\n         \"enqueue\" => Ok(Event::Enqueue),\n         \"claim\" => Ok(Event::Claim),\n         \"start\" => Ok(Event::Start),\n         \"expire\" => Ok(Event::Expire),\n         \"retry\" => Ok(Event::Retry),\n         \"succeed\" => Ok(Event::Succeed),\n         \"fail\" => Ok(Event::Fail),\n-        \"cancel\" => Ok(Event::Cancel),\n+         /* ~ changed by cargo-mutants ~ */\n         _ => Err(Error::Corrupt),\n     }\n }\n \n /// The payload written for `event`: a claim carries its lease, everything else is empty.\n fn payload(event: Event, lease: Option<Lease>) -> String {\n     match (event, lease) {\n         (Event::Claim, Some(lease)) => format!(\"{} {}\", lease.worker, lease.deadline),\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "parse_kind",
+      "return_type": "-> Result<Event, Error>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 384
+        },
+        "start": {
+          "column": 1,
+          "line": 371
+        }
+      }
+    },
+    "genre": "MatchArm",
+    "name": "crates/outbox/src/lib.rs:381:9: delete match arm \"cancel\" in parse_kind",
+    "package": "outbox",
+    "replacement": "",
+    "span": {
+      "end": {
+        "column": 39,
+        "line": 381
+      },
+      "start": {
+        "column": 9,
+        "line": 381
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace payload -> String with String::new()\n@@ -380,20 +380,17 @@\n         \"fail\" => Ok(Event::Fail),\n         \"cancel\" => Ok(Event::Cancel),\n         _ => Err(Error::Corrupt),\n     }\n }\n \n /// The payload written for `event`: a claim carries its lease, everything else is empty.\n fn payload(event: Event, lease: Option<Lease>) -> String {\n-    match (event, lease) {\n-        (Event::Claim, Some(lease)) => format!(\"{} {}\", lease.worker, lease.deadline),\n-        _ => String::new(),\n-    }\n+    String::new() /* ~ changed by cargo-mutants ~ */\n }\n \n /// Parse the `<worker> <deadline>` payload of a claim.\n fn parse_lease(payload: &str) -> Result<Lease, Error> {\n     let (worker, deadline) = payload.split_once(' ').ok_or(Error::Corrupt)?;\n     Ok(Lease {\n         worker: worker.parse().map_err(|_| Error::Corrupt)?,\n         deadline: deadline.parse().map_err(|_| Error::Corrupt)?,\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "payload",
+      "return_type": "-> String",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 392
+        },
+        "start": {
+          "column": 1,
+          "line": 386
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/outbox/src/lib.rs:388:5: replace payload -> String with String::new()",
+    "package": "outbox",
+    "replacement": "String::new()",
+    "span": {
+      "end": {
+        "column": 6,
+        "line": 391
+      },
+      "start": {
+        "column": 5,
+        "line": 388
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace payload -> String with \"xyzzy\".into()\n@@ -380,20 +380,17 @@\n         \"fail\" => Ok(Event::Fail),\n         \"cancel\" => Ok(Event::Cancel),\n         _ => Err(Error::Corrupt),\n     }\n }\n \n /// The payload written for `event`: a claim carries its lease, everything else is empty.\n fn payload(event: Event, lease: Option<Lease>) -> String {\n-    match (event, lease) {\n-        (Event::Claim, Some(lease)) => format!(\"{} {}\", lease.worker, lease.deadline),\n-        _ => String::new(),\n-    }\n+    \"xyzzy\".into() /* ~ changed by cargo-mutants ~ */\n }\n \n /// Parse the `<worker> <deadline>` payload of a claim.\n fn parse_lease(payload: &str) -> Result<Lease, Error> {\n     let (worker, deadline) = payload.split_once(' ').ok_or(Error::Corrupt)?;\n     Ok(Lease {\n         worker: worker.parse().map_err(|_| Error::Corrupt)?,\n         deadline: deadline.parse().map_err(|_| Error::Corrupt)?,\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "payload",
+      "return_type": "-> String",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 392
+        },
+        "start": {
+          "column": 1,
+          "line": 386
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/outbox/src/lib.rs:388:5: replace payload -> String with \"xyzzy\".into()",
+    "package": "outbox",
+    "replacement": "\"xyzzy\".into()",
+    "span": {
+      "end": {
+        "column": 6,
+        "line": 391
+      },
+      "start": {
+        "column": 5,
+        "line": 388
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ delete match arm (Event::Claim, Some(lease)) in payload\n@@ -381,17 +381,17 @@\n         \"cancel\" => Ok(Event::Cancel),\n         _ => Err(Error::Corrupt),\n     }\n }\n \n /// The payload written for `event`: a claim carries its lease, everything else is empty.\n fn payload(event: Event, lease: Option<Lease>) -> String {\n     match (event, lease) {\n-        (Event::Claim, Some(lease)) => format!(\"{} {}\", lease.worker, lease.deadline),\n+         /* ~ changed by cargo-mutants ~ */\n         _ => String::new(),\n     }\n }\n \n /// Parse the `<worker> <deadline>` payload of a claim.\n fn parse_lease(payload: &str) -> Result<Lease, Error> {\n     let (worker, deadline) = payload.split_once(' ').ok_or(Error::Corrupt)?;\n     Ok(Lease {\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "payload",
+      "return_type": "-> String",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 392
+        },
+        "start": {
+          "column": 1,
+          "line": 386
+        }
+      }
+    },
+    "genre": "MatchArm",
+    "name": "crates/outbox/src/lib.rs:389:9: delete match arm (Event::Claim, Some(lease)) in payload",
+    "package": "outbox",
+    "replacement": "",
+    "span": {
+      "end": {
+        "column": 87,
+        "line": 389
+      },
+      "start": {
+        "column": 9,
+        "line": 389
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace parse_lease -> Result<Lease, Error> with Ok(Default::default())\n@@ -388,21 +388,17 @@\n     match (event, lease) {\n         (Event::Claim, Some(lease)) => format!(\"{} {}\", lease.worker, lease.deadline),\n         _ => String::new(),\n     }\n }\n \n /// Parse the `<worker> <deadline>` payload of a claim.\n fn parse_lease(payload: &str) -> Result<Lease, Error> {\n-    let (worker, deadline) = payload.split_once(' ').ok_or(Error::Corrupt)?;\n-    Ok(Lease {\n-        worker: worker.parse().map_err(|_| Error::Corrupt)?,\n-        deadline: deadline.parse().map_err(|_| Error::Corrupt)?,\n-    })\n+    Ok(Default::default()) /* ~ changed by cargo-mutants ~ */\n }\n \n /// One stored event as a fresh event for the store.\n fn encode(event: Event, lease: Option<Lease>) -> NewEvent {\n     NewEvent {\n         kind: kind(event).to_owned(),\n         payload: payload(event, lease),\n     }\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "parse_lease",
+      "return_type": "-> Result<Lease, Error>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 401
+        },
+        "start": {
+          "column": 1,
+          "line": 394
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/outbox/src/lib.rs:396:5: replace parse_lease -> Result<Lease, Error> with Ok(Default::default())",
+    "package": "outbox",
+    "replacement": "Ok(Default::default())",
+    "span": {
+      "end": {
+        "column": 7,
+        "line": 400
+      },
+      "start": {
+        "column": 5,
+        "line": 396
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace encode -> NewEvent with Default::default()\n@@ -397,20 +397,17 @@\n     Ok(Lease {\n         worker: worker.parse().map_err(|_| Error::Corrupt)?,\n         deadline: deadline.parse().map_err(|_| Error::Corrupt)?,\n     })\n }\n \n /// One stored event as a fresh event for the store.\n fn encode(event: Event, lease: Option<Lease>) -> NewEvent {\n-    NewEvent {\n-        kind: kind(event).to_owned(),\n-        payload: payload(event, lease),\n-    }\n+    Default::default() /* ~ changed by cargo-mutants ~ */\n }\n \n /// Fold the stored events of one delivery into a [`Slot`].\n fn fold(events: &[StoredEvent]) -> Result<Slot, Error> {\n     let mut state: Option<Slot> = None;\n     for stored in events {\n         let event = parse_kind(&stored.kind)?;\n         if let Event::Enqueue = event {\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "encode",
+      "return_type": "-> NewEvent",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 409
+        },
+        "start": {
+          "column": 1,
+          "line": 403
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/outbox/src/lib.rs:405:5: replace encode -> NewEvent with Default::default()",
+    "package": "outbox",
+    "replacement": "Default::default()",
+    "span": {
+      "end": {
+        "column": 6,
+        "line": 408
+      },
+      "start": {
+        "column": 5,
+        "line": 405
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace fold -> Result<Slot, Error> with Ok(Default::default())\n@@ -405,42 +405,17 @@\n     NewEvent {\n         kind: kind(event).to_owned(),\n         payload: payload(event, lease),\n     }\n }\n \n /// Fold the stored events of one delivery into a [`Slot`].\n fn fold(events: &[StoredEvent]) -> Result<Slot, Error> {\n-    let mut state: Option<Slot> = None;\n-    for stored in events {\n-        let event = parse_kind(&stored.kind)?;\n-        if let Event::Enqueue = event {\n-            if state.is_some() {\n-                return Err(Error::Corrupt);\n-            }\n-            state = Some(Slot::new());\n-            continue;\n-        }\n-        let current = state.ok_or(Error::Corrupt)?;\n-        let session_event = event.session().ok_or(Error::Corrupt)?;\n-        let session = current.session.apply(session_event).ok_or(Error::Corrupt)?;\n-        let lease = match event {\n-            Event::Claim => Some(parse_lease(&stored.payload)?),\n-            Event::Start => current.lease,\n-            Event::Enqueue\n-            | Event::Expire\n-            | Event::Retry\n-            | Event::Succeed\n-            | Event::Fail\n-            | Event::Cancel => None,\n-        };\n-        state = Some(Slot { session, lease });\n-    }\n-    state.ok_or(Error::UnknownDelivery)\n+    Ok(Default::default()) /* ~ changed by cargo-mutants ~ */\n }\n \n /// The stream that holds one delivery.\n fn stream_name(delivery: u64) -> String {\n     format!(\"{STREAM_PREFIX}{delivery}\")\n }\n \n /// A leased outbox backed by an [`eventstore::Store`].\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "fold",
+      "return_type": "-> Result<Slot, Error>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 439
+        },
+        "start": {
+          "column": 1,
+          "line": 411
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/outbox/src/lib.rs:413:5: replace fold -> Result<Slot, Error> with Ok(Default::default())",
+    "package": "outbox",
+    "replacement": "Ok(Default::default())",
+    "span": {
+      "end": {
+        "column": 40,
+        "line": 438
+      },
+      "start": {
+        "column": 5,
+        "line": 413
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace stream_name -> String with String::new()\n@@ -435,17 +435,17 @@\n         };\n         state = Some(Slot { session, lease });\n     }\n     state.ok_or(Error::UnknownDelivery)\n }\n \n /// The stream that holds one delivery.\n fn stream_name(delivery: u64) -> String {\n-    format!(\"{STREAM_PREFIX}{delivery}\")\n+    String::new() /* ~ changed by cargo-mutants ~ */\n }\n \n /// A leased outbox backed by an [`eventstore::Store`].\n #[derive(Debug)]\n pub struct Outbox {\n     store: Store,\n     policy: Policy,\n }\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "stream_name",
+      "return_type": "-> String",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 444
+        },
+        "start": {
+          "column": 1,
+          "line": 441
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/outbox/src/lib.rs:443:5: replace stream_name -> String with String::new()",
+    "package": "outbox",
+    "replacement": "String::new()",
+    "span": {
+      "end": {
+        "column": 41,
+        "line": 443
+      },
+      "start": {
+        "column": 5,
+        "line": 443
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace stream_name -> String with \"xyzzy\".into()\n@@ -435,17 +435,17 @@\n         };\n         state = Some(Slot { session, lease });\n     }\n     state.ok_or(Error::UnknownDelivery)\n }\n \n /// The stream that holds one delivery.\n fn stream_name(delivery: u64) -> String {\n-    format!(\"{STREAM_PREFIX}{delivery}\")\n+    \"xyzzy\".into() /* ~ changed by cargo-mutants ~ */\n }\n \n /// A leased outbox backed by an [`eventstore::Store`].\n #[derive(Debug)]\n pub struct Outbox {\n     store: Store,\n     policy: Policy,\n }\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "stream_name",
+      "return_type": "-> String",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 444
+        },
+        "start": {
+          "column": 1,
+          "line": 441
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/outbox/src/lib.rs:443:5: replace stream_name -> String with \"xyzzy\".into()",
+    "package": "outbox",
+    "replacement": "\"xyzzy\".into()",
+    "span": {
+      "end": {
+        "column": 41,
+        "line": 443
+      },
+      "start": {
+        "column": 5,
+        "line": 443
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace Outbox::open_in_memory -> Result<Self, Error> with Ok(Default::default())\n@@ -452,20 +452,17 @@\n \n impl Outbox {\n     /// Open an empty outbox that lives in memory and disappears on drop.\n     ///\n     /// # Errors\n     ///\n     /// Fails when the store cannot be opened.\n     pub fn open_in_memory(policy: Policy) -> Result<Self, Error> {\n-        Ok(Self {\n-            store: Store::open_in_memory()?,\n-            policy,\n-        })\n+        Ok(Default::default()) /* ~ changed by cargo-mutants ~ */\n     }\n \n     /// Open the outbox in the file at `path`, creating it when it is missing.\n     ///\n     /// # Errors\n     ///\n     /// Fails when the store cannot be opened.\n     pub fn open(path: impl AsRef<Path>, policy: Policy) -> Result<Self, Error> {\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "Outbox::open_in_memory",
+      "return_type": "-> Result<Self, Error>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 464
+        },
+        "start": {
+          "column": 5,
+          "line": 454
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/outbox/src/lib.rs:460:9: replace Outbox::open_in_memory -> Result<Self, Error> with Ok(Default::default())",
+    "package": "outbox",
+    "replacement": "Ok(Default::default())",
+    "span": {
+      "end": {
+        "column": 11,
+        "line": 463
+      },
+      "start": {
+        "column": 9,
+        "line": 460
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace Outbox::open -> Result<Self, Error> with Ok(Default::default())\n@@ -464,20 +464,17 @@\n     }\n \n     /// Open the outbox in the file at `path`, creating it when it is missing.\n     ///\n     /// # Errors\n     ///\n     /// Fails when the store cannot be opened.\n     pub fn open(path: impl AsRef<Path>, policy: Policy) -> Result<Self, Error> {\n-        Ok(Self {\n-            store: Store::open(path)?,\n-            policy,\n-        })\n+        Ok(Default::default()) /* ~ changed by cargo-mutants ~ */\n     }\n \n     /// Queue a new delivery.\n     ///\n     /// # Errors\n     ///\n     /// Fails with [`Error::NotAllowed`] when the delivery is not new.\n     pub fn enqueue(&mut self, command_id: &str, delivery: u64) -> Result<(), Error> {\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "Outbox::open",
+      "return_type": "-> Result<Self, Error>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 476
+        },
+        "start": {
+          "column": 5,
+          "line": 466
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/outbox/src/lib.rs:472:9: replace Outbox::open -> Result<Self, Error> with Ok(Default::default())",
+    "package": "outbox",
+    "replacement": "Ok(Default::default())",
+    "span": {
+      "end": {
+        "column": 11,
+        "line": 475
+      },
+      "start": {
+        "column": 9,
+        "line": 472
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace Outbox::enqueue -> Result<(), Error> with Ok(())\n@@ -476,18 +476,17 @@\n     }\n \n     /// Queue a new delivery.\n     ///\n     /// # Errors\n     ///\n     /// Fails with [`Error::NotAllowed`] when the delivery is not new.\n     pub fn enqueue(&mut self, command_id: &str, delivery: u64) -> Result<(), Error> {\n-        self.run(command_id, delivery, Command::Enqueue)?;\n-        Ok(())\n+        Ok(()) /* ~ changed by cargo-mutants ~ */\n     }\n \n     /// Take a pending delivery and return the lease taken for `worker`.\n     ///\n     /// # Errors\n     ///\n     /// Fails with [`Error::UnknownDelivery`] when the delivery was never enqueued, with\n     /// [`Error::NotAllowed`] when it is not pending, and with [`Error::Store`] when a\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "Outbox::enqueue",
+      "return_type": "-> Result<(), Error>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 486
+        },
+        "start": {
+          "column": 5,
+          "line": 478
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/outbox/src/lib.rs:484:9: replace Outbox::enqueue -> Result<(), Error> with Ok(())",
+    "package": "outbox",
+    "replacement": "Ok(())",
+    "span": {
+      "end": {
+        "column": 15,
+        "line": 485
+      },
+      "start": {
+        "column": 9,
+        "line": 484
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace Outbox::claim -> Result<Lease, Error> with Ok(Default::default())\n@@ -494,18 +494,17 @@\n     /// racing writer already advanced the stream.\n     pub fn claim(\n         &mut self,\n         command_id: &str,\n         delivery: u64,\n         worker: u64,\n         now: u64,\n     ) -> Result<Lease, Error> {\n-        let slot = self.run(command_id, delivery, Command::Claim { worker, now })?;\n-        slot.lease().ok_or(Error::Corrupt)\n+        Ok(Default::default()) /* ~ changed by cargo-mutants ~ */\n     }\n \n     /// Begin executing a claimed delivery.\n     ///\n     /// # Errors\n     ///\n     /// Fails with [`Error::UnknownDelivery`] when the delivery was never enqueued, with\n     /// [`Error::NotAllowed`] when it is not claimed by `worker` under a valid lease, and\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "Outbox::claim",
+      "return_type": "-> Result<Lease, Error>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 504
+        },
+        "start": {
+          "column": 5,
+          "line": 488
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/outbox/src/lib.rs:502:9: replace Outbox::claim -> Result<Lease, Error> with Ok(Default::default())",
+    "package": "outbox",
+    "replacement": "Ok(Default::default())",
+    "span": {
+      "end": {
+        "column": 43,
+        "line": 503
+      },
+      "start": {
+        "column": 9,
+        "line": 502
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace Outbox::start -> Result<(), Error> with Ok(())\n@@ -512,18 +512,17 @@\n     /// with [`Error::Store`] when a racing writer already advanced the stream.\n     pub fn start(\n         &mut self,\n         command_id: &str,\n         delivery: u64,\n         worker: u64,\n         now: u64,\n     ) -> Result<(), Error> {\n-        self.run(command_id, delivery, Command::Start { worker, now })?;\n-        Ok(())\n+        Ok(()) /* ~ changed by cargo-mutants ~ */\n     }\n \n     /// Finish a running delivery successfully.\n     ///\n     /// # Errors\n     ///\n     /// Fails with [`Error::UnknownDelivery`] when the delivery was never enqueued, with\n     /// [`Error::NotAllowed`] when it is not running under a valid lease of `worker`, and\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "Outbox::start",
+      "return_type": "-> Result<(), Error>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 522
+        },
+        "start": {
+          "column": 5,
+          "line": 506
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/outbox/src/lib.rs:520:9: replace Outbox::start -> Result<(), Error> with Ok(())",
+    "package": "outbox",
+    "replacement": "Ok(())",
+    "span": {
+      "end": {
+        "column": 15,
+        "line": 521
+      },
+      "start": {
+        "column": 9,
+        "line": 520
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace Outbox::succeed -> Result<(), Error> with Ok(())\n@@ -530,18 +530,17 @@\n     /// with [`Error::Store`] when a racing writer already advanced the stream.\n     pub fn succeed(\n         &mut self,\n         command_id: &str,\n         delivery: u64,\n         worker: u64,\n         now: u64,\n     ) -> Result<(), Error> {\n-        self.run(command_id, delivery, Command::Succeed { worker, now })?;\n-        Ok(())\n+        Ok(()) /* ~ changed by cargo-mutants ~ */\n     }\n \n     /// Finish a running delivery with an error.\n     ///\n     /// # Errors\n     ///\n     /// Fails with [`Error::UnknownDelivery`] when the delivery was never enqueued, with\n     /// [`Error::NotAllowed`] when it is not running under a valid lease of `worker`, and\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "Outbox::succeed",
+      "return_type": "-> Result<(), Error>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 540
+        },
+        "start": {
+          "column": 5,
+          "line": 524
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/outbox/src/lib.rs:538:9: replace Outbox::succeed -> Result<(), Error> with Ok(())",
+    "package": "outbox",
+    "replacement": "Ok(())",
+    "span": {
+      "end": {
+        "column": 15,
+        "line": 539
+      },
+      "start": {
+        "column": 9,
+        "line": 538
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace Outbox::fail -> Result<(), Error> with Ok(())\n@@ -548,18 +548,17 @@\n     /// with [`Error::Store`] when a racing writer already advanced the stream.\n     pub fn fail(\n         &mut self,\n         command_id: &str,\n         delivery: u64,\n         worker: u64,\n         now: u64,\n     ) -> Result<(), Error> {\n-        self.run(command_id, delivery, Command::Fail { worker, now })?;\n-        Ok(())\n+        Ok(()) /* ~ changed by cargo-mutants ~ */\n     }\n \n     /// Give up a held delivery, retrying it while attempts remain.\n     ///\n     /// # Errors\n     ///\n     /// Fails with [`Error::UnknownDelivery`] when the delivery was never enqueued, with\n     /// [`Error::NotAllowed`] when it is not claimed or running under a valid lease of\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "Outbox::fail",
+      "return_type": "-> Result<(), Error>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 558
+        },
+        "start": {
+          "column": 5,
+          "line": 542
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/outbox/src/lib.rs:556:9: replace Outbox::fail -> Result<(), Error> with Ok(())",
+    "package": "outbox",
+    "replacement": "Ok(())",
+    "span": {
+      "end": {
+        "column": 15,
+        "line": 557
+      },
+      "start": {
+        "column": 9,
+        "line": 556
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace Outbox::abandon -> Result<(), Error> with Ok(())\n@@ -567,18 +567,17 @@\n     /// stream.\n     pub fn abandon(\n         &mut self,\n         command_id: &str,\n         delivery: u64,\n         worker: u64,\n         now: u64,\n     ) -> Result<(), Error> {\n-        self.run(command_id, delivery, Command::Abandon { worker, now })?;\n-        Ok(())\n+        Ok(()) /* ~ changed by cargo-mutants ~ */\n     }\n \n     /// Expire a lease that ran out, retrying the delivery while attempts remain.\n     ///\n     /// # Errors\n     ///\n     /// Fails with [`Error::UnknownDelivery`] when the delivery was never enqueued, with\n     /// [`Error::NotAllowed`] when no lease of the delivery is due at `now`, and with\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "Outbox::abandon",
+      "return_type": "-> Result<(), Error>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 577
+        },
+        "start": {
+          "column": 5,
+          "line": 560
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/outbox/src/lib.rs:575:9: replace Outbox::abandon -> Result<(), Error> with Ok(())",
+    "package": "outbox",
+    "replacement": "Ok(())",
+    "span": {
+      "end": {
+        "column": 15,
+        "line": 576
+      },
+      "start": {
+        "column": 9,
+        "line": 575
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace Outbox::reap -> Result<(), Error> with Ok(())\n@@ -579,18 +579,17 @@\n     /// Expire a lease that ran out, retrying the delivery while attempts remain.\n     ///\n     /// # Errors\n     ///\n     /// Fails with [`Error::UnknownDelivery`] when the delivery was never enqueued, with\n     /// [`Error::NotAllowed`] when no lease of the delivery is due at `now`, and with\n     /// [`Error::Store`] when a racing writer already advanced the stream.\n     pub fn reap(&mut self, command_id: &str, delivery: u64, now: u64) -> Result<(), Error> {\n-        self.run(command_id, delivery, Command::Reap { now })?;\n-        Ok(())\n+        Ok(()) /* ~ changed by cargo-mutants ~ */\n     }\n \n     /// Call off a pending, claimed or running delivery.\n     ///\n     /// # Errors\n     ///\n     /// Fails with [`Error::UnknownDelivery`] when the delivery was never enqueued, with\n     /// [`Error::NotAllowed`] when it already finished, and with [`Error::Store`] when a\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "Outbox::reap",
+      "return_type": "-> Result<(), Error>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 589
+        },
+        "start": {
+          "column": 5,
+          "line": 579
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/outbox/src/lib.rs:587:9: replace Outbox::reap -> Result<(), Error> with Ok(())",
+    "package": "outbox",
+    "replacement": "Ok(())",
+    "span": {
+      "end": {
+        "column": 15,
+        "line": 588
+      },
+      "start": {
+        "column": 9,
+        "line": 587
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace Outbox::cancel -> Result<(), Error> with Ok(())\n@@ -591,18 +591,17 @@\n     /// Call off a pending, claimed or running delivery.\n     ///\n     /// # Errors\n     ///\n     /// Fails with [`Error::UnknownDelivery`] when the delivery was never enqueued, with\n     /// [`Error::NotAllowed`] when it already finished, and with [`Error::Store`] when a\n     /// racing writer already advanced the stream.\n     pub fn cancel(&mut self, command_id: &str, delivery: u64) -> Result<(), Error> {\n-        self.run(command_id, delivery, Command::Cancel)?;\n-        Ok(())\n+        Ok(()) /* ~ changed by cargo-mutants ~ */\n     }\n \n     /// The current state of a delivery.\n     ///\n     /// # Errors\n     ///\n     /// Fails with [`Error::UnknownDelivery`] when the delivery was never enqueued, with\n     /// [`Error::Corrupt`] when its events cannot be folded, and with [`Error::Store`]\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "Outbox::cancel",
+      "return_type": "-> Result<(), Error>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 601
+        },
+        "start": {
+          "column": 5,
+          "line": 591
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/outbox/src/lib.rs:599:9: replace Outbox::cancel -> Result<(), Error> with Ok(())",
+    "package": "outbox",
+    "replacement": "Ok(())",
+    "span": {
+      "end": {
+        "column": 15,
+        "line": 600
+      },
+      "start": {
+        "column": 9,
+        "line": 599
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace Outbox::slot -> Result<Slot, Error> with Ok(Default::default())\n@@ -603,21 +603,17 @@\n     /// The current state of a delivery.\n     ///\n     /// # Errors\n     ///\n     /// Fails with [`Error::UnknownDelivery`] when the delivery was never enqueued, with\n     /// [`Error::Corrupt`] when its events cannot be folded, and with [`Error::Store`]\n     /// when the events cannot be read.\n     pub fn slot(&self, delivery: u64) -> Result<Slot, Error> {\n-        let events = self.store.load(&stream_name(delivery))?;\n-        if events.is_empty() {\n-            return Err(Error::UnknownDelivery);\n-        }\n-        fold(&events)\n+        Ok(Default::default()) /* ~ changed by cargo-mutants ~ */\n     }\n \n     /// Every delivery the outbox knows about, in ascending id order.\n     ///\n     /// The store answers in stream-name order, which puts `delivery/10` before\n     /// `delivery/2`, so the ids are sorted numerically afterwards.\n     ///\n     /// # Errors\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "Outbox::slot",
+      "return_type": "-> Result<Slot, Error>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 616
+        },
+        "start": {
+          "column": 5,
+          "line": 603
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/outbox/src/lib.rs:611:9: replace Outbox::slot -> Result<Slot, Error> with Ok(Default::default())",
+    "package": "outbox",
+    "replacement": "Ok(Default::default())",
+    "span": {
+      "end": {
+        "column": 22,
+        "line": 615
+      },
+      "start": {
+        "column": 9,
+        "line": 611
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace Outbox::deliveries -> Result<Vec<u64>, Error> with Ok(vec![])\n@@ -620,25 +620,17 @@\n     /// The store answers in stream-name order, which puts `delivery/10` before\n     /// `delivery/2`, so the ids are sorted numerically afterwards.\n     ///\n     /// # Errors\n     ///\n     /// Fails with [`Error::Store`] when the streams cannot be read, and with\n     /// [`Error::Corrupt`] when a delivery stream carries a name that is not an id.\n     pub fn deliveries(&self) -> Result<Vec<u64>, Error> {\n-        let mut deliveries = Vec::new();\n-        for stream in self.store.streams()? {\n-            let Some(name) = stream.strip_prefix(STREAM_PREFIX) else {\n-                continue;\n-            };\n-            deliveries.push(name.parse().map_err(|_| Error::Corrupt)?);\n-        }\n-        deliveries.sort_unstable();\n-        Ok(deliveries)\n+        Ok(vec![]) /* ~ changed by cargo-mutants ~ */\n     }\n \n     /// Version of the stream that holds `delivery`, `0` when it was never enqueued.\n     ///\n     /// # Errors\n     ///\n     /// Fails with [`Error::Store`] when the version cannot be read.\n     pub fn version(&self, delivery: u64) -> Result<u64, Error> {\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "Outbox::deliveries",
+      "return_type": "-> Result<Vec<u64>, Error>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 637
+        },
+        "start": {
+          "column": 5,
+          "line": 618
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/outbox/src/lib.rs:628:9: replace Outbox::deliveries -> Result<Vec<u64>, Error> with Ok(vec![])",
+    "package": "outbox",
+    "replacement": "Ok(vec![])",
+    "span": {
+      "end": {
+        "column": 23,
+        "line": 636
+      },
+      "start": {
+        "column": 9,
+        "line": 628
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace Outbox::deliveries -> Result<Vec<u64>, Error> with Ok(vec![0])\n@@ -620,25 +620,17 @@\n     /// The store answers in stream-name order, which puts `delivery/10` before\n     /// `delivery/2`, so the ids are sorted numerically afterwards.\n     ///\n     /// # Errors\n     ///\n     /// Fails with [`Error::Store`] when the streams cannot be read, and with\n     /// [`Error::Corrupt`] when a delivery stream carries a name that is not an id.\n     pub fn deliveries(&self) -> Result<Vec<u64>, Error> {\n-        let mut deliveries = Vec::new();\n-        for stream in self.store.streams()? {\n-            let Some(name) = stream.strip_prefix(STREAM_PREFIX) else {\n-                continue;\n-            };\n-            deliveries.push(name.parse().map_err(|_| Error::Corrupt)?);\n-        }\n-        deliveries.sort_unstable();\n-        Ok(deliveries)\n+        Ok(vec![0]) /* ~ changed by cargo-mutants ~ */\n     }\n \n     /// Version of the stream that holds `delivery`, `0` when it was never enqueued.\n     ///\n     /// # Errors\n     ///\n     /// Fails with [`Error::Store`] when the version cannot be read.\n     pub fn version(&self, delivery: u64) -> Result<u64, Error> {\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "Outbox::deliveries",
+      "return_type": "-> Result<Vec<u64>, Error>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 637
+        },
+        "start": {
+          "column": 5,
+          "line": 618
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/outbox/src/lib.rs:628:9: replace Outbox::deliveries -> Result<Vec<u64>, Error> with Ok(vec![0])",
+    "package": "outbox",
+    "replacement": "Ok(vec![0])",
+    "span": {
+      "end": {
+        "column": 23,
+        "line": 636
+      },
+      "start": {
+        "column": 9,
+        "line": 628
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace Outbox::deliveries -> Result<Vec<u64>, Error> with Ok(vec![1])\n@@ -620,25 +620,17 @@\n     /// The store answers in stream-name order, which puts `delivery/10` before\n     /// `delivery/2`, so the ids are sorted numerically afterwards.\n     ///\n     /// # Errors\n     ///\n     /// Fails with [`Error::Store`] when the streams cannot be read, and with\n     /// [`Error::Corrupt`] when a delivery stream carries a name that is not an id.\n     pub fn deliveries(&self) -> Result<Vec<u64>, Error> {\n-        let mut deliveries = Vec::new();\n-        for stream in self.store.streams()? {\n-            let Some(name) = stream.strip_prefix(STREAM_PREFIX) else {\n-                continue;\n-            };\n-            deliveries.push(name.parse().map_err(|_| Error::Corrupt)?);\n-        }\n-        deliveries.sort_unstable();\n-        Ok(deliveries)\n+        Ok(vec![1]) /* ~ changed by cargo-mutants ~ */\n     }\n \n     /// Version of the stream that holds `delivery`, `0` when it was never enqueued.\n     ///\n     /// # Errors\n     ///\n     /// Fails with [`Error::Store`] when the version cannot be read.\n     pub fn version(&self, delivery: u64) -> Result<u64, Error> {\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "Outbox::deliveries",
+      "return_type": "-> Result<Vec<u64>, Error>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 637
+        },
+        "start": {
+          "column": 5,
+          "line": 618
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/outbox/src/lib.rs:628:9: replace Outbox::deliveries -> Result<Vec<u64>, Error> with Ok(vec![1])",
+    "package": "outbox",
+    "replacement": "Ok(vec![1])",
+    "span": {
+      "end": {
+        "column": 23,
+        "line": 636
+      },
+      "start": {
+        "column": 9,
+        "line": 628
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace Outbox::version -> Result<u64, Error> with Ok(0)\n@@ -637,17 +637,17 @@\n     }\n \n     /// Version of the stream that holds `delivery`, `0` when it was never enqueued.\n     ///\n     /// # Errors\n     ///\n     /// Fails with [`Error::Store`] when the version cannot be read.\n     pub fn version(&self, delivery: u64) -> Result<u64, Error> {\n-        Ok(self.store.version(&stream_name(delivery))?)\n+        Ok(0) /* ~ changed by cargo-mutants ~ */\n     }\n \n     /// Run one command: load the stream, decide, append.\n     fn run(&mut self, command_id: &str, delivery: u64, command: Command) -> Result<Slot, Error> {\n         let stream = stream_name(delivery);\n         let events = self.store.load(&stream)?;\n         let expected = events.last().map_or(0, |event| event.version);\n         let current = if events.is_empty() {\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "Outbox::version",
+      "return_type": "-> Result<u64, Error>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 646
+        },
+        "start": {
+          "column": 5,
+          "line": 639
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/outbox/src/lib.rs:645:9: replace Outbox::version -> Result<u64, Error> with Ok(0)",
+    "package": "outbox",
+    "replacement": "Ok(0)",
+    "span": {
+      "end": {
+        "column": 56,
+        "line": 645
+      },
+      "start": {
+        "column": 9,
+        "line": 645
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace Outbox::version -> Result<u64, Error> with Ok(1)\n@@ -637,17 +637,17 @@\n     }\n \n     /// Version of the stream that holds `delivery`, `0` when it was never enqueued.\n     ///\n     /// # Errors\n     ///\n     /// Fails with [`Error::Store`] when the version cannot be read.\n     pub fn version(&self, delivery: u64) -> Result<u64, Error> {\n-        Ok(self.store.version(&stream_name(delivery))?)\n+        Ok(1) /* ~ changed by cargo-mutants ~ */\n     }\n \n     /// Run one command: load the stream, decide, append.\n     fn run(&mut self, command_id: &str, delivery: u64, command: Command) -> Result<Slot, Error> {\n         let stream = stream_name(delivery);\n         let events = self.store.load(&stream)?;\n         let expected = events.last().map_or(0, |event| event.version);\n         let current = if events.is_empty() {\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "Outbox::version",
+      "return_type": "-> Result<u64, Error>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 646
+        },
+        "start": {
+          "column": 5,
+          "line": 639
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/outbox/src/lib.rs:645:9: replace Outbox::version -> Result<u64, Error> with Ok(1)",
+    "package": "outbox",
+    "replacement": "Ok(1)",
+    "span": {
+      "end": {
+        "column": 56,
+        "line": 645
+      },
+      "start": {
+        "column": 9,
+        "line": 645
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace Outbox::run -> Result<Slot, Error> with Ok(Default::default())\n@@ -642,38 +642,11 @@\n     ///\n     /// Fails with [`Error::Store`] when the version cannot be read.\n     pub fn version(&self, delivery: u64) -> Result<u64, Error> {\n         Ok(self.store.version(&stream_name(delivery))?)\n     }\n \n     /// Run one command: load the stream, decide, append.\n     fn run(&mut self, command_id: &str, delivery: u64, command: Command) -> Result<Slot, Error> {\n-        let stream = stream_name(delivery);\n-        let events = self.store.load(&stream)?;\n-        let expected = events.last().map_or(0, |event| event.version);\n-        let current = if events.is_empty() {\n-            None\n-        } else {\n-            Some(fold(&events)?)\n-        };\n-\n-        if self.store.receipt(command_id)?.is_some() {\n-            self.store.append(command_id, &stream, expected, &[])?;\n-            return current.ok_or(Error::UnknownDelivery);\n-        }\n-\n-        if current.is_none() && !matches!(command, Command::Enqueue) {\n-            return Err(Error::UnknownDelivery);\n-        }\n-\n-        let Some((next, produced)) = decide(current, command, self.policy) else {\n-            return Err(Error::NotAllowed);\n-        };\n-        let new_events: Vec<NewEvent> = produced\n-            .iter()\n-            .map(|&(event, lease)| encode(event, lease))\n-            .collect();\n-        self.store\n-            .append(command_id, &stream, expected, &new_events)?;\n-        Ok(next)\n+        Ok(Default::default()) /* ~ changed by cargo-mutants ~ */\n     }\n }\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "Outbox::run",
+      "return_type": "-> Result<Slot, Error>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 678
+        },
+        "start": {
+          "column": 5,
+          "line": 648
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "crates/outbox/src/lib.rs:650:9: replace Outbox::run -> Result<Slot, Error> with Ok(Default::default())",
+    "package": "outbox",
+    "replacement": "Ok(Default::default())",
+    "span": {
+      "end": {
+        "column": 17,
+        "line": 677
+      },
+      "start": {
+        "column": 9,
+        "line": 650
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ replace && with || in Outbox::run\n@@ -656,17 +656,17 @@\n             Some(fold(&events)?)\n         };\n \n         if self.store.receipt(command_id)?.is_some() {\n             self.store.append(command_id, &stream, expected, &[])?;\n             return current.ok_or(Error::UnknownDelivery);\n         }\n \n-        if current.is_none() && !matches!(command, Command::Enqueue) {\n+        if current.is_none() || /* ~ changed by cargo-mutants ~ */ !matches!(command, Command::Enqueue) {\n             return Err(Error::UnknownDelivery);\n         }\n \n         let Some((next, produced)) = decide(current, command, self.policy) else {\n             return Err(Error::NotAllowed);\n         };\n         let new_events: Vec<NewEvent> = produced\n             .iter()\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "Outbox::run",
+      "return_type": "-> Result<Slot, Error>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 678
+        },
+        "start": {
+          "column": 5,
+          "line": 648
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "crates/outbox/src/lib.rs:664:30: replace && with || in Outbox::run",
+    "package": "outbox",
+    "replacement": "||",
+    "span": {
+      "end": {
+        "column": 32,
+        "line": 664
+      },
+      "start": {
+        "column": 30,
+        "line": 664
+      }
+    }
+  },
+  {
+    "diff": "--- crates/outbox/src/lib.rs\n+++ delete ! in Outbox::run\n@@ -656,17 +656,17 @@\n             Some(fold(&events)?)\n         };\n \n         if self.store.receipt(command_id)?.is_some() {\n             self.store.append(command_id, &stream, expected, &[])?;\n             return current.ok_or(Error::UnknownDelivery);\n         }\n \n-        if current.is_none() && !matches!(command, Command::Enqueue) {\n+        if current.is_none() &&  /* ~ changed by cargo-mutants ~ */matches!(command, Command::Enqueue) {\n             return Err(Error::UnknownDelivery);\n         }\n \n         let Some((next, produced)) = decide(current, command, self.policy) else {\n             return Err(Error::NotAllowed);\n         };\n         let new_events: Vec<NewEvent> = produced\n             .iter()\n",
+    "file": "crates/outbox/src/lib.rs",
+    "function": {
+      "function_name": "Outbox::run",
+      "return_type": "-> Result<Slot, Error>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 678
+        },
+        "start": {
+          "column": 5,
+          "line": 648
+        }
+      }
+    },
+    "genre": "UnaryOperator",
+    "name": "crates/outbox/src/lib.rs:664:33: delete ! in Outbox::run",
+    "package": "outbox",
+    "replacement": "",
+    "span": {
+      "end": {
+        "column": 34,
+        "line": 664
+      },
+      "start": {
+        "column": 33,
+        "line": 664
+      }
+    }
+  }
+]

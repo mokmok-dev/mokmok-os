@@ -1,0 +1,22 @@
+--- crates/outbox/src/lib.rs
++++ replace Outbox::claim -> Result<Lease, Error> with Ok(Default::default())
+@@ -494,18 +494,17 @@
+     /// racing writer already advanced the stream.
+     pub fn claim(
+         &mut self,
+         command_id: &str,
+         delivery: u64,
+         worker: u64,
+         now: u64,
+     ) -> Result<Lease, Error> {
+-        let slot = self.run(command_id, delivery, Command::Claim { worker, now })?;
+-        slot.lease().ok_or(Error::Corrupt)
++        Ok(Default::default()) /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// Begin executing a claimed delivery.
+     ///
+     /// # Errors
+     ///
+     /// Fails with [`Error::UnknownDelivery`] when the delivery was never enqueued, with
+     /// [`Error::NotAllowed`] when it is not claimed by `worker` under a valid lease, and

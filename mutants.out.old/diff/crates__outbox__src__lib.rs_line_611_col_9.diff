@@ -1,0 +1,25 @@
+--- crates/outbox/src/lib.rs
++++ replace Outbox::slot -> Result<Slot, Error> with Ok(Default::default())
+@@ -603,21 +603,17 @@
+     /// The current state of a delivery.
+     ///
+     /// # Errors
+     ///
+     /// Fails with [`Error::UnknownDelivery`] when the delivery was never enqueued, with
+     /// [`Error::Corrupt`] when its events cannot be folded, and with [`Error::Store`]
+     /// when the events cannot be read.
+     pub fn slot(&self, delivery: u64) -> Result<Slot, Error> {
+-        let events = self.store.load(&stream_name(delivery))?;
+-        if events.is_empty() {
+-            return Err(Error::UnknownDelivery);
+-        }
+-        fold(&events)
++        Ok(Default::default()) /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// Every delivery the outbox knows about, in ascending id order.
+     ///
+     /// The store answers in stream-name order, which puts `delivery/10` before
+     /// `delivery/2`, so the ids are sorted numerically afterwards.
+     ///
+     /// # Errors

@@ -1,0 +1,21 @@
+--- crates/outbox/src/lib.rs
++++ replace <impl From<eventstore::Error> for Error>::from -> Self with Default::default()
+@@ -225,17 +225,17 @@
+             Self::Store(error) => Some(error),
+             Self::UnknownDelivery | Self::NotAllowed | Self::Corrupt => None,
+         }
+     }
+ }
+ 
+ impl From<eventstore::Error> for Error {
+     fn from(error: eventstore::Error) -> Self {
+-        Self::Store(error)
++        Default::default() /* ~ changed by cargo-mutants ~ */
+     }
+ }
+ 
+ /// The lease of `slot` when it belongs to `worker` and `now` is before its deadline.
+ const fn valid_lease(slot: Slot, worker: u64, now: u64) -> Option<Lease> {
+     match slot.lease {
+         Some(lease) if lease.worker == worker && now < lease.deadline => Some(lease),
+         Some(_) | None => None,

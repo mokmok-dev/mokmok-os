@@ -1,0 +1,30 @@
+--- crates/outbox/src/lib.rs
++++ replace kind -> &'static str with "xyzzy"
+@@ -351,26 +351,17 @@
+             lease: None,
+         },
+         vec![(Event::Expire, None), (second, None)],
+     ))
+ }
+ 
+ /// The event name written for `event`.
+ const fn kind(event: Event) -> &'static str {
+-    match event {
+-        Event::Enqueue => "enqueue",
+-        Event::Claim => "claim",
+-        Event::Start => "start",
+-        Event::Expire => "expire",
+-        Event::Retry => "retry",
+-        Event::Succeed => "succeed",
+-        Event::Fail => "fail",
+-        Event::Cancel => "cancel",
+-    }
++    "xyzzy" /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// The event read back for `kind`.
+ fn parse_kind(kind: &str) -> Result<Event, Error> {
+     match kind {
+         "enqueue" => Ok(Event::Enqueue),
+         "claim" => Ok(Event::Claim),
+         "start" => Ok(Event::Start),

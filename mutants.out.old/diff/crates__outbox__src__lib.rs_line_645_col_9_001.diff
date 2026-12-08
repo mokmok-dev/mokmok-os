@@ -1,0 +1,21 @@
+--- crates/outbox/src/lib.rs
++++ replace Outbox::version -> Result<u64, Error> with Ok(1)
+@@ -637,17 +637,17 @@
+     }
+ 
+     /// Version of the stream that holds `delivery`, `0` when it was never enqueued.
+     ///
+     /// # Errors
+     ///
+     /// Fails with [`Error::Store`] when the version cannot be read.
+     pub fn version(&self, delivery: u64) -> Result<u64, Error> {
+-        Ok(self.store.version(&stream_name(delivery))?)
++        Ok(1) /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// Run one command: load the stream, decide, append.
+     fn run(&mut self, command_id: &str, delivery: u64, command: Command) -> Result<Slot, Error> {
+         let stream = stream_name(delivery);
+         let events = self.store.load(&stream)?;
+         let expected = events.last().map_or(0, |event| event.version);
+         let current = if events.is_empty() {

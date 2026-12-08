@@ -1,0 +1,26 @@
+--- crates/outbox/src/lib.rs
++++ replace <impl fmt::Display for Error>::fmt -> fmt::Result with Ok(Default::default())
+@@ -205,22 +205,17 @@
+     /// The command does not apply to the current state; nothing was written.
+     NotAllowed,
+     /// A stored event cannot be folded into a state.
+     Corrupt,
+ }
+ 
+ impl fmt::Display for Error {
+     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+-        match self {
+-            Self::Store(error) => write!(f, "store error: {error}"),
+-            Self::UnknownDelivery => f.write_str("delivery has no events"),
+-            Self::NotAllowed => f.write_str("command is not allowed in this state"),
+-            Self::Corrupt => f.write_str("stored event is malformed"),
+-        }
++        Ok(Default::default()) /* ~ changed by cargo-mutants ~ */
+     }
+ }
+ 
+ impl std::error::Error for Error {
+     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
+         match self {
+             Self::Store(error) => Some(error),
+             Self::UnknownDelivery | Self::NotAllowed | Self::Corrupt => None,

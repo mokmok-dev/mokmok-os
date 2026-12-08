@@ -1,0 +1,24 @@
+--- crates/eventstore/src/lib.rs
++++ replace Error::append -> Option<AppendError> with None
+@@ -103,20 +103,17 @@
+     /// The append was refused for a logical reason.
+     Append(AppendError),
+ }
+ 
+ impl Error {
+     /// The append error, when this failure is one.
+     #[must_use]
+     pub const fn append(&self) -> Option<AppendError> {
+-        match self {
+-            Self::Append(reason) => Some(*reason),
+-            Self::Db(_) => None,
+-        }
++        None /* ~ changed by cargo-mutants ~ */
+     }
+ }
+ 
+ impl fmt::Display for AppendError {
+     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+         match self {
+             Self::VersionConflict { expected, actual } => {
+                 write!(f, "version conflict: expected {expected}, actual {actual}")

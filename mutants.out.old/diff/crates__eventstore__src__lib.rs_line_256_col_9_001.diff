@@ -1,0 +1,31 @@
+--- crates/eventstore/src/lib.rs
++++ replace Store::load -> Result<Vec<StoredEvent>, Error> with Ok(vec![Default::default()])
+@@ -248,27 +248,17 @@
+     }
+ 
+     /// Every event of `stream`, oldest first.
+     ///
+     /// # Errors
+     ///
+     /// Fails when the query cannot run or a row cannot be read.
+     pub fn load(&self, stream: &str) -> Result<Vec<StoredEvent>, Error> {
+-        let mut stmt = self.conn.prepare(
+-            "SELECT version, kind, payload FROM events WHERE stream_id = ?1 ORDER BY version ASC",
+-        )?;
+-        let rows = stmt.query_map(params![stream], |row| {
+-            Ok(StoredEvent {
+-                version: row.get(0)?,
+-                kind: row.get(1)?,
+-                payload: row.get(2)?,
+-            })
+-        })?;
+-        Ok(rows.collect::<Result<Vec<_>, _>>()?)
++        Ok(vec![Default::default()]) /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// Current version of `stream`, `0` when the stream has no events.
+     ///
+     /// # Errors
+     ///
+     /// Fails when the query cannot run or the version cannot be read.
+     pub fn version(&self, stream: &str) -> Result<u64, Error> {

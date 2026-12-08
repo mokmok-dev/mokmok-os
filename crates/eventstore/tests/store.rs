@@ -482,3 +482,20 @@ proptest! {
         }
     }
 }
+
+#[test]
+fn streams_lists_each_written_stream_once_in_order() -> TestResult {
+    let mut store = Store::open_in_memory()?;
+    assert_eq!(store.streams()?, Vec::<String>::new(), "an empty store");
+
+    store.append("c1", "beta", 0, &[event("a", ""), event("b", "")])?;
+    store.append("c2", "alpha", 0, &[event("a", "")])?;
+    store.append("c3", "gamma", 0, &[event("a", "")])?;
+
+    assert_eq!(
+        store.streams()?,
+        vec!["alpha".to_owned(), "beta".to_owned(), "gamma".to_owned()],
+        "each stream once, in name order, however many events it holds"
+    );
+    Ok(())
+}

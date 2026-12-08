@@ -1,0 +1,21 @@
+--- crates/outbox/src/lib.rs
++++ replace + with - in decide
+@@ -265,17 +265,17 @@
+ 
+     let slot = slot?;
+     match command {
+         Command::Enqueue => None,
+         Command::Claim { worker, now } => {
+             let session = slot.session.apply(SessionEvent::Claim)?;
+             let lease = Lease {
+                 worker,
+-                deadline: now + policy.ttl,
++                deadline: now - /* ~ changed by cargo-mutants ~ */ policy.ttl,
+             };
+             Some((
+                 Slot {
+                     session,
+                     lease: Some(lease),
+                 },
+                 vec![(Event::Claim, Some(lease))],
+             ))

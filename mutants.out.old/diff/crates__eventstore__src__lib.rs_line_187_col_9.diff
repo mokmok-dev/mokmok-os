@@ -1,0 +1,21 @@
+--- crates/eventstore/src/lib.rs
++++ replace Store::open -> Result<Self, Error> with Ok(Default::default())
+@@ -179,17 +179,17 @@
+ 
+     /// Open a store in the file at `path`, creating it when it is missing.
+     ///
+     /// # Errors
+     ///
+     /// Fails when the file cannot be opened, configured, or filled with the
+     /// schema.
+     pub fn open(path: impl AsRef<Path>) -> Result<Self, Error> {
+-        Self::prepare(Connection::open(path)?)
++        Ok(Default::default()) /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// Configure a fresh connection and make sure the schema exists.
+     fn prepare(conn: Connection) -> Result<Self, Error> {
+         conn.execute_batch(SETUP)?;
+         Ok(Self { conn })
+     }
+ 

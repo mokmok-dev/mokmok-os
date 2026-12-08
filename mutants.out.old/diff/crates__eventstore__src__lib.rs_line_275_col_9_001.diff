@@ -1,0 +1,21 @@
+--- crates/eventstore/src/lib.rs
++++ replace Store::version -> Result<u64, Error> with Ok(1)
+@@ -267,17 +267,17 @@
+     }
+ 
+     /// Current version of `stream`, `0` when the stream has no events.
+     ///
+     /// # Errors
+     ///
+     /// Fails when the query cannot run or the version cannot be read.
+     pub fn version(&self, stream: &str) -> Result<u64, Error> {
+-        max_version(&self.conn, stream)
++        Ok(1) /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// Version recorded for `command_id`, `None` when the command is unknown.
+     ///
+     /// # Errors
+     ///
+     /// Fails when the query cannot run or the version cannot be read.
+     pub fn receipt(&self, command_id: &str) -> Result<Option<u64>, Error> {

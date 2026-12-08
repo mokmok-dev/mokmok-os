@@ -615,6 +615,36 @@ impl Outbox {
         fold(&events)
     }
 
+    /// Every delivery the outbox knows about, in ascending id order.
+    ///
+    /// The store answers in stream-name order, which puts `delivery/10` before
+    /// `delivery/2`, so the ids are sorted numerically afterwards.
+    ///
+    /// # Errors
+    ///
+    /// Fails with [`Error::Store`] when the streams cannot be read, and with
+    /// [`Error::Corrupt`] when a delivery stream carries a name that is not an id.
+    pub fn deliveries(&self) -> Result<Vec<u64>, Error> {
+        let mut deliveries = Vec::new();
+        for stream in self.store.streams()? {
+            let Some(name) = stream.strip_prefix(STREAM_PREFIX) else {
+                continue;
+            };
+            deliveries.push(name.parse().map_err(|_| Error::Corrupt)?);
+        }
+        deliveries.sort_unstable();
+        Ok(deliveries)
+    }
+
+    /// Version of the stream that holds `delivery`, `0` when it was never enqueued.
+    ///
+    /// # Errors
+    ///
+    /// Fails with [`Error::Store`] when the version cannot be read.
+    pub fn version(&self, delivery: u64) -> Result<u64, Error> {
+        Ok(self.store.version(&stream_name(delivery))?)
+    }
+
     /// Run one command: load the stream, decide, append.
     fn run(&mut self, command_id: &str, delivery: u64, command: Command) -> Result<Slot, Error> {
         let stream = stream_name(delivery);

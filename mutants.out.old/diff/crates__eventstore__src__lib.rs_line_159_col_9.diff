@@ -1,0 +1,21 @@
+--- crates/eventstore/src/lib.rs
++++ replace <impl From<AppendError> for Error>::from -> Self with Default::default()
+@@ -151,17 +151,17 @@
+ impl From<rusqlite::Error> for Error {
+     fn from(error: rusqlite::Error) -> Self {
+         Self::Db(error)
+     }
+ }
+ 
+ impl From<AppendError> for Error {
+     fn from(error: AppendError) -> Self {
+-        Self::Append(error)
++        Default::default() /* ~ changed by cargo-mutants ~ */
+     }
+ }
+ 
+ /// An append-only store of events, grouped into streams.
+ #[derive(Debug)]
+ pub struct Store {
+     conn: Connection,
+ }

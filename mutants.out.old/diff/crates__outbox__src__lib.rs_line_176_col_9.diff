@@ -1,0 +1,21 @@
+--- crates/outbox/src/lib.rs
++++ replace Slot::session -> Session with Default::default()
+@@ -168,17 +168,17 @@
+             session: Session::pending(),
+             lease: None,
+         }
+     }
+ 
+     /// The lifecycle state of the delivery.
+     #[must_use]
+     pub const fn session(self) -> Session {
+-        self.session
++        Default::default() /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// The lease held on the delivery, if any.
+     #[must_use]
+     pub const fn lease(self) -> Option<Lease> {
+         self.lease
+     }
+ 

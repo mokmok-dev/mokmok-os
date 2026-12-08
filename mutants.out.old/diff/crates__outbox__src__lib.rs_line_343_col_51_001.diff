@@ -1,0 +1,21 @@
+--- crates/outbox/src/lib.rs
++++ replace < with > in expire
+@@ -335,17 +335,17 @@
+             ))
+         }
+     }
+ }
+ 
+ /// Expire a claimed or running session, then retry it or fail it for good.
+ fn expire(session: Session, policy: Policy) -> Option<Reduction> {
+     let expired = session.apply(SessionEvent::Expire)?;
+-    let (session, second) = if session.attempts() < policy.max_attempts {
++    let (session, second) = if session.attempts() > /* ~ changed by cargo-mutants ~ */ policy.max_attempts {
+         (expired.apply(SessionEvent::Retry)?, Event::Retry)
+     } else {
+         (expired.apply(SessionEvent::Fail)?, Event::Fail)
+     };
+     Some((
+         Slot {
+             session,
+             lease: None,

@@ -16,3 +16,4 @@ Event-sourced agent runtime. SQLite is the only durable store; every state chang
 - Every state machine is a pure `transition(phase, event) -> Option<phase>` table, exhaustively checked with stateright and proptest.
 - Anything under `crates/` must reach 100% killed with `cargo mutants`. A surviving mutant is a test hole, so add the test instead of deleting the code. If a mutant is genuinely equivalent, record why.
 - `cargo clippy --all-targets --all-features -- --deny warnings` and `cargo fmt --check` must pass before a commit.
+- The `nix develop` shell and the CI derivation do not always carry the same clippy build, so the local gate is `nix build .#checks.$(nix eval --impure --raw --expr builtins.currentSystem).clippy -L`: it is the derivation CI builds, and it catches lints the shell misses.

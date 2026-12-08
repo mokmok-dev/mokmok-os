@@ -1,0 +1,24 @@
+--- crates/eventstore/src/lib.rs
++++ replace Store::receipt -> Result<Option<u64>, Error> with Ok(Some(1))
+@@ -276,20 +276,17 @@
+     }
+ 
+     /// Version recorded for `command_id`, `None` when the command is unknown.
+     ///
+     /// # Errors
+     ///
+     /// Fails when the query cannot run or the version cannot be read.
+     pub fn receipt(&self, command_id: &str) -> Result<Option<u64>, Error> {
+-        Ok(self
+-            .conn
+-            .query_row(RECEIPT_SQL, params![command_id], |row| row.get(1))
+-            .optional()?)
++        Ok(Some(1)) /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// Every stream that holds at least one event, in ascending order.
+     ///
+     /// A queue needs this to find work: a stream with no events is a stream that does not
+     /// exist yet, so every id it returns is one that has been written at least once.
+     ///
+     /// # Errors

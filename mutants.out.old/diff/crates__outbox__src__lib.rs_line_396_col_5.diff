@@ -1,0 +1,25 @@
+--- crates/outbox/src/lib.rs
++++ replace parse_lease -> Result<Lease, Error> with Ok(Default::default())
+@@ -388,21 +388,17 @@
+     match (event, lease) {
+         (Event::Claim, Some(lease)) => format!("{} {}", lease.worker, lease.deadline),
+         _ => String::new(),
+     }
+ }
+ 
+ /// Parse the `<worker> <deadline>` payload of a claim.
+ fn parse_lease(payload: &str) -> Result<Lease, Error> {
+-    let (worker, deadline) = payload.split_once(' ').ok_or(Error::Corrupt)?;
+-    Ok(Lease {
+-        worker: worker.parse().map_err(|_| Error::Corrupt)?,
+-        deadline: deadline.parse().map_err(|_| Error::Corrupt)?,
+-    })
++    Ok(Default::default()) /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// One stored event as a fresh event for the store.
+ fn encode(event: Event, lease: Option<Lease>) -> NewEvent {
+     NewEvent {
+         kind: kind(event).to_owned(),
+         payload: payload(event, lease),
+     }

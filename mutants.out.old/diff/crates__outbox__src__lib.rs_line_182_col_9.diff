@@ -1,0 +1,21 @@
+--- crates/outbox/src/lib.rs
++++ replace Slot::lease -> Option<Lease> with None
+@@ -174,17 +174,17 @@
+     #[must_use]
+     pub const fn session(self) -> Session {
+         self.session
+     }
+ 
+     /// The lease held on the delivery, if any.
+     #[must_use]
+     pub const fn lease(self) -> Option<Lease> {
+-        self.lease
++        None /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// Whether the delivery reached a terminal phase.
+     #[must_use]
+     pub const fn is_finished(self) -> bool {
+         self.session.phase().is_terminal()
+     }
+ }

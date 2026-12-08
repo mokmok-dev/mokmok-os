@@ -1,0 +1,99 @@
+--- crates/outbox/src/lib.rs
++++ replace decide -> Option<Reduction> with None
+@@ -251,95 +251,17 @@
+ /// Reduce `command` against `slot`, returning the next slot and the events to append.
+ ///
+ /// `slot` is `None` when the delivery has no events yet, which is the only state where
+ /// [`Command::Enqueue`] is allowed. Returns `None` when the command is not allowed, in
+ /// which case nothing must be written. This function holds every lifecycle rule: the
+ /// store layer and the model checker both call it.
+ #[must_use]
+ pub fn decide(slot: Option<Slot>, command: Command, policy: Policy) -> Option<Reduction> {
+-    if let Command::Enqueue = command {
+-        if slot.is_some() {
+-            return None;
+-        }
+-        return Some((Slot::new(), vec![(Event::Enqueue, None)]));
+-    }
+-
+-    let slot = slot?;
+-    match command {
+-        Command::Enqueue => None,
+-        Command::Claim { worker, now } => {
+-            let session = slot.session.apply(SessionEvent::Claim)?;
+-            let lease = Lease {
+-                worker,
+-                deadline: now + policy.ttl,
+-            };
+-            Some((
+-                Slot {
+-                    session,
+-                    lease: Some(lease),
+-                },
+-                vec![(Event::Claim, Some(lease))],
+-            ))
+-        }
+-        Command::Start { worker, now } => {
+-            let lease = valid_lease(slot, worker, now)?;
+-            let session = slot.session.apply(SessionEvent::Start)?;
+-            Some((
+-                Slot {
+-                    session,
+-                    lease: Some(lease),
+-                },
+-                vec![(Event::Start, None)],
+-            ))
+-        }
+-        Command::Succeed { worker, now } => {
+-            valid_lease(slot, worker, now)?;
+-            let session = slot.session.apply(SessionEvent::Succeed)?;
+-            Some((
+-                Slot {
+-                    session,
+-                    lease: None,
+-                },
+-                vec![(Event::Succeed, None)],
+-            ))
+-        }
+-        Command::Fail { worker, now } => {
+-            valid_lease(slot, worker, now)?;
+-            let session = slot.session.apply(SessionEvent::Fail)?;
+-            Some((
+-                Slot {
+-                    session,
+-                    lease: None,
+-                },
+-                vec![(Event::Fail, None)],
+-            ))
+-        }
+-        Command::Abandon { worker, now } => {
+-            valid_lease(slot, worker, now)?;
+-            expire(slot.session, policy)
+-        }
+-        Command::Reap { now } => {
+-            let lease = slot.lease?;
+-            if now < lease.deadline {
+-                return None;
+-            }
+-            expire(slot.session, policy)
+-        }
+-        Command::Cancel => {
+-            let session = slot.session.apply(SessionEvent::Cancel)?;
+-            Some((
+-                Slot {
+-                    session,
+-                    lease: None,
+-                },
+-                vec![(Event::Cancel, None)],
+-            ))
+-        }
+-    }
++    None /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// Expire a claimed or running session, then retry it or fail it for good.
+ fn expire(session: Session, policy: Policy) -> Option<Reduction> {
+     let expired = session.apply(SessionEvent::Expire)?;
+     let (session, second) = if session.attempts() < policy.max_attempts {
+         (expired.apply(SessionEvent::Retry)?, Event::Retry)
+     } else {
